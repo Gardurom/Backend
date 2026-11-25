@@ -62,6 +62,15 @@ Route::get('/perfiles', [ProfileController::class, 'index'])
         'siga.permission:perfiles.ver',
     ]);
 
+Route::post('/roles', [\App\Http\Controllers\Api\CreateRoleController::class, 'store'])
+    ->middleware([
+        'auth:sanctum',
+        'siga.session.absolute',
+        'siga.access',
+        'siga.permission:roles.crear',
+        'siga.reauthenticated',
+    ]);
+
 Route::get('/roles', [RoleController::class, 'index'])
     ->middleware([
         'auth:sanctum',
@@ -384,4 +393,162 @@ Route::patch(
 ]);
 
 // SIGA_ACADEMIC_REGISTRY
+Route::post(
+    '/credenciales/qr/validar',
+    \App\Http\Controllers\Api\InstitutionalCredentialQrValidationController::class
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:credenciales.validar',
+    'throttle:60,1',
+]);
+
+Route::get(
+    '/credenciales/qr/bitacora',
+    [\App\Http\Controllers\Api\InstitutionalCredentialQrValidationController::class, 'history']
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:credenciales.validar',
+    'throttle:30,1',
+]);
+/* SIGA-C2 EV-04B | GESTION DE EVENTOS */
+\Illuminate\Support\Facades\Route::get(
+    '/eventos',
+    [\App\Http\Controllers\Api\EventManagementController::class, 'index']
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:eventos.ver',
+]);
+
+\Illuminate\Support\Facades\Route::get(
+    '/eventos/{evento}',
+    [\App\Http\Controllers\Api\EventManagementController::class, 'show']
+)->whereUuid('evento')->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:eventos.ver',
+]);
+
+\Illuminate\Support\Facades\Route::post(
+    '/eventos',
+    [\App\Http\Controllers\Api\EventManagementController::class, 'store']
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:eventos.administrar',
+]);
+
+\Illuminate\Support\Facades\Route::put(
+    '/eventos/{evento}',
+    [\App\Http\Controllers\Api\EventManagementController::class, 'update']
+)->whereUuid('evento')->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:eventos.administrar',
+]);
+/* SIGA-C2 EV-05B | INSCRIPCIONES */
+\Illuminate\Support\Facades\Route::get(
+    '/eventos/{evento}/inscripciones',
+    [\App\Http\Controllers\Api\EventRegistrationController::class, 'index']
+)->whereUuid('evento')->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:eventos.ver',
+]);
+
+\Illuminate\Support\Facades\Route::post(
+    '/eventos/{evento}/inscripciones',
+    [\App\Http\Controllers\Api\EventRegistrationController::class, 'store']
+)->whereUuid('evento')->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:eventos.administrar',
+]);
+
+\Illuminate\Support\Facades\Route::patch(
+    '/eventos/{evento}/inscripciones/{inscripcion}/estado',
+    [\App\Http\Controllers\Api\EventRegistrationController::class, 'changeStatus']
+)->whereUuid('evento')->whereUuid('inscripcion')->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:eventos.administrar',
+]);
+/* SIGA-C2 EV-07A-R06 | REGISTRO DE ENTRADA POR QR */
+\Illuminate\Support\Facades\Route::post(
+    '/eventos/qr/registrar-entrada',
+    [\App\Http\Controllers\Api\EventRegistrationQrController::class, 'registerEventEntry']
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:eventos.administrar',
+    'throttle:30,1',
+]);
+/* SIGA-C2 EV-06-R05 | VALIDACION QR DE INSCRIPCIONES */
+\Illuminate\Support\Facades\Route::post(
+    '/eventos/qr/validar',
+    [\App\Http\Controllers\Api\EventRegistrationQrController::class, 'validateEventQr']
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:eventos.ver',
+    'throttle:60,1',
+]);
+/* SIGA-C2 REP-01B | QR EXCLUSIVO DE INSCRIPCIONES */
+\Illuminate\Support\Facades\Route::get(
+    '/eventos/{evento}/inscripciones/{inscripcion}/qr',
+    [\App\Http\Controllers\Api\EventRegistrationQrController::class, 'show']
+)->whereUuid('evento')->whereUuid('inscripcion')->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:eventos.administrar',
+]);
+
+\Illuminate\Support\Facades\Route::post(
+    '/eventos/{evento}/inscripciones/{inscripcion}/qr',
+    [\App\Http\Controllers\Api\EventRegistrationQrController::class, 'generate']
+)->whereUuid('evento')->whereUuid('inscripcion')->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:eventos.administrar',
+]);
 require __DIR__.'/academic.php';
+
+
+
+/*
+ * SIGA-C2 | Generador QR de usuarios institucionales.
+ */
+\Route::get(
+    '/qr/usuarios',
+    [\App\Http\Controllers\Api\UserQrController::class, 'index']
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:credenciales.emitir',
+]);
+
+\Route::post(
+    '/qr/usuarios/{user}/generar',
+    [\App\Http\Controllers\Api\UserQrController::class, 'generate']
+)->whereNumber('user')->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:credenciales.emitir',
+]);

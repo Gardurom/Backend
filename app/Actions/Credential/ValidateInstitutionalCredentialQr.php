@@ -15,19 +15,13 @@ final class ValidateInstitutionalCredentialQr
     ) {
     }
 
-    /**
-     * Devuelve solo el resultado de validez.
-     * No expone datos de la Persona ni de la credencial.
-     *
-     * @return array{valida: bool}
-     */
     public function execute(User $actor, string $qrUid): array
     {
         $actorId = $actor->getKey();
 
         if (
             $actorId === null
-            || ! ctype_digit((string) $actorId)
+            || !ctype_digit((string) $actorId)
             || (int) $actorId <= 0
         ) {
             throw new RuntimeException(
@@ -41,38 +35,36 @@ final class ValidateInstitutionalCredentialQr
             );
         }
 
-        if (! $this->permissions->allows($actor, 'credenciales.validar')) {
+        if (!$this->permissions->allows($actor, 'credenciales.validar')) {
             throw new RuntimeException(
                 'El usuario no tiene permiso para validar credenciales.'
             );
         }
 
-        if (! Str::isUuid($qrUid)) {
+        if (!Str::isUuid($qrUid)) {
             return ['valida' => false];
         }
 
-        $now = now();
-
-        $valid = DB::table('institutional.credentials as c')
+        $valid = DB::table('system.user_qr_codes as q')
+            ->join(
+                'system.users as u',
+                'u.id',
+                '=',
+                'q.user_id'
+            )
             ->join(
                 'institutional.persons as p',
                 'p.id_persona',
                 '=',
-                'c.id_persona'
+                'u.id_persona'
             )
-            ->where('c.uid_qr', $qrUid)
-            ->where('c.estado', 'VIGENTE')
-            ->whereNull('c.revocada_en')
+            ->where('q.uid_qr', $qrUid)
+            ->where('u.access_status', 'HABILITADO')
             ->where('p.estatus', 'ACTIVO')
-            ->where(function ($query) use ($now): void {
-                $query
-                    ->whereNull('c.vigente_desde')
-                    ->orWhere('c.vigente_desde', '<=', $now);
-            })
-            ->where(function ($query) use ($now): void {
-                $query
-                    ->whereNull('c.vigente_hasta')
-                    ->orWhere('c.vigente_hasta', '>', $now);
+            ->whereExists(function ($query): void {
+                $query->selectRaw('1')
+                    ->from('system.user_roles as ur')
+                    ->whereColumn('ur.user_id', 'u.id');
             })
             ->exists();
 
