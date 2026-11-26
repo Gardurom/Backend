@@ -274,6 +274,21 @@ Route::post('/usuarios/{user}/deshabilitar', [\App\Http\Controllers\Api\UserAcce
     ->whereNumber('user')
     ->middleware(['auth:sanctum', 'siga.session.absolute', 'siga.access', 'siga.permission:usuarios.deshabilitar', 'siga.reauthenticated']);
 
+// SIGA_C1_ENTREGA_CREDENCIAL_INICIAL_V1
+// Nunca habilita usuarios ni concede roles.
+Route::post(
+    '/usuarios/{user}/credencial-inicial',
+    [\App\Http\Controllers\Api\InitialCadetCredentialController::class, 'issue']
+)->whereNumber('user')->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:usuarios.ver',
+    'siga.permission:usuarios.crear',
+    'siga.permission:usuarios.habilitar',
+    'siga.reauthenticated',
+    'throttle:10,1',
+]);
 // SIGA_F2_RESTRICCIONES_ACCESO
 Route::get(
     '/usuarios/{user}/restricciones',

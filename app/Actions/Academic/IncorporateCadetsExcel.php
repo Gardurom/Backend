@@ -182,6 +182,11 @@ final class IncorporateCadetsExcel
             'confirmacion' => [
                 'required_if:modo,CONFIRMAR', 'prohibited_if:modo,PREVISUALIZAR', 'in:INCORPORAR_CADETES_REALES',
             ],
+            'declaracion_origen' => [
+                'required_if:modo,CONFIRMAR',
+                'prohibited_if:modo,PREVISUALIZAR',
+                'in:DATOS_INSTITUCIONALES_REALES',
+            ],
         ]);
 
         $previewOnly = ($input['modo'] ?? '') === 'PREVISUALIZAR';
@@ -235,18 +240,6 @@ final class IncorporateCadetsExcel
         }
 
         $file = $input['archivo'];
-
-        // SIGA_CADETES_EJEMPLOS_PREVIEW_V1
-        // Los archivos de ejemplo solo pueden previsualizarse.
-        // CONFIRMAR conserva obligatoriamente su bloqueo.
-        if (! $previewOnly && preg_match(
-            '/ejempl|fictici|plantilla|demo|prueba/i',
-            $file->getClientOriginalName()
-        ) === 1) {
-            throw \Illuminate\Validation\ValidationException::withMessages([
-                'archivo' => 'No se admiten archivos identificados como ejemplos o pruebas.',
-            ]);
-        }
 
         $path = $file->getRealPath();
 
@@ -404,6 +397,12 @@ final class IncorporateCadetsExcel
                             'resultado' => $isNew
                                 ? 'PERSONA_NUEVA_PREVISTA'
                                 : 'PERSONA_EXISTENTE_PREVISTA',
+                            'cuenta_pendiente_correo' =>
+                                $item['user_id'] === null
+                                && $item['email'] === '',
+                            'usuario_nuevo_previsto' =>
+                                $item['user_id'] === null
+                                && $item['email'] !== '',
                         ];
                     }
 

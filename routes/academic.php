@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AcademicRegistryController;
+use App\Http\Controllers\Api\AcademicIncorporationPrecheckController;
 use App\Http\Controllers\Api\AcademicRosterValidationController;
 use App\Http\Controllers\Api\AcademicOrganizationController;
 use App\Http\Controllers\Api\AcademicOrganizationRegistrationController;
@@ -15,7 +16,14 @@ Route::prefix('academico')->middleware([
     'siga.session.absolute',
     'siga.access',
 ])->group(function () {
-
+    // SIGA H4: consulta protegida sin escritura.
+    Route::get(
+        '/incorporaciones/prevalidar',
+        [AcademicIncorporationPrecheckController::class, 'show']
+    )->middleware([
+        'siga.permission:academico.participantes.ver',
+        'siga.permission:academico.organizacion.ver',
+    ]);
     // H4-IMP-F1-R1: validacion XLSX sin escritura institucional.
     Route::post(
         '/importaciones/validar',
@@ -35,7 +43,13 @@ Route::prefix('academico')->middleware([
     Route::post('/participantes', [AcademicRegistryController::class, 'storeParticipant'])
         ->middleware('siga.permission:academico.participantes.registrar');
 
-
+    Route::post(
+        '/incorporaciones/confirmar',
+        [AcademicRegistryController::class, 'confirmIncorporations']
+    )->middleware([
+        'siga.permission:academico.participantes.registrar',
+        'siga.reauthenticated',
+    ]);
 
     Route::get('/formadores', [AcademicRegistryController::class, 'trainers'])
         ->middleware('siga.permission:academico.formadores.ver');
@@ -118,4 +132,179 @@ Route::post('/academico/importaciones/incorporar', [
     'siga.access',
     'siga.permission:personas.crear',
     'siga.permission:academico.participantes.registrar',
+]);
+
+// ACAD-O08: contexto exclusivo de la Persona autenticada.
+Route::get(
+    '/academico/mi-contexto',
+    [\App\Http\Controllers\Api\AcademicCadetContextController::class, 'show']
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:academico.cadete.contexto.ver',
+]);
+
+Route::get(
+    '/academico/evaluacion-docente/cuestionario',
+    [
+        \App\Http\Controllers\Api\TeacherEvaluationQuestionnaireController::class,
+        'show',
+    ]
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:academico.cadete.contexto.ver',
+]);
+
+// SIGA_C1_ACAD_O08_PREVIEWS_XLSX_V1
+// Vista previa sin escritura institucional.
+\Illuminate\Support\Facades\Route::post(
+    '/academico/importaciones/materias/validar',
+    [
+        \App\Http\Controllers\Api\AcademicBulkCatalogPreviewController::class,
+        'materias',
+    ]
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:academico.organizacion.registrar',
+]);
+
+\Illuminate\Support\Facades\Route::post(
+    '/academico/importaciones/formadores/validar',
+    [
+        \App\Http\Controllers\Api\AcademicBulkCatalogPreviewController::class,
+        'formadores',
+    ]
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:academico.formadores.registrar',
+]);
+
+// SIGA-C1 | ACAD-O09-R04-I03-A05
+// Horarios de Clases: lectura y registro con permisos independientes.
+\Illuminate\Support\Facades\Route::middleware(
+    'siga.permission:academico.horarios.ver'
+)->group(function (): void {
+    \Illuminate\Support\Facades\Route::get(
+        '/academico/horarios',
+        [\App\Http\Controllers\Api\AcademicClassScheduleController::class, 'index']
+    );
+
+    \Illuminate\Support\Facades\Route::get(
+        '/academico/horarios/{id}',
+        [\App\Http\Controllers\Api\AcademicClassScheduleController::class, 'show']
+    )->whereUuid('id');
+});
+
+\Illuminate\Support\Facades\Route::post(
+    '/academico/horarios',
+    [\App\Http\Controllers\Api\AcademicClassScheduleController::class, 'store']
+)->middleware(
+    'siga.permission:academico.horarios.registrar'
+);
+
+// SIGA-C1 | ACAD-O09-R04-I03-A09-I01
+\Illuminate\Support\Facades\Route::get(
+    '/academico/horarios/{id}/excel',
+    \App\Http\Controllers\Api\AcademicClassScheduleExportController::class
+)->whereUuid('id')->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:academico.horarios.exportar',
+]);
+
+// SIGA-C1 | ACAD-O09-R04-I03-A10-I05
+\Illuminate\Support\Facades\Route::post(
+    '/academico/horarios/{id}/autorizar',
+    \App\Http\Controllers\Api\AcademicClassScheduleAuthorizationController::class
+)->whereUuid('id')->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:academico.horarios.autorizar',
+]);
+
+// SIGA_C1_ACAD_O08_R05_PREPARACION_V1
+// Consulta administrativa sin escritura institucional.
+\Illuminate\Support\Facades\Route::get(
+    '/academico/evaluacion-docente/preparacion',
+    [
+        \App\Http\Controllers\Api\AcademicTeacherEvaluationReadinessController::class,
+        'show',
+    ]
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:academico.organizacion.ver',
+    'siga.permission:academico.formadores.ver',
+]);
+
+// SIGA_ACAD_O08_R05_I03_REGISTRO_DOCENTE
+// Registro exclusivo de actividades y asignaciones PROGRAMADAS.
+// No autoriza evaluaciones ni permite escribir directamente en tablas.
+Route::post(
+    '/academico/evaluacion-docente/actividades',
+    [
+        \App\Http\Controllers\Api\AcademicTeacherEvaluationAdministrationController::class,
+        'storeActivity',
+    ]
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:academico.organizacion.registrar',
+    'siga.reauthenticated',
+]);
+
+Route::post(
+    '/academico/evaluacion-docente/asignaciones',
+    [
+        \App\Http\Controllers\Api\AcademicTeacherEvaluationAdministrationController::class,
+        'storeAssignment',
+    ]
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:academico.organizacion.registrar',
+    'siga.permission:academico.formadores.ver',
+    'siga.reauthenticated',
+]);
+
+// SIGA_R05_I03_A04
+Route::get(
+    '/academico/evaluacion-docente/asignaciones/opciones',
+    [
+        \App\Http\Controllers\Api\AcademicTeacherEvaluationAdministrationController::class,
+        'options',
+    ]
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:academico.organizacion.ver',
+    'siga.permission:academico.formadores.ver',
+]);
+// SIGA_R05_I03_A08
+// Corrige exclusivamente la clave de una materia de un horario BORRADOR.
+Route::patch(
+    '/academico/horarios/{id}/materias/{subject}/codigo',
+    [
+        \App\Http\Controllers\Api\AcademicScheduleSubjectCodeController::class,
+        'update',
+    ]
+)->whereUuid('id')->whereUuid('subject')->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:academico.organizacion.registrar',
+    'siga.reauthenticated',
 ]);

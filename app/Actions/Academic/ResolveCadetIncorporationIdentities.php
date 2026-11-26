@@ -109,7 +109,8 @@ final class ResolveCadetIncorporationIdentities
                     ->where('id_persona', $person->id_persona)
                     ->first(['id', 'email']);
 
-            $excelEmail = $row['correo_institucional'];
+            // SIGA_C1_REUSO_CORREO_V1
+            $generatedEmail = $row['correo_institucional'];
 
             $personEmail = mb_strtolower(trim(
                 (string) ($person?->correo_institucional ?? '')
@@ -119,25 +120,37 @@ final class ResolveCadetIncorporationIdentities
                 (string) ($existingUser?->email ?? '')
             ));
 
-            if (
-                ($excelEmail !== ''
-                    && $personEmail !== ''
-                    && $excelEmail !== $personEmail)
-                || ($excelEmail !== ''
-                    && $userEmail !== ''
-                    && $excelEmail !== $userEmail)
-                || ($personEmail !== ''
-                    && $userEmail !== ''
-                    && $personEmail !== $userEmail)
-            ) {
-                throw \Illuminate\Validation\ValidationException::withMessages([
-                    'archivo' => "Correos institucionales contradictorios en fila {$row['fila_excel']}.",
-                ]);
-            }
+            if ($existingUser !== null) {
+                if (
+                    $userEmail === ''
+                    || (
+                        $personEmail !== ''
+                        && $personEmail !== $userEmail
+                    )
+                ) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'archivo' =>
+                            "Correo de Persona y Usuario contradictorio "
+                            . "en fila {$row['fila_excel']}.",
+                    ]);
+                }
 
-            $accountEmail = $userEmail !== ''
-                ? $userEmail
-                : ($personEmail !== '' ? $personEmail : $excelEmail);
+                // Conservar exactamente la cuenta existente.
+                $accountEmail = $userEmail;
+            } else {
+                if (
+                    $personEmail !== ''
+                    && $personEmail !== $generatedEmail
+                ) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'archivo' =>
+                            "El correo de la Persona requiere conciliacion "
+                            . "en fila {$row['fila_excel']}.",
+                    ]);
+                }
+
+                $accountEmail = $generatedEmail;
+            }
 
             if (
                 $accountEmail !== ''
@@ -218,7 +231,7 @@ final class ResolveCadetIncorporationIdentities
             $updatePersonEmail =
                 $person !== null
                 && $personEmail === ''
-                && $excelEmail !== '';
+                && $accountEmail !== '';
 
             if ($updatePersonEmail && ! $previewOnly) {
                 abort_unless(
