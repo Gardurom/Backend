@@ -90,20 +90,12 @@ final class AcademicRosterValidationController extends Controller
                 'required', 'file', 'extensions:xlsx',
                 'mimes:xlsx', 'max:5120',
             ],
+            'declaracion_origen' => [
+                'required',
+                'in:DATOS_INSTITUCIONALES_REALES',
+            ],
         ]);
 
-        // SIGA_GUARD_ORGANIZAR_EJEMPLOS_V1
-        // Un archivo identificado como ejemplo solo puede previsualizarse.
-        $originalName = $input['archivo']->getClientOriginalName();
-
-        if (preg_match(
-            '/ejempl|fictici|plantilla|demo|prueba/i',
-            $originalName
-        ) === 1) {
-            throw \Illuminate\Validation\ValidationException::withMessages([
-                'archivo' => 'No se permite registrar organizacion academica desde archivos de ejemplo.',
-            ]);
-        }
         $actor = $request->user();
 
         abort_unless(

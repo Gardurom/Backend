@@ -44,6 +44,31 @@ class AcademicRegistryController extends Controller
         return $this->register($request, $register, 'FORMADOR');
     }
 
+    public function confirmIncorporations(
+        Request $request,
+        RegisterAcademicIdentity $register
+    ): JsonResponse {
+        $data = $request->validate([
+            'id_cohorte' => ['required', 'uuid'],
+            'filas' => ['required', 'array', 'min:1', 'max:1000'],
+            'filas.*.id_persona' => [
+                'required', 'uuid', 'distinct:strict'
+            ],
+            'filas.*.id_grupo' => ['required', 'uuid'],
+            'filas.*.matricula_historica' => [
+                'nullable', 'string', 'max:80'
+            ],
+        ]);
+
+        return response()->json([
+            'data' => $register->confirmIncorporations(
+                $request->user(),
+                $data['id_cohorte'],
+                $data['filas']
+            ),
+        ], 201);
+    }
+
     private function register(
         Request $request,
         RegisterAcademicIdentity $register,

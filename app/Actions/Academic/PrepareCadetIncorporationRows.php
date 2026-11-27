@@ -144,28 +144,32 @@ final class PrepareCadetIncorporationRows
 
             $seenRfc[$rfc] = true;
 
-            // Solo se utiliza el dato institucional relevante.
-            // Las columnas adicionales del Excel no crean atributos.
-            $emailFromExcel = mb_strtolower(trim((string) (
-                $fields['CORREOINSTITUCIONAL']
-                ?? $fields['EMAILINSTITUCIONAL']
-                ?? ''
-            )));
+            // SIGA_C1_CORREO_AUTOMATICO_V1
+            // Se utiliza la matricula institucional original.
+            // Las columnas de correo del Excel no intervienen.
+            $localPart = mb_strtolower(
+                trim((string) ($row['matricula'] ?? '')),
+                'UTF-8'
+            );
 
             if (
-                $emailFromExcel !== ''
-                && (
-                    strlen($emailFromExcel) > 255
-                    || filter_var(
-                        $emailFromExcel,
-                        FILTER_VALIDATE_EMAIL
-                    ) === false
-                )
+                $localPart === ''
+                || strlen($localPart) > 64
+                || preg_match(
+                    '/^[a-z0-9][a-z0-9._-]*$/D',
+                    $localPart
+                ) !== 1
+                || str_contains($localPart, '..')
+                || str_ends_with($localPart, '.')
             ) {
                 throw \Illuminate\Validation\ValidationException::withMessages([
-                    'archivo' => "Correo institucional invalido en fila {$number}.",
+                    'archivo' =>
+                        "La fila {$number} necesita una matricula valida "
+                        . 'para generar su correo institucional.',
                 ]);
             }
+
+            $emailFromExcel = $localPart . '@institucion.mx';
 
             $names = $normalize(
                 $fields['NOMBRES']
