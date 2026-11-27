@@ -392,6 +392,56 @@ Route::patch(
     'siga.reauthenticated',
 ]);
 
+// SIGA-C2 GH-05-R11B | GESTION CREDENCIALES INSTITUCIONALES
+\Route::post(
+    '/credenciales/emitir',
+    [\App\Http\Controllers\Api\InstitutionalCredentialManagementController::class, 'issue']
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:credenciales.emitir',
+    'siga.reauthenticated',
+    'throttle:20,1',
+]);
+
+\Route::post(
+    '/credenciales/{credencial}/reponer',
+    [\App\Http\Controllers\Api\InstitutionalCredentialManagementController::class, 'replace']
+)->whereUuid('credencial')->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:credenciales.emitir',
+    'siga.permission:credenciales.revocar',
+    'siga.reauthenticated',
+    'throttle:20,1',
+]);
+
+\Route::post(
+    '/credenciales/{credencial}/revocar',
+    [\App\Http\Controllers\Api\InstitutionalCredentialManagementController::class, 'revoke']
+)->whereUuid('credencial')->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:credenciales.revocar',
+    'siga.reauthenticated',
+    'throttle:20,1',
+]);
+
+// SIGA-C2 GH-05-R14 | VALIDACION QR DE CREDENCIAL DE PERSONA
+\Route::post(
+    '/credenciales/institucionales/qr/validar',
+    \App\Http\Controllers\Api\PersonCredentialQrController::class
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:credenciales.validar',
+    'throttle:60,1',
+]);
+
 // SIGA_ACADEMIC_REGISTRY
 Route::post(
     '/credenciales/qr/validar',
