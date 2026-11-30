@@ -407,6 +407,17 @@ Route::patch(
     'siga.reauthenticated',
 ]);
 
+\Route::get(
+    '/credenciales/institucionales/personas/{id_persona}/vigente',
+    [\App\Http\Controllers\Api\InstitutionalCredentialManagementController::class, 'currentForPerson']
+)->whereUuid('id_persona')->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:credenciales.emitir',
+    'siga.permission:personas.ver',
+    'throttle:60,1',
+]);
 // SIGA-C2 GH-05-R11B | GESTION CREDENCIALES INSTITUCIONALES
 \Route::post(
     '/credenciales/emitir',

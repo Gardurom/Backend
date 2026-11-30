@@ -138,6 +138,29 @@ final class InstitutionalCredentialManagementController extends Controller
         }
     }
 
+    public function currentForPerson(
+        Request $request,
+        string $id_persona
+    ): JsonResponse {
+        $actor = $request->user();
+
+        if (!$actor instanceof User) {
+            return response()->json([
+                'message' => 'No autenticado.',
+            ], 401);
+        }
+
+        $credential = InstitutionalCredential::query()
+            ->where('id_persona', $id_persona)
+            ->where('estado', 'VIGENTE')
+            ->first();
+
+        return response()->json([
+            'credencial' => $credential === null
+                ? null
+                : $this->credentialData($credential),
+        ]);
+    }
     private function credentialData(
         InstitutionalCredential $credential
     ): array {
