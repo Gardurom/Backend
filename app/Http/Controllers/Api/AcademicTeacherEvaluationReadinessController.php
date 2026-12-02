@@ -52,8 +52,16 @@ final class AcademicTeacherEvaluationReadinessController extends Controller
             ->count();
 
         $trainers = DB::table(
-            'institutional.academic_trainers'
-        )->count();
+            'institutional.academic_trainers as t'
+        )
+            ->join(
+                'institutional.persons as p',
+                'p.id_persona',
+                '=',
+                't.id_persona'
+            )
+            ->where('p.estatus', 'ACTIVO')
+            ->count();
 
         $subjects = DB::table(
             'institutional.academic_class_schedule_subjects'
@@ -71,9 +79,15 @@ final class AcademicTeacherEvaluationReadinessController extends Controller
         $seenCodes = [];
 
         foreach ($subjects as $subject) {
-            $code = trim(
+            $officialCode = trim(
                 (string) ($subject->codigo_materia ?? '')
             );
+
+            $code = $officialCode !== ''
+                ? $officialCode
+                : 'MH-' . strtoupper(str_replace(
+                    '-', '', (string) $subject->id_materia_horario
+                ));
 
             $pending = [];
 
@@ -81,9 +95,11 @@ final class AcademicTeacherEvaluationReadinessController extends Controller
                 $pending[] = 'HORARIO_NO_VIGENTE';
             }
 
-            if ($code === '') {
-                $pending[] = 'MATERIA_SIN_CLAVE';
-            } elseif (isset($seenCodes[mb_strtoupper($code)])) {
+            if ($officialCode === '') {
+                $pending[] = 'MATERIA_SIN_CLAVE_OFICIAL';
+            }
+
+            if (isset($seenCodes[mb_strtoupper($code)])) {
                 $pending[] = 'CLAVE_DUPLICADA_EN_HORARIO';
             } else {
                 $seenCodes[mb_strtoupper($code)] = true;
@@ -110,6 +126,7 @@ final class AcademicTeacherEvaluationReadinessController extends Controller
                         $schedule->id_programa
                     )
                     ->where('codigo', $code)
+                    ->where('nombre', trim((string) $subject->nombre_materia))
                     ->first(['id_actividad']);
 
                 if ($activity === null) {
@@ -136,6 +153,8 @@ final class AcademicTeacherEvaluationReadinessController extends Controller
 
                     if ($assignments === 0) {
                         $pending[] = 'SIN_ASIGNACION_DOCENTE';
+                    } elseif ($authorized === 0) {
+                        $pending[] = 'SIN_ASIGNACION_AUTORIZADA';
                     } else {
                         $pending[] =
                             'VINCULO_Y_CONCLUSION_REQUIEREN_VERIFICACION';
@@ -147,7 +166,8 @@ final class AcademicTeacherEvaluationReadinessController extends Controller
                 'id_materia_horario' =>
                     $subject->id_materia_horario,
                 'codigo' =>
-                    $code !== '' ? $code : null,
+                    $officialCode !== '' ? $officialCode : null,
+                'codigo_vinculo' => $code,
                 'nombre' =>
                     $subject->nombre_materia,
                 'horas_semanales' =>
