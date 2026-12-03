@@ -7,6 +7,7 @@ use App\Importing\Aspirantes\AspiranteContextoInstitucional;
 use App\Importing\Aspirantes\AspiranteEntornoLaboratorio;
 use App\Importing\Aspirantes\AspiranteAceptacionIntegral;
 use App\Importing\Aspirantes\AspiranteRecepcionLotes;
+use App\Importing\Aspirantes\AspiranteRevisionEntrega;
 use App\Importing\Aspirantes\AspirantePersistenciaRecepcion;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -42,7 +43,7 @@ final class AspiranteRecepcionLotesController
             return new JsonResponse($out,200,$headers);
         } catch (Throwable $e) {
             $codigo=$e->getMessage();
-            $map=['ACEPTACION_NO_AUTORIZADA'=>403,'ENTREGA_NO_ACEPTADA'=>409,'ACEPTACION_SOLO_PILOTO'=>422,'ACEPTACION_REQUIERE_REVISION'=>409,'INTEGRIDAD_ACEPTACION'=>409,'CUSTODIA_NO_DISPONIBLE'=>503,'ESTADO_NO_REGISTRA'=>409,'ENTREGA_REGISTRADA'=>409,'INTEGRIDAD_ENTREGA'=>409,'ENTREGA_ACTIVA'=>409,'ENTREGA_NO_DISPONIBLE'=>404,'ESTADO_NO_RECIBE'=>409,'RECEPCION_OCUPADA'=>409,'PROCESO_NO_DISPONIBLE'=>422,'NOMBRE_PDF_INVALIDO'=>422,'PDF_SOBRANTE'=>422,'PDF_DUPLICADO'=>422,'PDF_CONTENIDO_INVALIDO'=>422,'PDF_TAMANO_INVALIDO'=>413,'XLSX_INVALIDO'=>422,'ARCHIVO_REQUERIDO'=>422,'ARCHIVO_TAMANO'=>413];
+            $map=['REVISION_NO_DISPONIBLE'=>503,'REENVIO_ACEPTADO'=>409,'REVISION_INVALIDA'=>422,'ACEPTACION_NO_AUTORIZADA'=>403,'ENTREGA_NO_ACEPTADA'=>409,'ACEPTACION_SOLO_PILOTO'=>422,'ACEPTACION_REQUIERE_REVISION'=>409,'INTEGRIDAD_ACEPTACION'=>409,'CUSTODIA_NO_DISPONIBLE'=>503,'ESTADO_NO_REGISTRA'=>409,'ENTREGA_REGISTRADA'=>409,'INTEGRIDAD_ENTREGA'=>409,'ENTREGA_ACTIVA'=>409,'ENTREGA_NO_DISPONIBLE'=>404,'ESTADO_NO_RECIBE'=>409,'RECEPCION_OCUPADA'=>409,'PROCESO_NO_DISPONIBLE'=>422,'NOMBRE_PDF_INVALIDO'=>422,'PDF_SOBRANTE'=>422,'PDF_DUPLICADO'=>422,'PDF_CONTENIDO_INVALIDO'=>422,'PDF_TAMANO_INVALIDO'=>413,'XLSX_INVALIDO'=>422,'ARCHIVO_REQUERIDO'=>422,'ARCHIVO_TAMANO'=>413];
             return new JsonResponse(['codigo_error'=>isset($map[$codigo])?$codigo:'RECEPCION_NO_DISPONIBLE','es_aceptacion'=>false],$map[$codigo]??503,$headers);
         }
     }
@@ -54,17 +55,31 @@ final class AspiranteRecepcionLotesController
         if (strtolower($f->getClientOriginalExtension())!==$ext||!is_string($f->getRealPath())) throw new RuntimeException('ARCHIVO_REQUERIDO');
         return $f;
     }
-    public function estado(Request $r): JsonResponse { return $this->ejecutar($r,fn($s)=>$s->estado()); }
+    public function estado(Request $r): JsonResponse {
+        $id=$r->query('revision');
+        if ($id===null) return $this->ejecutar($r,fn($s)=>$s->estado());
+        return $this->ejecutar($r,function($s) use ($id) {
+            if (!is_string($id)||!AspiranteContextoInstitucional::esProcesoValido($id)) throw new RuntimeException('REVISION_INVALIDA');
+            $revision=null;
+            $out=$s->persistir($id,function($estado,$filas,$docs,$ruta) use (&$revision) {
+                $revision=(new AspiranteRevisionEntrega())->revisar(DB::connection(),$estado,$filas,$docs);
+            });
+            $out['revision']=$revision;
+            return $out;
+        });
+    }
     public function iniciar(Request $r,string $proceso): JsonResponse { return $this->ejecutar($r,fn($s)=>$s->iniciar($proceso,$this->archivo($r,'xlsx')->getRealPath()),$proceso); }
     public function agregar(Request $r,string $intento): JsonResponse { return $this->ejecutar($r,function($s) use ($r,$intento) { $f=$this->archivo($r,'pdf'); return $s->agregar($intento,$f->getClientOriginalName(),$f->getRealPath()); }); }
     public function cerrar(Request $r,string $intento): JsonResponse { return $this->ejecutar($r,fn($s)=>$s->cerrar($intento)); }
     public function persistir(Request $r,string $intento): JsonResponse {
         return $this->ejecutar($r,fn($s)=>$s->persistir($intento,function($estado,$filas,$docs,$ruta) use ($r) {
+            if ((new AspiranteRevisionEntrega())->reenvio(DB::connection(),$estado,$docs)) throw new RuntimeException('REENVIO_ACEPTADO');
             (new AspirantePersistenciaRecepcion())->registrar(DB::connection(),(int)$r->user()->getAuthIdentifier(),$estado,$filas,$docs,$ruta);
         }));
     }
     public function aceptar(Request $r,string $intento): JsonResponse {
         return $this->ejecutar($r,fn($s)=>$s->persistir($intento,function($estado,$filas,$docs,$ruta) use ($r) {
+            if ((new AspiranteRevisionEntrega())->reenvio(DB::connection(),$estado,$docs)) throw new RuntimeException('REENVIO_ACEPTADO');
             (new AspiranteAceptacionIntegral())->aceptar(DB::connection(),(int)$r->user()->getAuthIdentifier(),$estado,$filas,$docs,$ruta);
         }));
     }
