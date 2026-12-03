@@ -603,6 +603,8 @@ Route::get(
     'siga.permission:eventos.administrar',
 ]);
 require __DIR__.'/academic.php';
+require __DIR__.'/academic_teacher_evaluation_authorization.php';
+require __DIR__.'/academic_cadet_teacher_evaluations.php';
 
 
 

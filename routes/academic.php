@@ -188,9 +188,14 @@ Route::get(
 
 // SIGA-C1 | ACAD-O09-R04-I03-A05
 // Horarios de Clases: lectura y registro con permisos independientes.
-\Illuminate\Support\Facades\Route::middleware(
-    'siga.permission:academico.horarios.ver'
-)->group(function (): void {
+// SIGA_ACAD_HORARIOS_SEGURIDAD_A11
+// Consulta protegida por identidad, sesion, elegibilidad y permiso.
+\Illuminate\Support\Facades\Route::middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:academico.horarios.ver',
+])->group(function (): void {
     \Illuminate\Support\Facades\Route::get(
         '/academico/horarios',
         [\App\Http\Controllers\Api\AcademicClassScheduleController::class, 'index']
@@ -205,9 +210,12 @@ Route::get(
 \Illuminate\Support\Facades\Route::post(
     '/academico/horarios',
     [\App\Http\Controllers\Api\AcademicClassScheduleController::class, 'store']
-)->middleware(
-    'siga.permission:academico.horarios.registrar'
-);
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:academico.horarios.registrar',
+]);
 
 // SIGA-C1 | ACAD-O09-R04-I03-A09-I01
 \Illuminate\Support\Facades\Route::get(
@@ -293,6 +301,20 @@ Route::get(
     'siga.permission:academico.organizacion.ver',
     'siga.permission:academico.formadores.ver',
 ]);
+
+Route::get(
+    '/academico/evaluacion-docente/concentrado',
+    [
+        \App\Http\Controllers\Api\AcademicTeacherEvaluationAdministrationController::class,
+        'institutionalReport',
+    ]
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:academico.organizacion.ver',
+    'siga.permission:academico.formadores.ver',
+]);
 // SIGA_R05_I03_A08
 // Corrige exclusivamente la clave de una materia de un horario BORRADOR.
 Route::patch(
@@ -307,4 +329,18 @@ Route::patch(
     'siga.access',
     'siga.permission:academico.organizacion.registrar',
     'siga.reauthenticated',
+]);
+
+\Illuminate\Support\Facades\Route::get(
+    '/academico/evaluacion-docente/mis-grupos',
+    [
+        \App\Http\Controllers\Api\AcademicTeacherEvaluationAdministrationController::class,
+        'trainerReport',
+    ]
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:academico.formador.contexto.ver',
+    'throttle:60,1',
 ]);
