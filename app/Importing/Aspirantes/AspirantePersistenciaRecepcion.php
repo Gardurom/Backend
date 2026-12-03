@@ -15,9 +15,8 @@ final class AspirantePersistenciaRecepcion
     private function prefijo(int $usuario,string $id): string { return 'aspirantes_c81_lotes/u'.$usuario.'/aspirantes/temporales/'.$id.'/'.$id; }
     private function entorno(Connection $db): void
     {
-        if ($db->getDriverName()!=='pgsql'||$db->getDatabaseName()!=='siga'||$db->getConfig('username')!=='siga_app'||(string)$db->getConfig('host')!=='127.0.0.1'||(string)$db->getConfig('port')!=='55480') throw new RuntimeException('ENTORNO');
-        $id=$db->selectOne("SELECT CASE WHEN current_database()='siga' AND session_user='siga_app' AND current_user='siga_app' AND inet_server_addr()='127.0.0.1'::inet AND inet_server_port()=55480 THEN 1 ELSE 0 END AS valido",[],false);
-        if ((int)($id->valido??0)!==1) throw new RuntimeException('ENTORNO');
+        AspiranteEntornoLaboratorio::configuracion($db, false);
+        AspiranteEntornoLaboratorio::identidad($db);
     }
     public function registrada(Connection $db,int $usuario,string $id,string $proceso): bool
     {

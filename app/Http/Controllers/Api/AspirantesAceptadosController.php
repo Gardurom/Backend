@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Api;
 use App\Access\AccessEligibility;
 use App\Authorization\PermissionResolver;
 use App\Importing\Aspirantes\AspiranteContextoInstitucional;
+use App\Importing\Aspirantes\AspiranteEntornoLaboratorio;
 use App\Models\User;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Query\Builder;
@@ -27,9 +28,8 @@ final class AspirantesAceptadosController
     private function db(): Connection
     {
         $db=DB::connection();
-        if (!app()->environment('local') || $db->getDriverName()!=='pgsql' || $db->getDatabaseName()!=='siga' || $db->getConfig('username')!=='siga_app' || (string)$db->getConfig('host')!=='127.0.0.1' || (string)$db->getConfig('port')!=='55480' || $db->transactionLevel()!==0) throw new RuntimeException('ENTORNO');
-        $v=$db->selectOne("SELECT CASE WHEN current_database()='siga' AND current_user='siga_app' AND session_user='siga_app' AND inet_server_addr()='127.0.0.1'::inet AND inet_server_port()=55480 THEN 1 ELSE 0 END AS valido",[],false);
-        if ((int)($v->valido??0)!==1) throw new RuntimeException('ENTORNO');
+        AspiranteEntornoLaboratorio::configuracion($db, true);
+        AspiranteEntornoLaboratorio::identidad($db);
         return $db;
     }
     private function permite(Request $r,string $permiso): bool

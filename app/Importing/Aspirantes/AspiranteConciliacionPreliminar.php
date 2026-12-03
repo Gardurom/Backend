@@ -22,21 +22,12 @@ final class AspiranteConciliacionPreliminar
     {
         try {
             $db = DB::connection();
-            if ($db->getDriverName() !== 'pgsql' || $db->transactionLevel() !== 0
-                || (string) $db->getConfig('host') !== '127.0.0.1'
-                || (string) $db->getConfig('port') !== '55480'
-                || $db->getDatabaseName() !== 'siga'
-                || $db->getConfig('username') !== 'siga_app') {
-                throw new RuntimeException('ENTORNO_NO_AUTORIZADO');
-            }
+            AspiranteEntornoLaboratorio::configuracion($db, true, 'ENTORNO_NO_AUTORIZADO');
             return $db->transaction(function () use ($db, $filas, $proceso): array {
                 $db->statement('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
                 $db->statement("SET LOCAL statement_timeout = '15000ms'");
                 $db->statement("SET LOCAL row_security = off");
-                $identidad = $db->selectOne("SELECT CASE WHEN current_database() = 'siga' AND current_user = 'siga_app' AND session_user = 'siga_app' AND inet_server_addr() = '127.0.0.1'::inet AND inet_server_port() = 55480 AND current_setting('transaction_read_only') = 'on' THEN 1 ELSE 0 END AS valido", [], false);
-                if ((int) ($identidad->valido ?? 0) !== 1) {
-                    throw new RuntimeException('ENTORNO_NO_AUTORIZADO');
-                }
+                AspiranteEntornoLaboratorio::identidad($db, true, 'ENTORNO_NO_AUTORIZADO');
                 $contexto = $proceso === null ? null : new AspiranteContextoInstitucional();
                 if ($contexto !== null) $contexto->comprobarProceso($db, $proceso);
                 // Cursor del servidor: una instantanea, todos los estados y sin

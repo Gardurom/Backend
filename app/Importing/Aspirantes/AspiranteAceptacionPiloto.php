@@ -24,9 +24,8 @@ final class AspiranteAceptacionPiloto
     private function json(array $v): string { return json_encode($v, JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE); }
     private function entorno(Connection $db): void
     {
-        if (!app()->environment('local') || $db->getDriverName()!=='pgsql' || $db->getDatabaseName()!=='siga' || $db->getConfig('username')!=='siga_app' || (string)$db->getConfig('host')!=='127.0.0.1' || (string)$db->getConfig('port')!=='55480') throw new RuntimeException('ENTORNO');
-        $v=$db->selectOne("SELECT CASE WHEN current_database()='siga' AND session_user='siga_app' AND current_user='siga_app' AND inet_server_addr()='127.0.0.1'::inet AND inet_server_port()=55480 THEN 1 ELSE 0 END AS valido",[],false);
-        if ((int)($v->valido??0)!==1) throw new RuntimeException('ENTORNO');
+        AspiranteEntornoLaboratorio::configuracion($db, false);
+        AspiranteEntornoLaboratorio::identidad($db);
     }
     public function permite(User $actor): bool
     {

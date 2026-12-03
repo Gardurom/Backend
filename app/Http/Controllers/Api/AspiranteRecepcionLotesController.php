@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api;
 
 use App\Importing\Aspirantes\AspiranteContextoInstitucional;
+use App\Importing\Aspirantes\AspiranteEntornoLaboratorio;
 use App\Importing\Aspirantes\AspiranteAceptacionIntegral;
 use App\Importing\Aspirantes\AspiranteRecepcionLotes;
 use App\Importing\Aspirantes\AspirantePersistenciaRecepcion;
@@ -21,12 +22,11 @@ final class AspiranteRecepcionLotesController
         $headers=['Cache-Control'=>'no-store','X-Content-Type-Options'=>'nosniff'];
         try {
             $db=DB::connection();
-            if (!app()->environment('local') || $db->getDriverName()!=='pgsql' || $db->transactionLevel()!==0 || (string)$db->getConfig('host')!=='127.0.0.1' || (string)$db->getConfig('port')!=='55480' || $db->getDatabaseName()!=='siga' || $db->getConfig('username')!=='siga_app') throw new RuntimeException('ENTORNO');
+            AspiranteEntornoLaboratorio::configuracion($db, true);
             $db->transaction(function () use ($db,$proceso) {
                 $db->statement('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
                 $db->statement("SET LOCAL statement_timeout = '5000ms'");
-                $id=$db->selectOne("SELECT CASE WHEN current_database()='siga' AND current_user='siga_app' AND session_user='siga_app' AND inet_server_addr()='127.0.0.1'::inet AND inet_server_port()=55480 THEN 1 ELSE 0 END AS valido",[],false);
-                if ((int)($id->valido??0)!==1) throw new RuntimeException('ENTORNO');
+                AspiranteEntornoLaboratorio::identidad($db);
                 if ($proceso!==null) (new AspiranteContextoInstitucional())->comprobarProceso($db,$proceso);
             });
             $uid=(int)$r->user()->getAuthIdentifier();
@@ -77,9 +77,8 @@ final class AspiranteRecepcionLotesController
         $headers=['Cache-Control'=>'no-store','X-Content-Type-Options'=>'nosniff'];
         try {
             $db=DB::connection(); $uid=(int)$r->user()->getAuthIdentifier();
-            if (!app()->environment('local')||$db->getDriverName()!=='pgsql'||$db->getDatabaseName()!=='siga'||$db->getConfig('username')!=='siga_app'||(string)$db->getConfig('host')!=='127.0.0.1'||(string)$db->getConfig('port')!=='55480') throw new RuntimeException('ENTORNO');
-            $v=$db->selectOne("SELECT CASE WHEN current_database()='siga' AND session_user='siga_app' AND current_user='siga_app' AND inet_server_addr()='127.0.0.1'::inet AND inet_server_port()=55480 THEN 1 ELSE 0 END AS valido",[],false);
-            if ((int)($v->valido??0)!==1) throw new RuntimeException('ENTORNO');
+            AspiranteEntornoLaboratorio::configuracion($db, false);
+            AspiranteEntornoLaboratorio::identidad($db);
             $rows=$db->table('institutional.admission_import_attempts as a')->join('system.import_batches as b','b.id','=','a.import_batch_id')->join('institutional.admission_processes as p','p.id_proceso','=','a.id_proceso')->where('b.created_by',$uid)->where('b.import_type',AspirantePersistenciaRecepcion::TIPO)->where('a.estado_recepcion','ACEPTADO')->whereIn('p.clave_proceso',AspiranteContextoInstitucional::CLAVES_PRUEBA)->orderByDesc('a.fecha_aceptacion')->limit(20)->useWritePdo()->get(['p.descripcion','a.fecha_aceptacion','b.total_rows']);
             return new JsonResponse(['entregas'=>$rows->map(static fn($a)=>['proceso'=>$a->descripcion,'fecha'=>(string)$a->fecha_aceptacion,'filas'=>(int)$a->total_rows])->values()->all()],200,$headers);
         } catch (Throwable) { return new JsonResponse(['codigo_error'=>'HISTORIAL_NO_DISPONIBLE'],503,$headers); }
