@@ -1,0 +1,92 @@
+<?php
+
+declare(strict_types=1);
+namespace App\Http\Controllers\Api;
+
+use App\Importing\Aspirantes\AspiranteContextoInstitucional;
+use App\Importing\Aspirantes\AspiranteAceptacionIntegral;
+use App\Importing\Aspirantes\AspiranteRecepcionLotes;
+use App\Importing\Aspirantes\AspirantePersistenciaRecepcion;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
+use RuntimeException;
+use Throwable;
+
+final class AspiranteRecepcionLotesController
+{
+    private function ejecutar(Request $r, callable $op, ?string $proceso=null): JsonResponse
+    {
+        $headers=['Cache-Control'=>'no-store','X-Content-Type-Options'=>'nosniff'];
+        try {
+            $db=DB::connection();
+            if (!app()->environment('local') || $db->getDriverName()!=='pgsql' || $db->transactionLevel()!==0 || (string)$db->getConfig('host')!=='127.0.0.1' || (string)$db->getConfig('port')!=='55480' || $db->getDatabaseName()!=='siga' || $db->getConfig('username')!=='siga_app') throw new RuntimeException('ENTORNO');
+            $db->transaction(function () use ($db,$proceso) {
+                $db->statement('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
+                $db->statement("SET LOCAL statement_timeout = '5000ms'");
+                $id=$db->selectOne("SELECT CASE WHEN current_database()='siga' AND current_user='siga_app' AND session_user='siga_app' AND inet_server_addr()='127.0.0.1'::inet AND inet_server_port()=55480 THEN 1 ELSE 0 END AS valido",[],false);
+                if ((int)($id->valido??0)!==1) throw new RuntimeException('ENTORNO');
+                if ($proceso!==null) (new AspiranteContextoInstitucional())->comprobarProceso($db,$proceso);
+            });
+            $uid=(int)$r->user()->getAuthIdentifier();
+            $out=$op(new AspiranteRecepcionLotes(storage_path('app/private'),$uid));
+            $out['registrada']=isset($out['id'],$out['proceso']) && (new AspirantePersistenciaRecepcion())->registrada($db,$uid,$out['id'],$out['proceso']);
+            $aceptacion=new AspiranteAceptacionIntegral();
+            $out['puede_aceptar']=$aceptacion->permite($r->user());
+            $out['resumen_aceptacion']=$out['registrada']?$aceptacion->resumenAceptada($db,$uid,$out['id'],$out['proceso']):null;
+            $out['es_aceptacion']=$out['resumen_aceptacion']!==null;
+            $upload=ini_parse_quantity((string)ini_get('upload_max_filesize'));
+            $post=ini_parse_quantity((string)ini_get('post_max_size'));
+            $out['limite_http_pdf']=max(0,min(AspiranteRecepcionLotes::MAX_PDF,$upload,$post>0?max(0,$post-65536):AspiranteRecepcionLotes::MAX_PDF));
+            return new JsonResponse($out,200,$headers);
+        } catch (Throwable $e) {
+            $codigo=$e->getMessage();
+            $map=['ACEPTACION_NO_AUTORIZADA'=>403,'ENTREGA_NO_ACEPTADA'=>409,'ACEPTACION_SOLO_PILOTO'=>422,'ACEPTACION_REQUIERE_REVISION'=>409,'INTEGRIDAD_ACEPTACION'=>409,'CUSTODIA_NO_DISPONIBLE'=>503,'ESTADO_NO_REGISTRA'=>409,'ENTREGA_REGISTRADA'=>409,'INTEGRIDAD_ENTREGA'=>409,'ENTREGA_ACTIVA'=>409,'ENTREGA_NO_DISPONIBLE'=>404,'ESTADO_NO_RECIBE'=>409,'RECEPCION_OCUPADA'=>409,'PROCESO_NO_DISPONIBLE'=>422,'NOMBRE_PDF_INVALIDO'=>422,'PDF_SOBRANTE'=>422,'PDF_DUPLICADO'=>422,'PDF_CONTENIDO_INVALIDO'=>422,'PDF_TAMANO_INVALIDO'=>413,'XLSX_INVALIDO'=>422,'ARCHIVO_REQUERIDO'=>422,'ARCHIVO_TAMANO'=>413];
+            return new JsonResponse(['codigo_error'=>isset($map[$codigo])?$codigo:'RECEPCION_NO_DISPONIBLE','es_aceptacion'=>false],$map[$codigo]??503,$headers);
+        }
+    }
+    private function archivo(Request $r,string $ext): UploadedFile
+    {
+        $files=$r->allFiles(); $f=$files['archivo']??null;
+        if (count($files)!==1||!$f instanceof UploadedFile||count($r->input())!==0) throw new RuntimeException('ARCHIVO_REQUERIDO');
+        if (!$f->isValid()) throw new RuntimeException(in_array($f->getError(),[UPLOAD_ERR_INI_SIZE,UPLOAD_ERR_FORM_SIZE],true)?'ARCHIVO_TAMANO':'ARCHIVO_REQUERIDO');
+        if (strtolower($f->getClientOriginalExtension())!==$ext||!is_string($f->getRealPath())) throw new RuntimeException('ARCHIVO_REQUERIDO');
+        return $f;
+    }
+    public function estado(Request $r): JsonResponse { return $this->ejecutar($r,fn($s)=>$s->estado()); }
+    public function iniciar(Request $r,string $proceso): JsonResponse { return $this->ejecutar($r,fn($s)=>$s->iniciar($proceso,$this->archivo($r,'xlsx')->getRealPath()),$proceso); }
+    public function agregar(Request $r,string $intento): JsonResponse { return $this->ejecutar($r,function($s) use ($r,$intento) { $f=$this->archivo($r,'pdf'); return $s->agregar($intento,$f->getClientOriginalName(),$f->getRealPath()); }); }
+    public function cerrar(Request $r,string $intento): JsonResponse { return $this->ejecutar($r,fn($s)=>$s->cerrar($intento)); }
+    public function persistir(Request $r,string $intento): JsonResponse {
+        return $this->ejecutar($r,fn($s)=>$s->persistir($intento,function($estado,$filas,$docs,$ruta) use ($r) {
+            (new AspirantePersistenciaRecepcion())->registrar(DB::connection(),(int)$r->user()->getAuthIdentifier(),$estado,$filas,$docs,$ruta);
+        }));
+    }
+    public function aceptar(Request $r,string $intento): JsonResponse {
+        return $this->ejecutar($r,fn($s)=>$s->persistir($intento,function($estado,$filas,$docs,$ruta) use ($r) {
+            (new AspiranteAceptacionIntegral())->aceptar(DB::connection(),(int)$r->user()->getAuthIdentifier(),$estado,$filas,$docs,$ruta);
+        }));
+    }
+    public function archivar(Request $r,string $intento): JsonResponse {
+        return $this->ejecutar($r,fn($s)=>$s->archivarAceptada($intento,function($estado) use ($r) {
+            return (new AspiranteAceptacionIntegral())->resumenAceptada(DB::connection(),(int)$r->user()->getAuthIdentifier(),$estado['id'],$estado['proceso'])!==null;
+        }));
+    }
+    public function historial(Request $r): JsonResponse {
+        $headers=['Cache-Control'=>'no-store','X-Content-Type-Options'=>'nosniff'];
+        try {
+            $db=DB::connection(); $uid=(int)$r->user()->getAuthIdentifier();
+            if (!app()->environment('local')||$db->getDriverName()!=='pgsql'||$db->getDatabaseName()!=='siga'||$db->getConfig('username')!=='siga_app'||(string)$db->getConfig('host')!=='127.0.0.1'||(string)$db->getConfig('port')!=='55480') throw new RuntimeException('ENTORNO');
+            $v=$db->selectOne("SELECT CASE WHEN current_database()='siga' AND session_user='siga_app' AND current_user='siga_app' AND inet_server_addr()='127.0.0.1'::inet AND inet_server_port()=55480 THEN 1 ELSE 0 END AS valido",[],false);
+            if ((int)($v->valido??0)!==1) throw new RuntimeException('ENTORNO');
+            $rows=$db->table('institutional.admission_import_attempts as a')->join('system.import_batches as b','b.id','=','a.import_batch_id')->join('institutional.admission_processes as p','p.id_proceso','=','a.id_proceso')->where('b.created_by',$uid)->where('b.import_type',AspirantePersistenciaRecepcion::TIPO)->where('a.estado_recepcion','ACEPTADO')->whereIn('p.clave_proceso',AspiranteContextoInstitucional::CLAVES_PRUEBA)->orderByDesc('a.fecha_aceptacion')->limit(20)->useWritePdo()->get(['p.descripcion','a.fecha_aceptacion','b.total_rows']);
+            return new JsonResponse(['entregas'=>$rows->map(static fn($a)=>['proceso'=>$a->descripcion,'fecha'=>(string)$a->fecha_aceptacion,'filas'=>(int)$a->total_rows])->values()->all()],200,$headers);
+        } catch (Throwable) { return new JsonResponse(['codigo_error'=>'HISTORIAL_NO_DISPONIBLE'],503,$headers); }
+    }
+    public function descartar(Request $r,string $intento): JsonResponse {
+        return $this->ejecutar($r,fn($s)=>$s->descartar($intento,function($estado) use ($r) {
+            if ((new AspirantePersistenciaRecepcion())->registrada(DB::connection(),(int)$r->user()->getAuthIdentifier(),$estado['id'],$estado['proceso'])) throw new RuntimeException('ENTREGA_REGISTRADA');
+        }));
+    }
+}
