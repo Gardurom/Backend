@@ -66,7 +66,7 @@ final class AspiranteRecepcionLotes
     private function view(?array $s): array
     {
         if ($s===null) return ['estado'=>'SIN_ENTREGA','es_aceptacion'=>false];
-        return ['id'=>$s['id'],'proceso'=>$s['proceso'],'estado'=>$s['estado'],'esperados'=>$s['total_esperados']??count($s['esperados']),'recibidos'=>$s['total_recibidos']??count($s['pdf']),'codigos'=>$s['codigos']??[],'es_aceptacion'=>false];
+        return ['id'=>$s['id'],'proceso'=>$s['proceso'],'estado'=>$s['estado'],'esperados'=>$s['total_esperados']??count($s['esperados']),'recibidos'=>$s['total_recibidos']??count($s['pdf']),'codigos'=>$s['codigos']??[],'numero_revision'=>$s['trazabilidad']['numero']??1,'es_aceptacion'=>false];
     }
     private function path(array $s,string $zona='recepcion'): string
     {
@@ -98,13 +98,16 @@ final class AspiranteRecepcionLotes
         return $hash;
     }
     public function estado(): array { return $this->lock(fn()=> $this->view($this->load())); }
-    public function iniciar(string $proceso,string $ruta): array
+    public function iniciar(string $proceso,string $ruta,?callable $validar=null): array
     {
-        return $this->lock(function () use ($proceso,$ruta) {
+        return $this->lock(function () use ($proceso,$ruta,$validar) {
             if ($this->load()!==null) throw new RuntimeException('ENTREGA_ACTIVA');
             if (is_link($ruta)||!is_file($ruta)||filesize($ruta)<1||filesize($ruta)>5*1024*1024) throw new RuntimeException('XLSX_INVALIDO');
             $id=$this->uuid();
-            $s=['id'=>$id,'proceso'=>$proceso,'estado'=>'ERROR_TECNICO','esperados'=>[],'pdf'=>[],'excel_sha'=>'','fecha'=>gmdate('c'),'codigos'=>[]];
+            $traza=$validar===null?['entrega'=>$id,'anterior'=>null,'numero'=>1]:$validar();
+            if ($traza['numero']===1) $traza['entrega']=$id;
+            $s=['id'=>$id,'proceso'=>$proceso,'estado'=>'ERROR_TECNICO','esperados'=>[],'pdf'=>[],'excel_sha'=>'','fecha'=>gmdate('c'),'codigos'=>[],'trazabilidad'=>$traza];
+            AspiranteRechazoRevision::datos($s);
             // Reservar antes de copiar: ante caída no se podrá comenzar otra entrega inadvertidamente.
             $this->save($s);
             $dir=$this->entrada($s);
@@ -193,6 +196,14 @@ final class AspiranteRecepcionLotes
         return $this->lock(function () use ($id,$registrar) {
             $s=$this->requireState($id);
             if ($s['estado']!=='PENDIENTE_CONCILIACION') throw new RuntimeException('ESTADO_NO_REGISTRA');
+            [$filas,$docs,$p]=$this->leerCerrada($s);
+            // No se mueve ni borra ningún archivo. La referencia en BD protege la custodia.
+            $registrar($s,$filas,$docs,$p);
+            return $this->view($s);
+        });
+    }
+    private function leerCerrada(array $s): array
+    {
             $p=$this->path($s,'temporales');
             if (is_link($p.'/pdf')||!is_dir($p.'/pdf')||!$this->checkFile($p.'/source.xlsx',$s['excel_sha'])
                 ||is_link($p.'/manifest.json')||!is_file($p.'/manifest.json')) throw new RuntimeException('INTEGRIDAD_ENTREGA');
@@ -216,9 +227,38 @@ final class AspiranteRecepcionLotes
             $leidos=[];
             foreach ($filas as $fila) { $leidos[]=$fila->rawData['Folio']??null; }
             if ($leidos!==$folios||!$this->checkFile($p.'/source.xlsx',$s['excel_sha'])) throw new RuntimeException('INTEGRIDAD_ENTREGA');
-            // No se mueve ni borra ningún archivo. La referencia en BD protege la custodia.
-            $registrar($s,$filas,$docs,$p);
-            return $this->view($s);
+        return [$filas,$docs,$p];
+    }
+    /** Rechazo registrado: intención durable, eliminación física y cierre relacional. */
+    public function rechazar(string $id,callable $estadoDb,callable $revisar,callable $fase): array
+    {
+        return $this->lock(function()use($id,$estadoDb,$revisar,$fase){
+            $s=$this->requireState($id);
+            if (!in_array($s['estado'],['PENDIENTE_CONCILIACION','RECHAZO_PENDIENTE'],true)) throw new RuntimeException('RECHAZO_NO_DISPONIBLE');
+            $estado=$estadoDb($s);
+            if (!in_array($estado,['EN_REVISION','RECHAZO_PENDIENTE','RECHAZADO'],true)) throw new RuntimeException('RECHAZO_NO_DISPONIBLE');
+            $revision=null;
+            if ($estado==='EN_REVISION') {
+                [$filas,$docs,$p]=$this->leerCerrada($s);
+                $revision=$revisar($s,$filas,$docs);
+            }
+            if (file_exists($this->path($s,'aceptadas'))||is_link($this->path($s,'aceptadas'))||(file_exists(dirname(dirname($this->base)).'/aspirantes_c81_aceptadas/u'.$this->usuario.'/'.$id)||is_link(dirname(dirname($this->base)).'/aspirantes_c81_aceptadas/u'.$this->usuario.'/'.$id))) throw new RuntimeException('RECHAZO_NO_DISPONIBLE');
+            $r=$fase($s,'INICIAR',$revision);
+            if (!in_array($r,['RECHAZO_PENDIENTE','RECHAZADO'],true)) throw new RuntimeException('INTEGRIDAD_RECHAZO');
+            // No conservar folios ni hashes una vez iniciada la limpieza. El bloqueo local sobrevive a fallos.
+            $s['total_esperados']=$s['total_esperados']??count($s['esperados']);$s['total_recibidos']=$s['total_recibidos']??count($s['pdf']);
+            $s['estado']='RECHAZO_PENDIENTE';$s['esperados']=[];$s['pdf']=[];$s['excel_sha']='';$this->save($s);
+            if (!$this->cleanEntrada($s)) throw new RuntimeException('LIMPIEZA_PENDIENTE');
+            $p=$this->path($s,'temporales');
+            if (file_exists($p)||is_link($p)) {
+                if (!(new AspiranteAlmacenDocumental($this->base))->descartarTemporal($id,$id)) throw new RuntimeException('LIMPIEZA_PENDIENTE');
+            }
+            clearstatcache(true);
+            foreach ([$p,$this->path($s)] as $ruta) if (file_exists($ruta)||is_link($ruta)) throw new RuntimeException('LIMPIEZA_PENDIENTE');
+            if ($fase($s,'FINALIZAR',null)!=='RECHAZADO') throw new RuntimeException('INTEGRIDAD_RECHAZO');
+            $s['estado']='RECHAZADA';$this->audit($s,'RECHAZO_INSTITUCIONAL');
+            if (!unlink($this->base.'/actual.json')) throw new RuntimeException('ESTADO_NO_GUARDADO');
+            return $this->view(null);
         });
     }
     public function archivarAceptada(string $id,callable $comprobar): array

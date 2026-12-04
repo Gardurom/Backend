@@ -106,10 +106,10 @@ final class AspiranteAceptacionIntegral
     }
     private function lote(Connection $db,int $uid,array $s,array $filas,array $docs): object
     {
-        $id=$s['id']; $excel=$s['excel_sha']; $n=count($filas);
+        $id=$s['id']; $excel=$s['excel_sha']; $n=count($filas);$traza=AspiranteRechazoRevision::datos($s);
         $a=$db->table('institutional.admission_import_attempts as a')->join('system.import_batches as b','b.id','=','a.import_batch_id')
             ->where('a.id_intento',$id)->select('a.*','b.uuid as lote_uuid','b.status as lote_estado','b.created_by','b.import_type','b.total_rows','b.storage_disk','b.storage_path','b.file_sha256')->useWritePdo()->lockForUpdate()->first();
-        if ($a===null||$a->id_proceso!==$s['proceso']||$a->id_entrega!==$id||(int)$a->numero_revision!==1||$a->lote_uuid!==$id||(int)$a->created_by!==$uid||$a->import_type!==AspirantePersistenciaRecepcion::TIPO||(int)$a->total_rows!==$n||$a->file_sha256!==$excel||$a->storage_disk!=='local') throw new RuntimeException('INTEGRIDAD_ENTREGA');
+        if ($a===null||$a->id_proceso!==$s['proceso']||$a->id_entrega!==$traza['entrega']||(int)$a->numero_revision!==$traza['numero']||$a->id_intento_anterior!==$traza['anterior']||$a->lote_uuid!==$id||(int)$a->created_by!==$uid||$a->import_type!==AspirantePersistenciaRecepcion::TIPO||(int)$a->total_rows!==$n||$a->file_sha256!==$excel||$a->storage_disk!=='local') throw new RuntimeException('INTEGRIDAD_ENTREGA');
         $aceptada=$a->estado_recepcion==='ACEPTADO';
         $prefix=$aceptada?'aspirantes_c81_aceptadas/u'.$uid.'/'.$id:'aspirantes_c81_lotes/u'.$uid.'/aspirantes/temporales/'.$id.'/'.$id;
         if ($a->storage_path!==$prefix.'/source.xlsx'||($aceptada?$a->lote_estado!=='COMPLETED':($a->estado_recepcion!=='EN_REVISION'||$a->lote_estado!=='UPLOADED'))) throw new RuntimeException('INTEGRIDAD_ENTREGA');

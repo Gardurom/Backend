@@ -662,6 +662,14 @@ Route::post('/aspirantes/recepcion-lotes/procesos/{proceso}', [\App\Http\Control
     ->whereUuid('proceso')
     ->middleware(['auth:sanctum','siga.session.absolute','siga.access','siga.permission:aspirantes.recibir_entregas','siga.permission:aspirantes.consultar_recepcion','throttle:10,1,aspirantes-lotes-inicio'])
     ->name('aspirantes.recepcion-lotes.iniciar');
+Route::post('/aspirantes/recepcion-lotes/procesos/{proceso}/revision/{anterior}', [\App\Http\Controllers\Api\AspiranteRecepcionLotesController::class, 'iniciarRevision'])
+    ->whereUuid('proceso')->whereUuid('anterior')
+    ->middleware(['auth:sanctum','siga.session.absolute','siga.access','siga.permission:aspirantes.recibir_entregas','siga.permission:aspirantes.consultar_recepcion','throttle:10,1,aspirantes-lotes-inicio'])
+    ->name('aspirantes.recepcion-lotes.iniciar-revision');
+Route::post('/aspirantes/recepcion-lotes/{intento}/rechazar', [\App\Http\Controllers\Api\AspiranteRecepcionLotesController::class, 'rechazar'])
+    ->whereUuid('intento')
+    ->middleware(['auth:sanctum','siga.session.absolute','siga.access','siga.permission:aspirantes.recibir_entregas','siga.permission:aspirantes.consultar_recepcion','throttle:10,1,aspirantes-lotes-rechazo'])
+    ->name('aspirantes.recepcion-lotes.rechazar');
 Route::post('/aspirantes/recepcion-lotes/{intento}/pdf', [\App\Http\Controllers\Api\AspiranteRecepcionLotesController::class, 'agregar'])
     ->whereUuid('intento')
     ->middleware(['auth:sanctum','siga.session.absolute','siga.access','siga.permission:aspirantes.recibir_entregas','siga.permission:aspirantes.consultar_recepcion','throttle:120,1,aspirantes-lotes'])

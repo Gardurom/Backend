@@ -8,6 +8,7 @@ use App\Importing\Aspirantes\AspiranteEntornoLaboratorio;
 use App\Importing\Aspirantes\AspiranteAceptacionIntegral;
 use App\Importing\Aspirantes\AspiranteRecepcionLotes;
 use App\Importing\Aspirantes\AspiranteRevisionEntrega;
+use App\Importing\Aspirantes\AspiranteRechazoRevision;
 use App\Importing\Aspirantes\AspirantePersistenciaRecepcion;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -32,7 +33,11 @@ final class AspiranteRecepcionLotesController
             });
             $uid=(int)$r->user()->getAuthIdentifier();
             $out=$op(new AspiranteRecepcionLotes(storage_path('app/private'),$uid));
-            $out['registrada']=isset($out['id'],$out['proceso']) && (new AspirantePersistenciaRecepcion())->registrada($db,$uid,$out['id'],$out['proceso']);
+            $rechazo=new AspiranteRechazoRevision();
+            $estadoDb=isset($out['id'],$out['proceso'])?$rechazo->estado($db,$uid,$out['id'],$out['proceso']):null;
+            $out['registrada']=$estadoDb!==null;
+            if (in_array($estadoDb,['RECHAZO_PENDIENTE','RECHAZADO'],true)) { $out['estado']='RECHAZO_PENDIENTE'; unset($out['revision']); }
+            if ($out['estado']==='SIN_ENTREGA') { $rechazo->sinPendiente($db,$uid); $out['revisiones']=$rechazo->opciones($db,$uid); }
             $aceptacion=new AspiranteAceptacionIntegral();
             $out['puede_aceptar']=$aceptacion->permite($r->user());
             $out['resumen_aceptacion']=$out['registrada']?$aceptacion->resumenAceptada($db,$uid,$out['id'],$out['proceso']):null;
@@ -43,7 +48,7 @@ final class AspiranteRecepcionLotesController
             return new JsonResponse($out,200,$headers);
         } catch (Throwable $e) {
             $codigo=$e->getMessage();
-            $map=['REVISION_NO_DISPONIBLE'=>503,'REENVIO_ACEPTADO'=>409,'REVISION_INVALIDA'=>422,'ACEPTACION_NO_AUTORIZADA'=>403,'ENTREGA_NO_ACEPTADA'=>409,'ACEPTACION_SOLO_PILOTO'=>422,'ACEPTACION_REQUIERE_REVISION'=>409,'INTEGRIDAD_ACEPTACION'=>409,'CUSTODIA_NO_DISPONIBLE'=>503,'ESTADO_NO_REGISTRA'=>409,'ENTREGA_REGISTRADA'=>409,'INTEGRIDAD_ENTREGA'=>409,'ENTREGA_ACTIVA'=>409,'ENTREGA_NO_DISPONIBLE'=>404,'ESTADO_NO_RECIBE'=>409,'RECEPCION_OCUPADA'=>409,'PROCESO_NO_DISPONIBLE'=>422,'NOMBRE_PDF_INVALIDO'=>422,'PDF_SOBRANTE'=>422,'PDF_DUPLICADO'=>422,'PDF_CONTENIDO_INVALIDO'=>422,'PDF_TAMANO_INVALIDO'=>413,'XLSX_INVALIDO'=>422,'ARCHIVO_REQUERIDO'=>422,'ARCHIVO_TAMANO'=>413];
+            $map=['RECHAZO_NO_AUTORIZADO'=>403,'RECHAZO_NO_DISPONIBLE'=>409,'RECHAZO_REQUIERE_OBSERVACIONES'=>409,'LIMPIEZA_PENDIENTE'=>409,'INTEGRIDAD_RECHAZO'=>409,'REVISION_NO_DISPONIBLE'=>503,'REENVIO_ACEPTADO'=>409,'REVISION_INVALIDA'=>422,'ACEPTACION_NO_AUTORIZADA'=>403,'ENTREGA_NO_ACEPTADA'=>409,'ACEPTACION_SOLO_PILOTO'=>422,'ACEPTACION_REQUIERE_REVISION'=>409,'INTEGRIDAD_ACEPTACION'=>409,'CUSTODIA_NO_DISPONIBLE'=>503,'ESTADO_NO_REGISTRA'=>409,'ENTREGA_REGISTRADA'=>409,'INTEGRIDAD_ENTREGA'=>409,'ENTREGA_ACTIVA'=>409,'ENTREGA_NO_DISPONIBLE'=>404,'ESTADO_NO_RECIBE'=>409,'RECEPCION_OCUPADA'=>409,'PROCESO_NO_DISPONIBLE'=>422,'NOMBRE_PDF_INVALIDO'=>422,'PDF_SOBRANTE'=>422,'PDF_DUPLICADO'=>422,'PDF_CONTENIDO_INVALIDO'=>422,'PDF_TAMANO_INVALIDO'=>413,'XLSX_INVALIDO'=>422,'ARCHIVO_REQUERIDO'=>422,'ARCHIVO_TAMANO'=>413];
             return new JsonResponse(['codigo_error'=>isset($map[$codigo])?$codigo:'RECEPCION_NO_DISPONIBLE','es_aceptacion'=>false],$map[$codigo]??503,$headers);
         }
     }
@@ -68,7 +73,17 @@ final class AspiranteRecepcionLotesController
             return $out;
         });
     }
-    public function iniciar(Request $r,string $proceso): JsonResponse { return $this->ejecutar($r,fn($s)=>$s->iniciar($proceso,$this->archivo($r,'xlsx')->getRealPath()),$proceso); }
+    public function iniciar(Request $r,string $proceso): JsonResponse { return $this->iniciarConAntecedente($r,$proceso,null); }
+    public function iniciarRevision(Request $r,string $proceso,string $anterior): JsonResponse { return $this->iniciarConAntecedente($r,$proceso,$anterior); }
+    private function iniciarConAntecedente(Request $r,string $proceso,?string $anterior): JsonResponse {
+        return $this->ejecutar($r,fn($s)=>$s->iniciar($proceso,$this->archivo($r,'xlsx')->getRealPath(),fn()=>(new AspiranteRechazoRevision())->antecedente(DB::connection(),(int)$r->user()->getAuthIdentifier(),$proceso,$anterior)),$proceso);
+    }
+    public function rechazar(Request $r,string $intento): JsonResponse {
+        return $this->ejecutar($r,function($s)use($r,$intento){
+            $db=DB::connection();$uid=(int)$r->user()->getAuthIdentifier();$rechazo=new AspiranteRechazoRevision();
+            return $s->rechazar($intento,fn($e)=>$rechazo->estado($db,$uid,$e['id'],$e['proceso']),fn($e,$filas,$docs)=>(new AspiranteRevisionEntrega())->revisar($db,$e,$filas,$docs),fn($e,$fase,$revision)=>$rechazo->fase($db,$uid,$e,$fase,$revision));
+        });
+    }
     public function agregar(Request $r,string $intento): JsonResponse { return $this->ejecutar($r,function($s) use ($r,$intento) { $f=$this->archivo($r,'pdf'); return $s->agregar($intento,$f->getClientOriginalName(),$f->getRealPath()); }); }
     public function cerrar(Request $r,string $intento): JsonResponse { return $this->ejecutar($r,fn($s)=>$s->cerrar($intento)); }
     public function persistir(Request $r,string $intento): JsonResponse {
