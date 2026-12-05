@@ -84,7 +84,10 @@ return new class extends Migration
                 ->where('ur.role_id', $systemRole->id)
                 ->where('u.access_status', 'HABILITADO')
                 ->where('person.estatus', 'ACTIVO')
-                ->where('u.access_security_blocked', false)
+                ->when(
+                    DB::getSchemaBuilder()->hasColumn('system.users', 'access_security_blocked'),
+                    static fn ($query) => $query->where('u.access_security_blocked', false)
+                )
                 ->distinct()
                 ->pluck('u.id');
 
