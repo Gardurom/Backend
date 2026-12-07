@@ -77,7 +77,10 @@ return new class extends Migration
                 )
                 ->where('u.access_status', 'HABILITADO')
                 ->where('p.estatus', 'ACTIVO')
-                ->where('u.access_security_blocked', false)
+                ->when(
+                    DB::getSchemaBuilder()->hasColumn('system.users', 'access_security_blocked'),
+                    static fn ($query) => $query->where('u.access_security_blocked', false)
+                )
                 ->count();
 
             $admins = DB::table('system.user_roles as ur')
