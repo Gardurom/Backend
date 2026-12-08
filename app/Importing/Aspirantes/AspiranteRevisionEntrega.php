@@ -25,12 +25,12 @@ final class AspiranteRevisionEntrega
 
     public function reenvio(Connection $db,array $s,array $docs): bool
     {
-        AspiranteEntornoLaboratorio::configuracion($db,true);
+        AspiranteEntornoInstitucional::configuracion($db,true);
         $map=self::mapa($docs);
         return $db->transaction(function()use($db,$s,$map){
             $db->statement('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
             $db->statement("SET LOCAL statement_timeout = '15000ms'");
-            AspiranteEntornoLaboratorio::identidad($db,true);
+            AspiranteEntornoInstitucional::identidad($db,true);
             (new AspiranteContextoInstitucional())->comprobarProceso($db,$s['proceso']);
             $prev=$db->table('institutional.admission_import_attempts as a')
                 ->join('system.import_batches as b','b.id','=','a.import_batch_id')

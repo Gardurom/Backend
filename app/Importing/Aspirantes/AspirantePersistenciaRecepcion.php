@@ -15,8 +15,8 @@ final class AspirantePersistenciaRecepcion
     private function prefijo(int $usuario,string $id): string { return 'aspirantes_c81_lotes/u'.$usuario.'/aspirantes/temporales/'.$id.'/'.$id; }
     private function entorno(Connection $db): void
     {
-        AspiranteEntornoLaboratorio::configuracion($db, false);
-        AspiranteEntornoLaboratorio::identidad($db);
+        AspiranteEntornoInstitucional::configuracion($db, false);
+        AspiranteEntornoInstitucional::identidad($db);
     }
     public function registrada(Connection $db,int $usuario,string $id,string $proceso): bool
     {
@@ -36,6 +36,9 @@ final class AspirantePersistenciaRecepcion
             $db->statement("SET LOCAL lock_timeout = '5000ms'");
             $db->statement("SET LOCAL statement_timeout = '15000ms'");
             $this->entorno($db);
+            (new AspiranteContextoInstitucional())
+                ->comprobarProceso($db, $proceso);
+
             // Idempotencia del intento: también funciona después de una respuesta HTTP perdida.
             if ($this->registrada($db,$usuario,$id,$proceso)) {
                 $a=$db->table('institutional.admission_import_attempts')->where('id_intento',$id)->useWritePdo()->first();

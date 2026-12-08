@@ -22,8 +22,8 @@ final class AspiranteAceptacionIntegral
     private function json(array $v): string { return json_encode($v, JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE); }
     private function entorno(Connection $db): void
     {
-        AspiranteEntornoLaboratorio::configuracion($db, false);
-        AspiranteEntornoLaboratorio::identidad($db);
+        AspiranteEntornoInstitucional::configuracion($db, false);
+        AspiranteEntornoInstitucional::identidad($db);
     }
     public function permite(User $actor): bool
     {

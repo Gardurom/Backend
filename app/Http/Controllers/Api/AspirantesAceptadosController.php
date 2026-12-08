@@ -6,7 +6,7 @@ namespace App\Http\Controllers\Api;
 use App\Access\AccessEligibility;
 use App\Authorization\PermissionResolver;
 use App\Importing\Aspirantes\AspiranteContextoInstitucional;
-use App\Importing\Aspirantes\AspiranteEntornoLaboratorio;
+use App\Importing\Aspirantes\AspiranteEntornoInstitucional;
 use App\Models\User;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Query\Builder;
@@ -28,8 +28,8 @@ final class AspirantesAceptadosController
     private function db(): Connection
     {
         $db=DB::connection();
-        AspiranteEntornoLaboratorio::configuracion($db, true);
-        AspiranteEntornoLaboratorio::identidad($db);
+        AspiranteEntornoInstitucional::configuracion($db, true);
+        AspiranteEntornoInstitucional::identidad($db);
         return $db;
     }
     private function permite(Request $r,string $permiso): bool
@@ -48,7 +48,7 @@ final class AspirantesAceptadosController
             ->join('system.import_batches as b','b.id','=','a.import_batch_id')
             ->join('institutional.persons as n','n.id_persona','=','x.id_persona')
             ->whereColumn('a.id_proceso','x.id_proceso')->whereColumn('x.import_batch_id_origen','b.id')
-            ->whereIn('p.clave_proceso',AspiranteContextoInstitucional::CLAVES_PRUEBA)
+            ->whereIn('p.clave_proceso',AspiranteContextoInstitucional::clavesAutorizadas())
             ->where('a.estado_recepcion','ACEPTADO')->where('b.status','COMPLETED')
             ->where('b.import_type','ASPIRANTES_RECEPCION')->where('b.storage_disk','local')->useWritePdo();
     }

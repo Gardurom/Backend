@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api;
 
 use App\Importing\Aspirantes\AspiranteInspeccionExcelServicio;
+use App\Importing\Aspirantes\AspiranteEntornoInstitucional;
+use App\Importing\Aspirantes\AspiranteContextoInstitucional;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -15,6 +18,29 @@ final class AspiranteInspeccionExcelController
 {
     public function __invoke(Request $request, AspiranteInspeccionExcelServicio $servicio): JsonResponse
     {
+        try {
+            $db = DB::connection();
+            AspiranteEntornoInstitucional::configuracion($db, true);
+            AspiranteEntornoInstitucional::identidad($db);
+        } catch (Throwable) {
+            return $this->error(503, 'INSPECCION_NO_DISPONIBLE');
+        }
+
+        $proceso = $request->route('proceso');
+
+        if (is_string($proceso)) {
+            try {
+                (new AspiranteContextoInstitucional())
+                    ->comprobarProceso($db, $proceso);
+            } catch (\RuntimeException $error) {
+                return $error->getMessage() === 'PROCESO_NO_DISPONIBLE'
+                    ? $this->error(422, 'PROCESO_NO_DISPONIBLE')
+                    : $this->error(503, 'INSPECCION_NO_DISPONIBLE');
+            } catch (Throwable) {
+                return $this->error(503, 'INSPECCION_NO_DISPONIBLE');
+            }
+        }
+
         $ficheros = $request->allFiles();
         if (count($ficheros) !== 1 || !($ficheros['archivo'] ?? null) instanceof UploadedFile || count($request->input()) !== 0) {
             return $this->error(422, 'ARCHIVO_XLSX_REQUERIDO');

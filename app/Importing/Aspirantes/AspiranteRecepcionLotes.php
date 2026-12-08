@@ -12,7 +12,11 @@ final class AspiranteRecepcionLotes
 {
     public const MAX_PDF = 10 * 1024 * 1024;
     private string $base;
-    public function __construct(string $base, private readonly int $usuario)
+    public function __construct(
+        string $base,
+        private readonly int $usuario,
+        private readonly ?\Closure $autorizarProceso = null
+    )
     {
         if ($usuario < 1 || !is_dir($base) || is_link($base)) throw new RuntimeException('ALMACEN_NO_DISPONIBLE');
         $this->base = $this->dir($this->dir($base.'/aspirantes_c81_lotes').'/u'.$usuario);
@@ -82,6 +86,17 @@ final class AspiranteRecepcionLotes
     }
     private function requireState(string $id): array
     { $s=$this->load(); if ($s===null || $s['id']!==$id) throw new RuntimeException('ENTREGA_NO_DISPONIBLE'); return $s; }
+    /**
+     * El controlador institucional suministra la comprobacion de alcance.
+     * Se ejecuta dentro del bloqueo, antes de modificar la entrega.
+     */
+    private function comprobarAlcance(string $proceso): void
+    {
+        if ($this->autorizarProceso !== null) {
+            ($this->autorizarProceso)($proceso);
+        }
+    }
+
     private function checkFile(string $p,string $hash): bool
     { return !is_link($p) && is_file($p) && hash_file('sha256',$p)===$hash; }
     private function copyFile(string $from,string $to): string
@@ -102,6 +117,7 @@ final class AspiranteRecepcionLotes
     {
         return $this->lock(function () use ($proceso,$ruta,$validar) {
             if ($this->load()!==null) throw new RuntimeException('ENTREGA_ACTIVA');
+            $this->comprobarAlcance($proceso);
             if (is_link($ruta)||!is_file($ruta)||filesize($ruta)<1||filesize($ruta)>5*1024*1024) throw new RuntimeException('XLSX_INVALIDO');
             $id=$this->uuid();
             $traza=$validar===null?['entrega'=>$id,'anterior'=>null,'numero'=>1]:$validar();
@@ -136,6 +152,7 @@ final class AspiranteRecepcionLotes
         return $this->lock(function () use ($id,$nombre,$ruta) {
             $s=$this->requireState($id);
             if ($s['estado']!=='RECIBIENDO') throw new RuntimeException('ESTADO_NO_RECIBE');
+            $this->comprobarAlcance($s['proceso']);
             if (!preg_match('/\A([A-Z0-9]{1,100})\.pdf\z/D',$nombre,$m)) throw new RuntimeException('NOMBRE_PDF_INVALIDO');
             $folio=$m[1];
             if (!in_array($folio,$s['esperados'],true)) throw new RuntimeException('PDF_SOBRANTE');
@@ -162,6 +179,7 @@ final class AspiranteRecepcionLotes
     {
         return $this->lock(function () use ($id) {
             $s=$this->requireState($id); if ($s['estado']!=='RECIBIENDO') throw new RuntimeException('ESTADO_NO_RECIBE');
+            $this->comprobarAlcance($s['proceso']);
             $s['estado']='ERROR_TECNICO'; $this->save($s);
             $p=$this->path($s);
             if (is_link($p.'/pdf')||!is_dir($p.'/pdf')) throw new RuntimeException('ALMACEN_NO_DISPONIBLE');
@@ -196,6 +214,7 @@ final class AspiranteRecepcionLotes
         return $this->lock(function () use ($id,$registrar) {
             $s=$this->requireState($id);
             if ($s['estado']!=='PENDIENTE_CONCILIACION') throw new RuntimeException('ESTADO_NO_REGISTRA');
+            $this->comprobarAlcance($s['proceso']);
             [$filas,$docs,$p]=$this->leerCerrada($s);
             // No se mueve ni borra ningún archivo. La referencia en BD protege la custodia.
             $registrar($s,$filas,$docs,$p);
@@ -239,6 +258,7 @@ final class AspiranteRecepcionLotes
             if (!in_array($estado,['EN_REVISION','RECHAZO_PENDIENTE','RECHAZADO'],true)) throw new RuntimeException('RECHAZO_NO_DISPONIBLE');
             $revision=null;
             if ($estado==='EN_REVISION') {
+                $this->comprobarAlcance($s['proceso']);
                 [$filas,$docs,$p]=$this->leerCerrada($s);
                 $revision=$revisar($s,$filas,$docs);
             }

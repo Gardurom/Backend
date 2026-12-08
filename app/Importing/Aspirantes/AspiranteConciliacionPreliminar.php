@@ -22,12 +22,12 @@ final class AspiranteConciliacionPreliminar
     {
         try {
             $db = DB::connection();
-            AspiranteEntornoLaboratorio::configuracion($db, true, 'ENTORNO_NO_AUTORIZADO');
+            AspiranteEntornoInstitucional::configuracion($db, true, 'ENTORNO_NO_AUTORIZADO');
             return $db->transaction(function () use ($db, $filas, $proceso): array {
                 $db->statement('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
                 $db->statement("SET LOCAL statement_timeout = '15000ms'");
                 $db->statement("SET LOCAL row_security = off");
-                AspiranteEntornoLaboratorio::identidad($db, true, 'ENTORNO_NO_AUTORIZADO');
+                AspiranteEntornoInstitucional::identidad($db, true, 'ENTORNO_NO_AUTORIZADO');
                 $contexto = $proceso === null ? null : new AspiranteContextoInstitucional();
                 if ($contexto !== null) $contexto->comprobarProceso($db, $proceso);
                 // Cursor del servidor: una instantanea, todos los estados y sin

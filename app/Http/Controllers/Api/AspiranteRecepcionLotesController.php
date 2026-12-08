@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api;
 
 use App\Importing\Aspirantes\AspiranteContextoInstitucional;
-use App\Importing\Aspirantes\AspiranteEntornoLaboratorio;
+use App\Importing\Aspirantes\AspiranteEntornoInstitucional;
 use App\Importing\Aspirantes\AspiranteAceptacionIntegral;
 use App\Importing\Aspirantes\AspiranteRecepcionLotes;
 use App\Importing\Aspirantes\AspiranteRevisionEntrega;
@@ -24,22 +24,45 @@ final class AspiranteRecepcionLotesController
         $headers=['Cache-Control'=>'no-store','X-Content-Type-Options'=>'nosniff'];
         try {
             $db=DB::connection();
-            AspiranteEntornoLaboratorio::configuracion($db, true);
+            AspiranteEntornoInstitucional::configuracion($db, true);
             $db->transaction(function () use ($db,$proceso) {
                 $db->statement('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
                 $db->statement("SET LOCAL statement_timeout = '5000ms'");
-                AspiranteEntornoLaboratorio::identidad($db);
+                AspiranteEntornoInstitucional::identidad($db);
                 if ($proceso!==null) (new AspiranteContextoInstitucional())->comprobarProceso($db,$proceso);
             });
             $uid=(int)$r->user()->getAuthIdentifier();
-            $out=$op(new AspiranteRecepcionLotes(storage_path('app/private'),$uid));
+            $contexto = new AspiranteContextoInstitucional();
+            $out = $op(new AspiranteRecepcionLotes(
+                storage_path('app/private'),
+                $uid,
+                static fn (string $id) => $contexto->comprobarProceso($db, $id)
+            ));
             $rechazo=new AspiranteRechazoRevision();
             $estadoDb=isset($out['id'],$out['proceso'])?$rechazo->estado($db,$uid,$out['id'],$out['proceso']):null;
             $out['registrada']=$estadoDb!==null;
             if (in_array($estadoDb,['RECHAZO_PENDIENTE','RECHAZADO'],true)) { $out['estado']='RECHAZO_PENDIENTE'; unset($out['revision']); }
             if ($out['estado']==='SIN_ENTREGA') { $rechazo->sinPendiente($db,$uid); $out['revisiones']=$rechazo->opciones($db,$uid); }
             $aceptacion=new AspiranteAceptacionIntegral();
-            $out['puede_aceptar']=$aceptacion->permite($r->user());
+            // La consulta minima y el cierre de operaciones anteriores
+            // permanecen disponibles aun si cambia el alcance del proceso.
+            $out['proceso_operable'] = false;
+
+            if (isset($out['proceso'])) {
+                try {
+                    $contexto->comprobarProceso($db, $out['proceso']);
+                    $out['proceso_operable'] = true;
+                } catch (RuntimeException $error) {
+                    if ($error->getMessage() !== 'PROCESO_NO_DISPONIBLE') {
+                        throw $error;
+                    }
+                    unset($out['revision']);
+                }
+            }
+
+            $out['puede_aceptar'] =
+                (!isset($out['proceso']) || $out['proceso_operable'])
+                && $aceptacion->permite($r->user());
             $out['resumen_aceptacion']=$out['registrada']?$aceptacion->resumenAceptada($db,$uid,$out['id'],$out['proceso']):null;
             $out['es_aceptacion']=$out['resumen_aceptacion']!==null;
             $upload=ini_parse_quantity((string)ini_get('upload_max_filesize'));
@@ -107,9 +130,9 @@ final class AspiranteRecepcionLotesController
         $headers=['Cache-Control'=>'no-store','X-Content-Type-Options'=>'nosniff'];
         try {
             $db=DB::connection(); $uid=(int)$r->user()->getAuthIdentifier();
-            AspiranteEntornoLaboratorio::configuracion($db, false);
-            AspiranteEntornoLaboratorio::identidad($db);
-            $rows=$db->table('institutional.admission_import_attempts as a')->join('system.import_batches as b','b.id','=','a.import_batch_id')->join('institutional.admission_processes as p','p.id_proceso','=','a.id_proceso')->where('b.created_by',$uid)->where('b.import_type',AspirantePersistenciaRecepcion::TIPO)->where('a.estado_recepcion','ACEPTADO')->whereIn('p.clave_proceso',AspiranteContextoInstitucional::CLAVES_PRUEBA)->orderByDesc('a.fecha_aceptacion')->limit(20)->useWritePdo()->get(['p.descripcion','a.fecha_aceptacion','b.total_rows']);
+            AspiranteEntornoInstitucional::configuracion($db, false);
+            AspiranteEntornoInstitucional::identidad($db);
+            $rows=$db->table('institutional.admission_import_attempts as a')->join('system.import_batches as b','b.id','=','a.import_batch_id')->join('institutional.admission_processes as p','p.id_proceso','=','a.id_proceso')->where('b.created_by',$uid)->where('b.import_type',AspirantePersistenciaRecepcion::TIPO)->where('a.estado_recepcion','ACEPTADO')->whereIn('p.clave_proceso',AspiranteContextoInstitucional::clavesAutorizadas())->orderByDesc('a.fecha_aceptacion')->limit(20)->useWritePdo()->get(['p.descripcion','a.fecha_aceptacion','b.total_rows']);
             return new JsonResponse(['entregas'=>$rows->map(static fn($a)=>['proceso'=>$a->descripcion,'fecha'=>(string)$a->fecha_aceptacion,'filas'=>(int)$a->total_rows])->values()->all()],200,$headers);
         } catch (Throwable) { return new JsonResponse(['codigo_error'=>'HISTORIAL_NO_DISPONIBLE'],503,$headers); }
     }

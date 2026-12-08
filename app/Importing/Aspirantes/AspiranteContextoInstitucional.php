@@ -10,8 +10,46 @@ use Illuminate\Database\Connection;
 /** Consulta preliminar de contexto; no recibe documentos ni acepta aspirantes. */
 final class AspiranteContextoInstitucional
 {
-    public const CLAVE_PRUEBA = 'C81-03B-LAB-2026';
-    public const CLAVES_PRUEBA = [self::CLAVE_PRUEBA,'C81-03C2-LAB-2026'];
+    /**
+     * Determina el alcance de procesos autorizado por el despliegue.
+     *
+     * La lista no procede del cliente HTTP. Su configuracion debe
+     * ser explicita y no puede contener valores vacios o duplicados.
+     *
+     * @return list<string>
+     */
+    public static function clavesAutorizadas(): array
+    {
+        $configured = config('aspirantes.claves_procesos');
+
+        if (
+            config('aspirantes.habilitado') !== true
+            || !is_string($configured)
+            || trim($configured) === ''
+        ) {
+            throw new RuntimeException('PROCESO_NO_DISPONIBLE');
+        }
+
+        $keys = [];
+
+        foreach (explode(',', $configured) as $value) {
+            $key = trim($value, " \t");
+
+            if (
+                $key === ''
+                || preg_match('//u', $key) !== 1
+                || mb_strlen($key, 'UTF-8') > 60
+                || preg_match('/[\x00-\x1f\x7f]/u', $key)
+                || in_array($key, $keys, true)
+            ) {
+                throw new RuntimeException('PROCESO_NO_DISPONIBLE');
+            }
+
+            $keys[] = $key;
+        }
+
+        return $keys;
+    }
 
     public static function esProcesoValido(string $id): bool
     {
@@ -21,7 +59,7 @@ final class AspiranteContextoInstitucional
     public function comprobarProceso(Connection $db, string $id): void
     {
         if (!self::esProcesoValido($id) || !$db->table('institutional.admission_processes')
-            ->where('id_proceso', $id)->whereIn('clave_proceso', self::CLAVES_PRUEBA)
+            ->where('id_proceso', $id)->whereIn('clave_proceso', self::clavesAutorizadas())
             ->where('estado', 'ACTIVO')->useWritePdo()->exists()) {
             throw new RuntimeException('PROCESO_NO_DISPONIBLE');
         }

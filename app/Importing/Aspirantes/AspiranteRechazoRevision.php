@@ -11,8 +11,8 @@ final class AspiranteRechazoRevision
 {
     private function entorno(Connection $db): void
     {
-        AspiranteEntornoLaboratorio::configuracion($db, false);
-        AspiranteEntornoLaboratorio::identidad($db);
+        AspiranteEntornoInstitucional::configuracion($db, false);
+        AspiranteEntornoInstitucional::identidad($db);
     }
 
     private function rechazadas(Connection $db, int $uid): \Illuminate\Database\Query\Builder
@@ -28,8 +28,17 @@ final class AspiranteRechazoRevision
     public function opciones(Connection $db,int $uid): array
     {
         $this->entorno($db);
+        try {
+            $claves = AspiranteContextoInstitucional::clavesAutorizadas();
+        } catch (RuntimeException $error) {
+            if ($error->getMessage() !== 'PROCESO_NO_DISPONIBLE') {
+                throw $error;
+            }
+            return [];
+        }
+
         return $this->rechazadas($db,$uid)->join('institutional.admission_processes as p','p.id_proceso','=','a.id_proceso')
-            ->whereIn('p.clave_proceso',AspiranteContextoInstitucional::CLAVES_PRUEBA)->where('p.estado','ACTIVO')
+            ->whereIn('p.clave_proceso',$claves)->where('p.estado','ACTIVO')
             ->orderByDesc('a.updated_at')->orderBy('a.id_intento')->limit(100)
             ->get(['a.id_intento','a.id_entrega','a.id_proceso','a.numero_revision','a.updated_at'])
             ->map(static fn($a)=>['id'=>$a->id_intento,'entrega'=>$a->id_entrega,'proceso'=>$a->id_proceso,'numero'=>(int)$a->numero_revision,'fecha'=>(string)$a->updated_at])->all();
