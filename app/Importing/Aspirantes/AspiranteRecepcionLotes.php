@@ -47,11 +47,231 @@ final class AspiranteRecepcionLotes
     {
         $path = $this->base.'/actual.json';
         if (is_link($path)) throw new RuntimeException('ESTADO_INVALIDO');
-        if (!file_exists($path)) return null;
+        if (!file_exists($path)) {
+            $this->comprobarAusenciaDeEntrega();
+            return null;
+        }
         $s = json_decode((string)file_get_contents($path),true,512,JSON_THROW_ON_ERROR);
         if (!is_array($s) || !preg_match('/\A[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-8[0-9a-f]{3}-[0-9a-f]{12}\z/D',$s['id'] ?? '') || !isset($s['proceso'],$s['estado'],$s['esperados'],$s['pdf'],$s['excel_sha'],$s['fecha'])) throw new RuntimeException('ESTADO_INVALIDO');
         return $s;
     }
+    /**
+     * C85-05C.3: ausencia del puntero no equivale a ausencia
+     * de una entrega. Se ejecuta bajo el bloqueo del receptor.
+     * No reconstruye ni elimina documentos.
+     */
+    private function comprobarAusenciaDeEntrega(): void
+    {
+        $entradas = $this->entradasRecuperacion($this->base);
+
+        foreach ($entradas as $nombre) {
+            if (
+                strcasecmp($nombre, 'actual.json') === 0
+                || preg_match('/\Aestado_[a-f0-9]+\.tmp\z/iD', $nombre)
+            ) {
+                throw new RuntimeException('RECUPERACION_PENDIENTE');
+            }
+        }
+
+        if (! $this->existeEntradaRecuperacion($entradas, 'aspirantes')) {
+            return;
+        }
+
+        $raiz = $this->base.'/aspirantes';
+        $zonas = $this->entradasRecuperacion($raiz);
+
+        foreach (['recepcion', 'temporales'] as $zona) {
+            if (! $this->existeEntradaRecuperacion($zonas, $zona)) {
+                continue;
+            }
+
+            $rutaZona = $raiz.'/'.$zona;
+
+            foreach ($this->entradasRecuperacion($rutaZona) as $id) {
+                if (
+                    preg_match(
+                        '/\A[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-8[0-9a-f]{3}-[0-9a-f]{12}\z/D',
+                        $id
+                    ) !== 1
+                ) {
+                    throw new RuntimeException('RECUPERACION_PENDIENTE');
+                }
+
+                $padre = $rutaZona.'/'.$id;
+                $intentos = $this->entradasRecuperacion($padre);
+
+                // Los directorios padres vacios son residuos ordinarios.
+                if ($intentos === []) {
+                    continue;
+                }
+
+                // La estructura vigente utiliza id/id.
+                if ($intentos !== [$id]) {
+                    throw new RuntimeException('RECUPERACION_PENDIENTE');
+                }
+
+                // Comprobar que el intento es un directorio seguro.
+                $this->entradasRecuperacion($padre.'/'.$id);
+
+                // Nunca ignorar una recepcion sin puntero.
+                // Una copia temporal puede conservarse tras archivar.
+                if (
+                    $zona === 'recepcion'
+                    || ! $this->constaArchivoDeAceptada($id, $entradas)
+                ) {
+                    throw new RuntimeException('RECUPERACION_PENDIENTE');
+                }
+            }
+        }
+    }
+
+    /**
+     * Una enumeracion fallida no constituye evidencia de ausencia.
+     * No seguir enlaces ni rutas que resuelvan a otro destino.
+     */
+    private function entradasRecuperacion(string $ruta): array
+    {
+        clearstatcache(true);
+
+        $real = realpath($ruta);
+
+        if (
+            is_link($ruta)
+            || ! is_dir($ruta)
+            || $real === false
+        ) {
+            throw new RuntimeException('RECUPERACION_PENDIENTE');
+        }
+
+        $normalizar = static function (string $p): string {
+            $p = rtrim(str_replace('\\', '/', $p), '/');
+
+            return PHP_OS_FAMILY === 'Windows'
+                ? strtolower($p)
+                : $p;
+        };
+
+        if ($normalizar($real) !== $normalizar($ruta)) {
+            throw new RuntimeException('RECUPERACION_PENDIENTE');
+        }
+
+        $entradas = @scandir($ruta);
+
+        if ($entradas === false) {
+            throw new RuntimeException('RECUPERACION_PENDIENTE');
+        }
+
+        return array_values(array_diff($entradas, ['.', '..']));
+    }
+
+    private function existeEntradaRecuperacion(
+        array $entradas,
+        string $nombre
+    ): bool {
+        foreach ($entradas as $entrada) {
+            if ($entrada === $nombre) {
+                return true;
+            }
+
+            if (strcasecmp($entrada, $nombre) === 0) {
+                throw new RuntimeException('RECUPERACION_PENDIENTE');
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Solo reconoce la constancia local generada por
+     * archivarAceptada. No declara ni certifica una nueva aceptacion.
+     */
+    private function constaArchivoDeAceptada(
+        string $id,
+        array $entradas
+    ): bool {
+        if (! $this->existeEntradaRecuperacion($entradas, 'historial')) {
+            return false;
+        }
+
+        $historial = $this->base.'/historial';
+
+        if (
+            ! $this->existeEntradaRecuperacion(
+                $this->entradasRecuperacion($historial),
+                $id.'.json'
+            )
+        ) {
+            return false;
+        }
+
+        $ruta = $historial.'/'.$id.'.json';
+
+        if (is_link($ruta) || ! is_file($ruta)) {
+            return false;
+        }
+
+        $contenido = @file_get_contents(
+            $ruta,
+            false,
+            null,
+            0,
+            2097153
+        );
+
+        if (
+            ! is_string($contenido)
+            || strlen($contenido) > 2097152
+        ) {
+            return false;
+        }
+
+        try {
+            $s = json_decode(
+                $contenido,
+                true,
+                32,
+                JSON_THROW_ON_ERROR
+            );
+        } catch (\JsonException) {
+            return false;
+        }
+
+        if (
+            ! is_array($s)
+            || ($s['id'] ?? null) !== $id
+            || ($s['estado'] ?? null) !== 'PENDIENTE_CONCILIACION'
+            || ! is_string($s['proceso'] ?? null)
+            || ! is_string($s['fecha'] ?? null)
+            || ! is_string($s['excel_sha'] ?? null)
+            || preg_match('/\A[a-f0-9]{64}\z/D', $s['excel_sha']) !== 1
+            || ! is_array($s['esperados'] ?? null)
+            || ! is_array($s['pdf'] ?? null)
+            || count($s['esperados']) < 1
+            || count($s['esperados']) > 1000
+            || count($s['esperados']) !== count($s['pdf'])
+        ) {
+            return false;
+        }
+
+        $vistos = [];
+
+        foreach ($s['esperados'] as $folio) {
+            if (
+                ! is_string($folio)
+                || preg_match('/\A[A-Z0-9]{1,100}\z/D', $folio) !== 1
+                || isset($vistos[$folio])
+                || ! is_string($s['pdf'][$folio] ?? null)
+                || preg_match('/\A[a-f0-9]{64}\z/D', $s['pdf'][$folio]) !== 1
+            ) {
+                return false;
+            }
+
+            $vistos[$folio] = true;
+        }
+
+        return true;
+    }
+
     private function save(array $s): void
     {
         $tmp = $this->base.'/estado_'.bin2hex(random_bytes(12)).'.tmp';
