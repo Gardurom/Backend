@@ -213,6 +213,49 @@ BEGIN
             USING ERRCODE = '23514';
     END IF;
 
+    -- GEST-EVA-15:
+    -- Serializar ediciones dirigidas al mismo contexto
+    -- de actividad, grupo y docente propuesto.
+    -- No sustituye la coordinacion con otras funciones
+    -- institucionales de registro.
+
+    PERFORM pg_catalog.pg_advisory_xact_lock(
+        pg_catalog.hashtextextended(
+            'SIGA:EVA:' ||
+            v.id_actividad::text || ':' ||
+            v.id_grupo::text || ':' ||
+            p_trainer::text,
+            0
+        )
+    );
+
+    -- No admitir otra asignacion activa de la misma
+    -- actividad, grupo y docente cuyo periodo se
+    -- superponga con el periodo propuesto.
+
+    IF EXISTS (
+        SELECT 1
+        FROM institutional.academic_evaluation_assignments other_assignment
+        WHERE other_assignment.id_asignacion <> v.id_asignacion
+          AND other_assignment.id_actividad = v.id_actividad
+          AND other_assignment.id_grupo = v.id_grupo
+          AND other_assignment.id_formador = p_trainer
+          AND other_assignment.estado IN (
+              'PROGRAMADA', 'AUTORIZADA'
+          )
+          AND daterange(
+              other_assignment.inicio_actividad::date,
+              other_assignment.fin_actividad::date + 1,
+              '[)'
+          ) && daterange(
+              p_start::date,
+              p_end::date + 1,
+              '[)'
+          )
+    ) THEN
+        RAISE EXCEPTION 'ASIGNACION_PERIODO_SUPERPUESTO'
+            USING ERRCODE = '23505';
+    END IF;
     UPDATE institutional.academic_evaluation_assignments
        SET id_formador = p_trainer,
            funciones = p_function,
