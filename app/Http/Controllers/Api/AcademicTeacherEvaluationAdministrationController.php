@@ -419,7 +419,7 @@ final class AcademicTeacherEvaluationAdministrationController extends Controller
             );
         }
 
-        $orderedIds = DB::table(
+        $orderedAssignments = DB::table(
             'institutional.academic_evaluation_assignments as a'
         )
             ->join(
@@ -438,10 +438,12 @@ final class AcademicTeacherEvaluationAdministrationController extends Controller
             )
             ->orderByDesc('a.created_at')
             ->orderByDesc('a.id_asignacion')
-            ->pluck('a.id_asignacion')
-            ->all();
+            ->get([
+                'a.id_asignacion',
+                'a.id_formador',
+            ]);
 
-        if (count($orderedIds) !== count($rows)) {
+        if (count($orderedAssignments) !== count($rows)) {
             throw new \RuntimeException(
                 'ORDEN_ASIGNACIONES_NO_CONCILIADO'
             );
@@ -449,8 +451,23 @@ final class AcademicTeacherEvaluationAdministrationController extends Controller
 
         $ordered = [];
 
-        foreach ($orderedIds as $id) {
-            $ordered[] = $indexed[$id];
+        foreach ($orderedAssignments as $item) {
+            $id = (string) $item->id_asignacion;
+
+            if (
+                !array_key_exists($id, $indexed) ||
+                $item->id_formador === null
+            ) {
+                throw new \RuntimeException(
+                    'ASIGNACIONES_NO_CONCILIADAS'
+                );
+            }
+
+            $assignment = $indexed[$id];
+            $assignment['id_formador'] =
+                (string) $item->id_formador;
+
+            $ordered[] = $assignment;
         }
 
         $payload['data']['asignaciones'] = $ordered;
