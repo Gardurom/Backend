@@ -630,3 +630,7 @@ require __DIR__.'/academic_cadet_teacher_evaluations.php';
     'siga.access',
     'siga.permission:credenciales.emitir',
 ]);
+
+
+/* SIGA-C2 | REC-09-R01 | Asistente institucional */
+require __DIR__.'/asistente.php';
