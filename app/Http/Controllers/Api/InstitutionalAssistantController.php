@@ -22,6 +22,18 @@ final class InstitutionalAssistantController extends Controller
 
         $intent = $interpreter->interpret($input['mensaje']);
 
+        // Las consultas conocidas no necesitan IA.
+        // El modelo solo puede seleccionar intenciones autorizadas.
+        // No recibe resultados institucionales ni identificadores.
+        if (
+            $intent === null &&
+            $request->user()?->id_persona !== null
+        ) {
+            $intent = app(
+                \App\Actions\InstitutionalAssistantLocalClassifier::class
+            )->classify($input['mensaje']);
+        }
+
         if ($intent === null) {
             return response()->json([
                 'estado' => 'NO_RECONOCIDA',
