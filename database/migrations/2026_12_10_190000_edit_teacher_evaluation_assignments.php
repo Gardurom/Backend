@@ -145,12 +145,24 @@ BEGIN
         WHERE ev.id_asignacion = v.id_asignacion
            OR (
                ev.id_actividad = v.id_actividad
-               AND ev.id_formador = v.id_formador
-               AND ev.periodo && daterange(
-                   v.inicio_actividad::date,
-                   v.fin_actividad::date + 1,
-                   '[)'
-               )
+               AND (
+                    (
+                        ev.id_formador = v.id_formador
+                        AND ev.periodo && daterange(
+                            v.inicio_actividad::date,
+                            v.fin_actividad::date + 1,
+                            '[)'
+                        )
+                    )
+                    OR (
+                        ev.id_formador = p_trainer
+                        AND ev.periodo && daterange(
+                            p_start::date,
+                            p_end::date + 1,
+                            '[)'
+                        )
+                    )
+                )
                AND EXISTS (
                    SELECT 1
                    FROM institutional.academic_teacher_evaluation_eligibilities elig
@@ -188,7 +200,7 @@ BEGIN
           ON c.id_cohorte = g.id_cohorte
         JOIN institutional.academic_evaluation_activities a
           ON a.id_programa = c.id_programa
-         AND a.codigo = btrim(s.codigo_materia)
+         AND a.codigo = COALESCE(NULLIF(btrim(s.codigo_materia), ''), 'MH-' || upper(replace(s.id_materia_horario::text, '-', '')))
          AND a.nombre = btrim(s.nombre_materia)
         WHERE s.id_materia_horario = v.id_materia_horario
           AND a.id_actividad = v.id_actividad
