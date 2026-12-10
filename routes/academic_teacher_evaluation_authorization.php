@@ -43,3 +43,21 @@ Route::post(
     'siga.reauthenticated',
     'throttle:10,1',
 ]);
+
+
+/*
+ * SIGA-C1 | GEST-EVA-04
+ * Edicion controlada de asignaciones programadas.
+ */
+Route::patch(
+    '/academico/evaluacion-docente/asignaciones/{assignment}/editar',
+    \App\Http\Controllers\Api\AcademicTeacherEvaluationEditController::class
+)->whereUuid('assignment')->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:academico.organizacion.registrar',
+    'siga.permission:academico.evaluacion_docente.editar',
+    'siga.reauthenticated',
+    'throttle:10,1',
+]);
