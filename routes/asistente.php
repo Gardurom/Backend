@@ -19,3 +19,17 @@ Route::get(
     'siga.permission:academico.cadete.contexto.ver',
     'throttle:60,1',
 ])->name('asistente.mis-evaluaciones');
+
+
+
+/* SIGA-C2 | REC-09-R02 | Motor de consultas */
+Route::post(
+    '/asistente/consultar',
+    \App\Http\Controllers\Api\InstitutionalAssistantController::class
+)->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:academico.cadete.contexto.ver',
+    'throttle:60,1',
+])->name('asistente.consultar');
