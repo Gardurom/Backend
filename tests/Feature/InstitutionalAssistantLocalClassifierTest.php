@@ -64,8 +64,7 @@ final class InstitutionalAssistantLocalClassifierTest extends TestCase
             self::URL => Http::response([
                 'done' => true,
                 'response' => json_encode([
-                    'intencion' =>
-                        InstitutionalAssistantInterpreter::PENDING,
+                    'intencion' => 'P',
                 ]),
             ]),
         ]);
@@ -99,9 +98,9 @@ final class InstitutionalAssistantLocalClassifierTest extends TestCase
     {
         foreach ([
             '{"intencion":"EJECUTAR_SQL"}',
-            '{"intencion":"MIS_EVALUACIONES","sql":"SELECT 1"}',
-            '{"intencion":"NO_RECONOCIDA"}',
-            '{"intencion":["MIS_EVALUACIONES"]}',
+            '{"intencion":"T","sql":"SELECT 1"}',
+            '{"intencion":"N"}',
+            '{"intencion":["T"]}',
             'SELECT * FROM system.users',
             'Respuesta sin estructura',
         ] as $output) {
@@ -115,7 +114,7 @@ final class InstitutionalAssistantLocalClassifierTest extends TestCase
 
             $this->assertNull(
                 (new InstitutionalAssistantLocalClassifier())
-                    ->classify('Consulta de prueba')
+                    ->classify('Quisiera consultar mis evaluaciones')
             );
         }
     }
@@ -150,7 +149,7 @@ final class InstitutionalAssistantLocalClassifierTest extends TestCase
 
         $this->assertNull(
             (new InstitutionalAssistantLocalClassifier())
-                ->classify('Consulta de prueba')
+                ->classify('Quisiera consultar mis evaluaciones')
         );
     }
 
@@ -162,7 +161,7 @@ final class InstitutionalAssistantLocalClassifierTest extends TestCase
 
         $this->assertNull(
             (new InstitutionalAssistantLocalClassifier())
-                ->classify('Consulta de prueba')
+                ->classify('Quisiera consultar mis evaluaciones')
         );
     }
 
@@ -171,13 +170,13 @@ final class InstitutionalAssistantLocalClassifierTest extends TestCase
         Http::fake([
             self::URL => Http::response([
                 'done' => false,
-                'response' => '{"intencion":"MIS_EVALUACIONES"}',
+                'response' => '{"intencion":"T"}',
             ]),
         ]);
 
         $this->assertNull(
             (new InstitutionalAssistantLocalClassifier())
-                ->classify('Consulta de prueba')
+                ->classify('Quisiera consultar mis evaluaciones')
         );
     }
 }
