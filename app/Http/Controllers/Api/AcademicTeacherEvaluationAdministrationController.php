@@ -634,12 +634,95 @@ final class AcademicTeacherEvaluationAdministrationController extends Controller
     // SIGA-C1 | EVA-O10-I01
     public function institutionalReport(Request $request): JsonResponse
     {
+        $report = $this->evaluationReport(
+            'ADMIN',
+            null,
+            $request
+        );
+
+        $rows = $report['asignaciones'] ?? null;
+
+        if (!is_array($rows)) {
+            throw new \RuntimeException(
+                'CONCENTRADO_ASIGNACIONES_INVALIDO'
+            );
+        }
+
+        $ids = [];
+
+        foreach ($rows as $row) {
+            if (!is_array($row)) {
+                throw new \RuntimeException(
+                    'CONCENTRADO_FILA_INVALIDA'
+                );
+            }
+
+            $id = (string) ($row['id_asignacion'] ?? '');
+
+            if ($id === '' || isset($ids[$id])) {
+                throw new \RuntimeException(
+                    'CONCENTRADO_IDENTIDAD_INVALIDA'
+                );
+            }
+
+            $ids[$id] = true;
+        }
+
+        if ($ids !== []) {
+            $linked = DB::table(
+                'institutional.academic_evaluation_assignments as a'
+            )
+                ->join(
+                    'institutional.academic_class_schedule_subjects as s',
+                    's.id_materia_horario',
+                    '=',
+                    'a.id_materia_horario'
+                )
+                ->whereIn('a.id_asignacion', array_keys($ids))
+                ->get([
+                    'a.id_asignacion',
+                    's.id_horario',
+                ]);
+
+            $horarios = [];
+
+            foreach ($linked as $item) {
+                $id = (string) $item->id_asignacion;
+
+                if (isset($horarios[$id])) {
+                    throw new \RuntimeException(
+                        'CONCENTRADO_HORARIO_DUPLICADO'
+                    );
+                }
+
+                $horarios[$id] = (string) $item->id_horario;
+            }
+
+            if (count($horarios) !== count($ids)) {
+                throw new \RuntimeException(
+                    'CONCENTRADO_HORARIOS_INCOMPLETOS'
+                );
+            }
+
+            foreach ($rows as &$row) {
+                $id = (string) $row['id_asignacion'];
+
+                if (!isset($horarios[$id])) {
+                    throw new \RuntimeException(
+                        'CONCENTRADO_HORARIO_NO_LOCALIZADO'
+                    );
+                }
+
+                $row['id_horario'] = $horarios[$id];
+            }
+
+            unset($row);
+        }
+
+        $report['asignaciones'] = $rows;
+
         return response()->json([
-            'data' => $this->evaluationReport(
-                'ADMIN',
-                null,
-                $request
-            ),
+            'data' => $report,
         ]);
     }
 }
