@@ -33,3 +33,23 @@ Route::post(
     'siga.permission:academico.cadete.contexto.ver',
     'throttle:60,1',
 ])->name('asistente.consultar');
+
+
+Route::post('/asistente/transcribir', function (
+    \Illuminate\Http\Request $request,
+    \App\Actions\TranscribeInstitutionalAudio $service
+) {
+    abort_unless(
+        $request->header('Content-Type') === 'application/octet-stream',
+        415
+    );
+
+    return response()->json(
+        $service->transcribe($request->getContent())
+    );
+})->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'throttle:10,1',
+])->name('asistente.transcribir');
