@@ -30,7 +30,6 @@ Route::post(
     'auth:sanctum',
     'siga.session.absolute',
     'siga.access',
-    'siga.permission:academico.cadete.contexto.ver',
     'throttle:60,1',
 ])->name('asistente.consultar');
 
