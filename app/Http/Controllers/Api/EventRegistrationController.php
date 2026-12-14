@@ -64,11 +64,32 @@ final class EventRegistrationController extends Controller
             $query->where('r.estado', $filters['estado']);
         }
 
-        return response()->json(
-            $query->orderBy('r.fecha_registro')
-                ->orderBy('r.id_inscripcion')
-                ->paginate(20)
-        );
+        // REC-11-R01A: asistencia consolidada sin filtros de paginacion.
+        $summary = DB::table('institutional.event_registrations as r')
+            ->leftJoin('institutional.event_entries as e',
+                'e.id_inscripcion', '=', 'r.id_inscripcion')
+            ->where('r.id_evento', $evento)
+            ->selectRaw("
+                COUNT(*) AS total,
+                COUNT(*) FILTER (WHERE r.estado = 'REGISTRADA') AS registradas,
+                COUNT(*) FILTER (WHERE r.estado = 'CONFIRMADA') AS confirmadas,
+                COUNT(*) FILTER (WHERE r.estado = 'LISTA_ESPERA') AS lista_espera,
+                COUNT(*) FILTER (WHERE r.estado = 'CANCELADA') AS canceladas,
+                COUNT(e.id_inscripcion) AS entradas_registradas,
+                COUNT(*) FILTER (WHERE r.estado = 'CONFIRMADA'
+                    AND e.id_inscripcion IS NULL) AS confirmadas_sin_entrada
+            ")->first();
+
+        $page = $query->selectRaw("EXISTS (
+            SELECT 1 FROM institutional.event_entries e
+            WHERE e.id_inscripcion = r.id_inscripcion
+        ) AS asistencia_registrada")
+            ->orderBy('r.fecha_registro')
+            ->orderBy('r.id_inscripcion')->paginate(20)->toArray();
+
+        $page['resumen_asistencia'] = array_map('intval', (array) $summary);
+
+        return response()->json($page);
     }
 
     public function store(Request $request, string $evento): JsonResponse
