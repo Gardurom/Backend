@@ -118,3 +118,53 @@ Frontend: 07132d25ed07b21e3f183c0e68c2a7c78b7378e9
 
 Los commits de publicación se identificarán en el
 historial oficial de GitHub.
+
+## CAD-IND-20261214-001
+
+- Fecha: 2026-12-14.
+- Equipo responsable: SIGA-C1.
+- Contrato aplicable: CID-SIGA v1.2.
+- Modulo: Organizacion Academica.
+- Alcance: integracion del registro individual de cadetes.
+- Publicacion: incremento autorizado; no representa cierre integral del modulo.
+- Coordinacion de rutas: confirmada por el operador en CAD-IND-09-R01.
+
+### Versiones de partida
+
+- Backend: ec952b1583cafa8e1651d60d36f67fb970f385a5.
+- Frontend: 956151a7b7e421f42810d92b1fd3465820721ae1.
+
+### Avance incluido
+
+- Controlador institucional de prevalidacion y registro individual.
+- Dos rutas academicas protegidas por los permisos institucionales.
+- Reautenticacion reciente para la confirmacion.
+- Componente Angular independiente y montaje en Gestion de Cadetes.
+- Reutilizacion de contratos institucionales Persona-Usuario.
+- Conservacion de la carga masiva Excel.
+
+### Evidencia local verificada
+
+- CAD-IND-09-R01: integracion tecnica aprobada.
+- CAD-IND-10-R06: prevalidacion real aprobada.
+- CAD-IND-11-R05: confirmacion idempotente real HTTP 201, sin nuevas entidades ni cambios institucionales.
+- CAD-IND-12-R02: interfaz real validada mediante automatizacion.
+- CAD-IND-13-R02: conciliacion fast-forward aprobada.
+- CAD-IND-13-R06: conciliacion historica de cadetes y grupos.
+- CAD-IND-14-R01: sintaxis PHP y contratos Excel protegidos.
+- CAD-IND-14-R02: G02, dos rutas, seguridad y compilacion Angular aprobados.
+
+### Funcionalidad pendiente de prueba
+
+- Alta integral de una Persona y un Usuario genuinamente nuevos.
+- El padron historico no proporciona un candidato apto para emitir una matricula nueva.
+- Los 138 cadetes sin coincidencia de identidad corresponden a los grupos faltantes 4 a 9, tienen matricula historica y requieren revision de nombres.
+- La recuperacion historica constituye una tarea independiente.
+- No se declara concluida la validacion integral del alta nueva.
+
+### Control de publicacion
+
+- Publicacion exclusivamente incremental, autorizada por el operador.
+- Dos archivos de codigo Backend, dos archivos Frontend y este registro documental.
+- Sin cambios en la base institucional, migraciones, instalaciones, permisos existentes, carga masiva Excel o equipo SIGA-C2.
+- Los identificadores definitivos de ambos commits se verificaran mediante el historial y las referencias remotas de GitHub.

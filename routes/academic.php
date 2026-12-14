@@ -344,3 +344,31 @@ Route::patch(
     'siga.permission:academico.formador.contexto.ver',
     'throttle:60,1',
 ]);
+
+
+// SIGA-C1 | CAD-IND-09-R01
+// Registro individual independiente de la importacion XLSX.
+Route::middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:personas.ver',
+    'siga.permission:personas.crear',
+    'siga.permission:academico.organizacion.ver',
+    'siga.permission:academico.participantes.registrar',
+])->group(function (): void {
+    Route::post(
+        '/academico/cadetes/individual/prevalidar',
+        [\App\Http\Controllers\Api\AcademicIndividualCadetController::class, 'preview']
+    )->middleware('throttle:60,1');
+
+    Route::post(
+        '/academico/cadetes/individual',
+        [\App\Http\Controllers\Api\AcademicIndividualCadetController::class, 'store']
+    )->middleware([
+        'siga.permission:usuarios.crear',
+        'siga.permission:usuarios.asignar_perfiles',
+        'siga.reauthenticated',
+        'throttle:10,1',
+    ]);
+});
