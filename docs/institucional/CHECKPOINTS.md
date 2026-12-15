@@ -168,3 +168,107 @@ historial oficial de GitHub.
 - Dos archivos de codigo Backend, dos archivos Frontend y este registro documental.
 - Sin cambios en la base institucional, migraciones, instalaciones, permisos existentes, carga masiva Excel o equipo SIGA-C2.
 - Los identificadores definitivos de ambos commits se verificaran mediante el historial y las referencias remotas de GitHub.
+
+## SIGA-C2-EF-20261214-001
+
+**Fecha:** 2026-12-14
+**Contrato:** CID-SIGA v1.2
+**Equipo:** SIGA-C2
+**Tarea:** EF-02
+**Responsable IA:** IA-EF-C2
+**Modulo:** Estado de Fuerza
+
+### Decisiones
+
+- Desarrollar el modulo de Estado de Fuerza.
+- Integrar gestion de personal y gestion geoespacial.
+- Reutilizar Persona-Usuario, PostgreSQL y PostGIS.
+- Separar estatus laboral de identidad y acceso.
+- Aplicar seguimiento geoespacial autorizado,
+  restringido y auditable.
+- Respetar los contratos de otros modulos.
+
+### Versiones iniciales
+
+Backend: ec952b1583cafa8e1651d60d36f67fb970f385a5
+Frontend: 956151a7b7e421f42810d92b1fd3465820721ae1
+
+### Validacion
+
+EF-01-P01-R01: APROBADO.
+
+### Documentacion
+
+- ASIGNACION_TRABAJOS.md
+- CHECKPOINTS.md
+- ESTADO_FUERZA.md
+
+Estado: asignacion y diseno inicial.
+Implementacion funcional: pendiente.
+Publicacion: pendiente.
+
+## SIGA-C2-EF-20261214-002
+
+**Fecha:** 2026-12-14
+**Contrato:** CID-SIGA v1.2
+**Equipo:** SIGA-C2
+**Tarea:** EF-02
+**Modulo:** Estado de Fuerza
+
+### Incremento implementado
+
+- Modelo institucional WorkforceMember.
+- Tabla institutional.workforce_members.
+- Identidad vinculada a institutional.persons.
+- UUID v7 generado por PostgreSQL.
+- Identificador laboral unico y normalizado.
+- Estatus laborales ACTIVO y BAJA.
+- Atribucion de registro mediante system.users.
+- Privilegios restringidos de siga_app.
+
+### Evidencia de validacion
+
+EF-02-P03-R04:
+40 pruebas estructurales aprobadas.
+Migracion real transaccional y rollback confirmado.
+
+EF-02-P04:
+18 pruebas aprobadas.
+Migracion permanente instalada en SIGA-C2.
+Lectura e insercion reales con siga_app.
+UPDATE, DELETE y TRUNCATE denegados.
+Rollback de registros temporales confirmado.
+
+Total: 58 pruebas aprobadas.
+Migraciones instaladas por este incremento: 1.
+Registros laborales residuales: 0.
+
+### Conciliacion interequipos
+
+EF-02-P05-R01: APROBADO.
+Integracion fast-forward en ambos repositorios.
+Checkpoint CAD-IND-20261214-001 de SIGA-C1 conservado.
+Cinco archivos locales EF-02 conservados.
+Sin conflictos pendientes.
+
+### Versiones conciliadas
+
+Backend: ace2852707e00fd7ff521276f8bed9420cc974ec
+Frontend: fc192967bff247665548579651ebde692231251b
+
+### Alcance pendiente
+
+- Permisos funcionales.
+- API de gestion del personal.
+- Interfaz Angular.
+- Historial laboral y Kardex.
+- Gestion geoespacial.
+
+### Publicacion
+
+Incremento preparado para publicacion autorizada.
+La confirmacion se determinara mediante la coincidencia
+del commit local con GitHub main.
+
+La instalacion en otros equipos requiere autorizacion
+independiente de migraciones.

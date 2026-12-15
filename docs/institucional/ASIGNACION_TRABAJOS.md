@@ -95,6 +95,7 @@ Este registro se actualizará con asignaciones reales.
 | PENDIENTE | SIGA-C1 | Evaluación docente | Por registrar | PENDIENTE | - |
 | PENDIENTE | SIGA-C2 | Credencialización y QR | Por registrar | PENDIENTE | - |
 | PENDIENTE | SIGA-C2 | Asistente institucional | Por registrar | PENDIENTE | - |
+| EF-02 | SIGA-C2 | Estado de Fuerza | IA-EF-C2 | PENDIENTE_PUBLICACION | - |
 
 Las filas anteriores describen áreas de responsabilidad;
 no constituyen asignaciones activas.
