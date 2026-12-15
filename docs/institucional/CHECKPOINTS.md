@@ -381,3 +381,68 @@ historial Git y la referencia oficial de GitHub.
 
 La instalacion de migraciones en otros equipos
 requiere autorizacion independiente.
+
+## SIGA-C2-EF03-UI-20261214-001
+
+**Fecha:** 2026-12-14
+**Contrato:** CID-SIGA v1.2
+**Equipo responsable:** SIGA-C2
+**Tarea:** EF-03
+**Modulo:** Estado de Fuerza
+**Responsable IA:** IA-EF-C2
+
+### Incremento Angular
+
+- Menu institucional Estado de Fuerza / Personal.
+- Ruta protegida /estado-fuerza/personal.
+- Integracion con las cuatro rutas reales del Backend.
+- Padron, busqueda, filtros y paginacion.
+- Seleccion de Persona activa existente.
+- Formulario de incorporacion laboral.
+- Confirmacion expresa y reautenticacion SIGA.
+- Presentacion de ficha individual.
+- Manejo de errores y resultados inciertos.
+- Sin creacion automatica de Personas ni Usuarios.
+
+### Evidencia
+
+EF-03-P06: APROBADO_TECNICAMENTE.
+Seis archivos implementados.
+Compilacion Angular aprobada.
+
+EF-03-P07: APROBADO_SIN_ALTAS.
+32 pruebas funcionales aprobadas mediante Microsoft Edge.
+Autenticacion y autorizacion administrativas reales.
+Ruta anonima protegida.
+Menu autorizado visible.
+Padron real y filtros ACTIVO y BAJA comprobados.
+Busqueda y seleccion de Persona activa real.
+Bloqueo de alta sin confirmacion.
+Formulario incompleto rechazado sin solicitudes POST.
+Cancelacion sin registros laborales.
+Cierre de sesion e invalidacion comprobados.
+Personal inicial: 0.
+Personal final: 0.
+Sin mocks, interceptaciones o datos laborales ficticios.
+
+### Pendientes
+
+- Alta laboral exitosa mediante HTTP e interfaz Angular.
+- Ficha individual con registro laboral existente.
+- Paginacion con mas de veinte registros laborales reales.
+- Denegacion HTTP para usuario autenticado restringido.
+- Bloqueo por expiracion de reautenticacion.
+
+### Referencias
+
+Backend API: 65c6d3fc0546e4c5e4eede7964d317aa590401b7
+Frontend inicial: 72442d0480f66b0687b40b922deb07c03eeb6cfb
+Frontend del incremento: 4ee9f4ba03190c95e7d6146e860ac944a8e1b2cb
+
+### Dictamen
+
+Incremento Angular implementado y validado dentro
+del alcance documentado.
+Publicacion incremental autorizada.
+EF-03 permanece en desarrollo.
+No se declara concluido el modulo Estado de Fuerza.
