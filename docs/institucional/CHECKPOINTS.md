@@ -272,3 +272,112 @@ del commit local con GitHub main.
 
 La instalacion en otros equipos requiere autorizacion
 independiente de migraciones.
+
+## SIGA-C2-EF-20261214-003
+
+**Equipo:** SIGA-C2
+**Tarea:** EF-03
+**Contrato:** CID-SIGA v1.2
+**Responsable IA:** IA-EF-C2
+
+### Continuidad
+
+EF-02 publicado y validado.
+Backend: 7df4a5d78d7ff4442e2d3aa6d370a4c17e2158d3
+Frontend: fc192967bff247665548579651ebde692231251b
+
+### Alcance EF-03
+
+- Listado y consulta de personal.
+- Busqueda de Personas activas disponibles.
+- Registro laboral sobre Persona existente.
+- Auditoria en system.activities.
+- Validacion de duplicados.
+- Reautenticacion para registrar personal.
+- Permisos estado_fuerza.ver y estado_fuerza.registrar.
+- Interfaz Angular en incremento posterior.
+
+No crear Personas ni Usuarios desde el registro laboral.
+
+Contrato de rutas independiente:
+routes/estado_fuerza.php.
+
+Aprovisionamiento inicial propuesto exclusivamente
+para ROL_ADMIN_SISTEMA, sujeto a autorizacion de migracion.
+
+Estado: EN_DESARROLLO.
+
+
+## SIGA-C2-EF03-API-20261214-001
+
+**Fecha:** 2026-12-14
+**Contrato:** CID-SIGA v1.2
+**Equipo responsable:** SIGA-C2
+**Tarea:** EF-03
+**Modulo:** Estado de Fuerza
+**Responsable IA:** IA-EF-C2
+
+### Incremento Backend
+
+- Controlador WorkforceMemberController.
+- Consulta paginada de personal.
+- Busqueda y filtros de estatus laboral.
+- Consulta de ficha individual.
+- Busqueda de Personas disponibles para incorporacion.
+- Registro laboral vinculado a Persona existente.
+- Auditoria institucional de la incorporacion.
+- Sin creacion automatica de Personas o Usuarios.
+- Permisos estado_fuerza.ver y estado_fuerza.registrar.
+- Asignacion inicial exclusiva a ROL_ADMIN_SISTEMA.
+- Autenticacion Sanctum, elegibilidad, autorizacion
+  y reautenticacion reciente para el registro.
+
+### Evidencia local SIGA-C2
+
+- EF-03-P01-R01: cuatro rutas y middleware verificados.
+- EF-03-P02-R01: 37 pruebas funcionales aprobadas.
+- Registro y auditoria temporales revertidos.
+- Sin registros residuales de personal ni auditoria.
+- Posible avance autorizado de secuencia de auditoria,
+  no revertido ni reiniciado.
+- EF-03-P03-R02: 27 pruebas aprobadas.
+- Migracion de permisos instalada con autorizacion.
+- Dos permisos y dos reglas instalados.
+- Permisos y reglas preexistentes intactos.
+- Cinco usuarios habilitados evaluados:
+  uno autorizado y cuatro sin permisos de Estado de Fuerza.
+- EF-03-P04: 29 pruebas HTTP administrativas aprobadas.
+- Autenticacion, CSRF, consulta, filtros, validacion,
+  reautenticacion y cierre de sesion comprobados.
+- Personal inicial: 0.
+- Personal final: 0.
+
+### Validaciones pendientes
+
+- Denegacion HTTP para un usuario autenticado restringido.
+- Alta exitosa mediante HTTP con persistencia controlada.
+- Bloqueo por expiracion de reautenticacion.
+- Interfaz Angular y validacion integral.
+
+La verificacion directa del controlador acredita el
+registro y la auditoria reales bajo transaccion.
+No sustituye las pruebas HTTP integrales pendientes.
+
+### Versiones de partida
+
+Backend: 7df4a5d78d7ff4442e2d3aa6d370a4c17e2158d3
+Frontend: 72442d0480f66b0687b40b922deb07c03eeb6cfb
+
+### Estado del incremento
+
+Backend implementado y validado dentro del alcance
+documentado. Publicacion incremental autorizada.
+
+La tarea EF-03 permanece en desarrollo.
+No se declara concluido el modulo Estado de Fuerza.
+
+El commit definitivo se identificara mediante el
+historial Git y la referencia oficial de GitHub.
+
+La instalacion de migraciones en otros equipos
+requiere autorizacion independiente.
