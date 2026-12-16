@@ -22,6 +22,8 @@
 - El cierre funcional exige evidencia de operación real.
 - Una publicación parcial no equivale a módulo concluido.
 
+- Todo proceso funcional debe contar con un rol institucional y permisos especificos; cuando no exista un rol compatible, su creacion requerira autorizacion institucional.
+
 ## 2. Responsabilidades de SIGA-C2
 
 Equipo: DESKTOP-DE7CCHE
@@ -97,6 +99,7 @@ Este registro se actualizará con asignaciones reales.
 | PENDIENTE | SIGA-C2 | Asistente institucional | Por registrar | PENDIENTE | - |
 | EF-02 | SIGA-C2 | Estado de Fuerza | IA-EF-C2 | PUBLICADA | 7df4a5d78d7ff4442e2d3aa6d370a4c17e2158d3 |
 | EF-03 | SIGA-C2 | Gestion de personal | IA-EF-C2 | EN_DESARROLLO | - |
+| EF-04 | SIGA-C2 | Adscripciones y Kardex | IA-EF-C2 | ASIGNADA | - |
 
 Las filas anteriores describen áreas de responsabilidad;
 no constituyen asignaciones activas.

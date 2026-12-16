@@ -140,3 +140,81 @@ Conciliacion SIGA-C1/SIGA-C2 aprobada.
 
 API, interfaz, permisos funcionales, historial laboral
 y gestion geoespacial permanecen pendientes.
+
+## Control de acceso del Estado de Fuerza
+
+Rol institucional: ROL_ESTADO_FUERZA.
+Nombre: Gestor de Estado de Fuerza.
+
+Permisos iniciales:
+- estado_fuerza.ver
+- estado_fuerza.registrar
+- personas.ver
+
+El permiso personas.ver es requisito vigente del
+proceso de seleccion de personas para el alta laboral.
+
+Cada proceso nuevo de Estado de Fuerza requerira
+permisos especificos y reglas explicitas asociadas
+al rol institucional correspondiente.
+
+No se asignaran roles automaticamente a las personas
+incorporadas al padron laboral.
+
+La asignacion de usuarios se realizara mediante
+los mecanismos institucionales autorizados.
+
+Se conserva la matriz del ROL_ADMIN_SISTEMA.
+
+## EF-04: Adscripciones y Kardex
+
+Modelo persistente:
+
+- institutional.workforce_units.
+- institutional.workforce_assignments.
+- institutional.workforce_assignment_history.
+
+Las unidades permiten una estructura jerarquica.
+
+Cada incorporacion o traslado genera un registro historico.
+Los movimientos son efectivos al momento del registro.
+La fecha de fin de cada adscripcion se deriva del siguiente
+movimiento mediante una vista institucional.
+
+Las adscripciones no se sobrescriben ni se eliminan
+mediante siga_app. Se prohiben ramificaciones del historial,
+asignaciones a personal inactivo y unidades inactivas.
+
+Los traslados requieren motivo.
+
+Permisos funcionales:
+
+- estado_fuerza.unidades.ver.
+- estado_fuerza.unidades.administrar.
+- estado_fuerza.adscripciones.ver.
+- estado_fuerza.adscripciones.gestionar.
+- estado_fuerza.kardex.ver.
+
+Asignados a ROL_ESTADO_FUERZA y ROL_ADMIN_SISTEMA.
+
+No se asignan usuarios automaticamente.
+
+API e interfaz pendientes de implementacion.
+
+### Integracion API e interfaz EF04
+
+Referencia: SIGA-C2-EF04-API-UI-20261215-001
+
+Las operaciones de unidades, adscripcion inicial, traslado y consulta de kardex cuentan con rutas protegidas mediante permisos institucionales especificos.
+
+Las operaciones de escritura incorporan reautenticacion reciente y auditoria. El historial persistente se conserva mediante el modelo de movimientos previamente instalado.
+
+Estado: validacion tecnica aprobada. Pendiente la prueba funcional integral EF-04-P05.
+
+### Consolidacion EF04
+
+Prueba integral de unidades, adscripciones, traslados y kardex: aprobada con 35 comprobaciones.
+
+Persistencia y auditoria verificadas. Escenario temporal retirado sin residuos.
+
+Publicacion autorizada en EF-04-P06. Permanece pendiente la prueba con un usuario asignado especificamente al ROL_ESTADO_FUERZA.

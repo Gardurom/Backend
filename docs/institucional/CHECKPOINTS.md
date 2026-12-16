@@ -446,3 +446,198 @@ del alcance documentado.
 Publicacion incremental autorizada.
 EF-03 permanece en desarrollo.
 No se declara concluido el modulo Estado de Fuerza.
+
+## SIGA-C2-EF04-20261214-001
+
+**Fecha:** 2026-12-14
+**Contrato:** CID-SIGA v1.2
+**Equipo responsable:** SIGA-C2
+**Responsable IA:** IA-EF-C2
+**Tarea:** EF-04
+**Modulo:** Estado de Fuerza
+
+### Resultado precedente EF-03
+
+- EF-03-P09-P03-R04: APROBADO.
+- Alta laboral real mediante Angular y HTTP 201.
+- 27 comprobaciones de navegador aprobadas.
+- Reautenticacion, padron y ficha individual verificados.
+- Registro laboral y auditoria reales comprobados.
+- Limpieza exclusiva posterior confirmada.
+- Residuos de personal y auditoria: cero.
+- Persona y cuenta original conservadas.
+- Repositorios alineados y limpios al finalizar la prueba.
+
+### Pendientes EF-03
+
+- Denegacion HTTP de usuario autenticado restringido.
+- Bloqueo por expiracion de reautenticacion.
+- Paginacion con mas de veinte registros laborales.
+
+Se mantienen como pendientes de validacion.
+No se repetiran las pruebas aprobadas sin causa tecnica.
+
+### Nueva tarea EF-04
+
+Adscripciones y Kardex institucional.
+
+Entrada: personal registrado y estructura organizacional.
+
+Salida: adscripcion vigente e historial individual consultable.
+
+Producto: gestion de adscripciones e historial laboral
+con persistencia, permisos, auditoria e interfaz real.
+
+Reglas:
+
+- Reutilizar la identidad institucional.
+- Reutilizar catalogos organizacionales compatibles si existen.
+- No mezclar automaticamente organizacion academica y laboral.
+- Conservar historial de adscripciones.
+- No sobrescribir antecedentes.
+- Evitar adscripciones incompatibles o simultaneas segun
+  las reglas institucionales que se aprueben.
+- No ejecutar migraciones sin autorizacion.
+
+### Versiones de partida
+
+Backend: da1af940b199225d902c894e2d5f1fb46b051890
+
+Frontend: 4ee9f4ba03190c95e7d6146e860ac944a8e1b2cb
+
+### Estado
+
+EF-03: alta integral validada; pendientes declarados.
+
+EF-04: asignada; modelo organizacional en preparacion.
+
+Publicacion documental pendiente de autorizacion.
+No se declara concluido el modulo Estado de Fuerza.
+
+## SIGA-C2-EF04-ROL-20261214-001
+
+**Fecha:** 2026-12-14
+**Contrato:** CID-SIGA v1.2
+**Equipo responsable:** SIGA-C2
+**Tarea:** EF-04
+**Responsable IA:** IA-EF-C2
+
+### Decision institucional
+
+Todo proceso funcional debera estar asociado a un
+rol institucional y permisos especificos.
+
+### Rol implementado
+
+ROL_ESTADO_FUERZA: Gestor de Estado de Fuerza.
+
+Reglas autorizadas:
+- estado_fuerza.ver: ALLOW.
+- estado_fuerza.registrar: ALLOW.
+- personas.ver: ALLOW.
+
+Migracion: 2026_12_15_000000_provision_workforce_role.
+
+### Evidencia
+
+- Rol instalado mediante siga_migrator.
+- Tres reglas expresamente autorizadas.
+- Catalogo de permisos preexistentes conservado.
+- Roles y reglas preexistentes conservados.
+- Asignaciones de usuarios intactas.
+- Lectura del nuevo rol y permisos mediante siga_app.
+- Cero usuarios asignados automaticamente.
+- Publicacion de codigo pendiente de autorizacion.
+
+La autenticacion de un usuario con este rol sera
+verificada cuando se autorice su asignacion.
+
+Siguiente incremento: modelo persistente de
+adscripciones y Kardex.
+
+## SIGA-C2-EF04-MODELO-20261215-001
+
+**Fecha:** 2026-12-15
+**Contrato:** CID-SIGA v1.2
+**Equipo responsable:** SIGA-C2
+**Tarea:** EF-04
+**Responsable IA:** IA-EF-C2
+
+### Incremento
+
+Modelo persistente de unidades organizacionales,
+adscripciones historicas y Kardex.
+
+Migracion: 2026_12_15_010000_create_workforce_assignments.
+
+Dos modelos Eloquent implementados.
+
+Cinco permisos creados y diez reglas asociadas
+a ROL_ESTADO_FUERZA y ROL_ADMIN_SISTEMA.
+
+### Validacion
+
+Instalacion mediante migracion Laravel autorizada.
+
+Tablas y vista disponibles desde siga_app.
+Actualizacion, eliminacion y truncado denegados.
+Restricciones de continuidad historica instaladas.
+Roles, permisos anteriores y asignaciones conservados.
+
+Sin registros ficticios permanentes.
+Sin usuarios asignados automaticamente.
+
+### Estado
+
+Modelo persistente instalado.
+Validacion estructural aprobada.
+Operacion integral pendiente de API e interfaz.
+Publicacion pendiente de autorizacion.
+
+Siguiente incremento: API y gestion funcional Angular.
+
+## SIGA-C2-EF04-API-UI-20261215-001
+
+- Equipo: SIGA-C2.
+- Incremento: EF-04-P04-R01.
+- Implementacion: API e interfaz Angular de unidades, adscripciones, traslados y kardex.
+- Ruta Angular: /estado-fuerza/adscripciones.
+- Rutas API verificadas directamente en Laravel: 5.
+- Autenticacion, elegibilidad, sesion absoluta y permisos especificos: aprobados.
+- Reautenticacion y limitacion de solicitudes para operaciones de escritura: verificadas.
+- Compilacion Angular: aprobada.
+- Implementacion EF04 previa: conservada.
+- Rol institucional: ROL_ESTADO_FUERZA.
+- Modelo persistente previamente instalado: conservado.
+- Pruebas EF03: no repetidas.
+- Validacion funcional integral EF04: pendiente.
+- Publicacion: pendiente de autorizacion.
+
+## SIGA-C2-EF04-INTEGRAL-20261215-001
+
+- Equipo: SIGA-C2.
+- Incremento: EF-04-P05.
+- Prueba integral real: aprobada.
+- Unidad raiz y unidad subordinada: aprobadas.
+- Adscripcion inicial y traslado: aprobados.
+- Kardex historico y adscripcion vigente: aprobados.
+- Auditoria de operaciones: verificada.
+- Reautenticacion real: aprobada.
+- Eliminacion exclusiva de registros temporales: confirmada.
+- Linea base institucional: restablecida.
+- EF03: no se repitieron pruebas aprobadas.
+- Perfil operativo ROL_ESTADO_FUERZA: pendiente de prueba con usuario asignado.
+- Publicacion: pendiente de autorizacion.
+
+## SIGA-C2-EF04-PUBLICACION-20261216-001
+
+- Equipo: SIGA-C2.
+- Incremento: EF-04-P06.
+- Referencia: SIGA-C2-EF04-INTEGRAL-20261215-001.
+- Validacion integral: 35 comprobaciones aprobadas.
+- Persistencia, kardex y auditoria: aprobados.
+- Limpieza administrativa: confirmada sin residuos.
+- Publicacion de Backend y Frontend: autorizada expresamente.
+- Confirmacion efectiva: Guardian G02 final.
+- Pendiente: usuario operativo asignado a ROL_ESTADO_FUERZA.
+- Siguiente incremento: EF-05.
