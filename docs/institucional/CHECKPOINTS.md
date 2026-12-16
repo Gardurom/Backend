@@ -641,3 +641,54 @@ Siguiente incremento: API y gestion funcional Angular.
 - Confirmacion efectiva: Guardian G02 final.
 - Pendiente: usuario operativo asignado a ROL_ESTADO_FUERZA.
 - Siguiente incremento: EF-05.
+
+
+---
+
+## CAD-USR-03-R07 - Usuario funcional desde registro individual de cadetes
+
+- Fecha de registro: 2026-12-15 20:02:30 -06:00
+- Equipo responsable: SIGA-C1.
+- Contrato: CID-SIGA v1.2.
+- Alcance: activacion institucional individual de una cuenta de cadete.
+- Backend base: 2d1e7ddbb02945b0d8a5a29cd8956ec5bf716b4c.
+- Frontend base: d98427178fde0566c64a61a30f333e888294859c.
+- SHA256 controlador: F5F0587340D7441F9F6D9F4893782040E45A448D5340B21C85E71C0323F1A458.
+- SHA256 componente Angular: A00CF1470ACBF51A3FCB7DB47A4FD727AE2E1B29E071DC97A85506074BAF8E7F.
+
+### Integracion
+
+- Reutilizacion de las acciones institucionales de identidad, usuario, perfil, rol y acceso.
+- Autorizacion expresa y reautenticacion del operador.
+- Emision inicial de credencial, asignacion exclusiva de ROL_CADETE y habilitacion.
+- Presentacion privada de credenciales y confirmacion de entrega personal.
+- Sin rutas, permisos, migraciones ni dependencias nuevas.
+- Carga masiva de Excel preservada.
+
+### Evidencia funcional aprobada
+
+- CAD-USR-02-R03: usuario funcional entregado mediante operaciones institucionales existentes.
+- CAD-USR-03-R01: validacion PHP y Angular aprobada.
+- CAD-USR-03-R07: preparacion historica individual autorizada y verificada.
+- Matricula historica original preservada.
+- Alta de usuario desde el formulario Angular real: HTTP 201.
+- Inicio de sesion real del cadete: HTTP 204.
+- Sesion autenticada y contexto academico accesibles.
+- Exactamente un rol, un perfil y una auditoria de emision inicial.
+- Entrega personal confirmada y cierre de ambas sesiones.
+- Sin duplicidades en la operacion verificada.
+
+### Limite de la validacion
+
+La prueba R07 utilizo una Persona e incorporacion historicas preparadas
+previamente mediante acciones institucionales, en una transaccion autorizada
+separada. Permanece pendiente la prueba integral de la rama que crea
+simultaneamente una Persona nueva y su Usuario en la misma transaccion.
+
+La conciliacion del resto del padron historico permanece como tarea independiente.
+
+### Dictamen
+
+USUARIO_NUEVO_FUNCIONAL_ENTREGADO.
+Publicacion incremental autorizada para los dos archivos de integracion
+y este registro documental, sin intervencion de SIGA-C2.

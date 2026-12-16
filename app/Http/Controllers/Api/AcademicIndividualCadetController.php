@@ -85,6 +85,30 @@ final class AcademicIndividualCadetController extends Controller
             );
         }
 
+        $activationRequested = ! $preview
+            && $request->boolean('activar_cuenta');
+
+        $activationPermissions = [
+            'usuarios.ver',
+            'usuarios.asignar_roles',
+            'usuarios.habilitar',
+        ];
+
+        $canActivate = true;
+
+        foreach ($activationPermissions as $permission) {
+            if (
+                ! app(PermissionResolver::class)
+                    ->allows($actor, $permission)
+            ) {
+                $canActivate = false;
+            }
+        }
+
+        if ($activationRequested) {
+            abort_unless($canActivate, 403);
+        }
+
         $rules = [
             'rfc' => ['required', 'string', 'max:13'],
             'nombres' => ['required', 'string', 'max:100'],
@@ -113,7 +137,38 @@ final class AcademicIndividualCadetController extends Controller
             ? ['prohibited']
             : ['required', 'in:DATOS_INSTITUCIONALES_REALES'];
 
+        $rules['activar_cuenta'] = $preview
+            ? ['prohibited']
+            : ['sometimes', 'boolean'];
+
+        $rules['entrega_presencial_confirmada'] = $preview
+            ? ['prohibited']
+            : ['sometimes', 'accepted'];
+
         $input = $request->validate($rules);
+
+        if (
+            $activationRequested
+            && ! $request->boolean('entrega_presencial_confirmada')
+        ) {
+            throw ValidationException::withMessages([
+                'entrega_presencial_confirmada' =>
+                    'Confirma la entrega presencial de la credencial.',
+            ]);
+        }
+
+        if (
+            ! $activationRequested
+            && array_key_exists(
+                'entrega_presencial_confirmada',
+                $input
+            )
+        ) {
+            throw ValidationException::withMessages([
+                'entrega_presencial_confirmada' =>
+                    'No corresponde emitir una credencial sin activacion.',
+            ]);
+        }
 
         $rfc = self::normalize($input['rfc']);
         $names = self::normalize($input['nombres']);
@@ -156,7 +211,9 @@ final class AcademicIndividualCadetController extends Controller
             $names,
             $paternal,
             $maternal,
-            $preview
+            $preview,
+            $activationRequested,
+            $canActivate
         ): JsonResponse {
             if ($preview) {
                 $db->statement('SET TRANSACTION READ ONLY');
@@ -309,6 +366,7 @@ final class AcademicIndividualCadetController extends Controller
                         'matricula_por_emitir' =>
                             $existing === null,
                         'revalidacion_en_confirmacion' => true,
+                        'activacion_disponible' => $canActivate,
                         'persistido' => false,
                     ],
                 ]);
@@ -438,6 +496,33 @@ final class AcademicIndividualCadetController extends Controller
                 (int) $actor->getKey()
             );
 
+            // El formulario actualizado declara si espera una cuenta nueva.
+            // Una reutilizacion concurrente nunca autoriza otra credencial.
+            if (
+                array_key_exists('activar_cuenta', $input)
+                && $activationRequested !== $userCreated
+            ) {
+                throw ValidationException::withMessages([
+                    'activar_cuenta' =>
+                        'La identidad de la cuenta cambio. Vuelve a prevalidar.',
+                ]);
+            }
+
+            $credential = null;
+
+            if ($activationRequested) {
+                $credential = $this->activateNewAccount(
+                    $db,
+                    $actor,
+                    (int) $userId,
+                    $matricula
+                );
+            }
+
+            $accessStatus = User::query()
+                ->findOrFail((int) $userId)
+                ->access_status;
+
             return response()->json([
                 'data' => [
                     'estado' => 'CADETE_REGISTRADO',
@@ -450,12 +535,142 @@ final class AcademicIndividualCadetController extends Controller
                     'usuario_reutilizado' => ! $userCreated,
                     'perfil' => 'PERFIL_CADETE',
                     'perfil_asignado' => $profileAssigned,
-                    'roles_asignados' => 0,
-                    'credenciales_entregadas' => false,
+                    'roles_asignados' => $activationRequested ? 1 : 0,
+                    'credenciales_entregadas' => $activationRequested,
+                    'estado_acceso' => $accessStatus,
+                    'credencial_inicial' => $credential,
                     'persistido' => true,
                 ],
-            ], 201);
+            ], 201)->header('Cache-Control', 'no-store, private')
+                ->header('Pragma', 'no-cache');
         });
+    }
+
+    /**
+     * Ejecutado exclusivamente dentro de la transaccion del alta.
+     * No modifica los servicios transversales de identidad.
+     */
+    private function activateNewAccount(
+        Connection $db,
+        User $actor,
+        int $userId,
+        string $matricula
+    ): array {
+        $target = User::query()
+            ->lockForUpdate()
+            ->findOrFail($userId);
+
+        $email = $this->institutionalEmail($matricula);
+
+        if (
+            $target->access_status !== 'PENDIENTE'
+            || $target->email !== $email
+            || $target->roles()->exists()
+            || $target->profiles()
+                ->pluck('system.profiles.code')
+                ->all() !== ['PERFIL_CADETE']
+        ) {
+            throw ValidationException::withMessages([
+                'usuario' =>
+                    'La cuenta nueva no cumple el contrato de activacion.',
+            ]);
+        }
+
+        $previousCredential = $db->table('system.activities')
+            ->where('entidad', 'USUARIO')
+            ->where('accion', 'ACTUALIZACION')
+            ->where('id_entidad', (string) $userId)
+            ->whereRaw(
+                "datos_nuevos::jsonb->>'operacion' = ?",
+                ['EMISION_INICIAL_PRESENCIAL']
+            )
+            ->exists();
+
+        if ($previousCredential) {
+            throw ValidationException::withMessages([
+                'usuario' =>
+                    'La cuenta ya tiene una emision de credencial inicial.',
+            ]);
+        }
+
+        $roles = $db->table('system.roles')
+            ->where('code', 'ROL_CADETE')
+            ->pluck('id');
+
+        if ($roles->count() !== 1) {
+            throw new \RuntimeException(
+                'El rol institucional de cadete no es unico.'
+            );
+        }
+
+        // Primero se emite la credencial con la cuenta sin roles.
+        $credential = app(
+            \App\Actions\User\IssueInitialCadetPassword::class
+        )->execute($actor, $userId);
+
+        if (
+            (int) ($credential['usuario_id'] ?? 0) !== $userId
+            || ($credential['mostrar_una_vez'] ?? false) !== true
+            || ! is_string($credential['password_inicial'] ?? null)
+            || preg_match(
+                '/^[a-f0-9]{40}$/D',
+                $credential['password_inicial']
+            ) !== 1
+        ) {
+            throw new \RuntimeException(
+                'La emision de credencial no pudo verificarse.'
+            );
+        }
+
+        // Se asigna exclusivamente el rol institucional existente.
+        $assigned = app(
+            \App\Actions\User\AssignRole::class
+        )->execute(
+            $userId,
+            (int) $roles->first(),
+            (int) $actor->getKey()
+        );
+
+        if (
+            ! $assigned
+            || $target->roles()
+                ->pluck('system.roles.code')
+                ->all() !== ['ROL_CADETE']
+            || ! app(PermissionResolver::class)->allows(
+                $target,
+                'academico.cadete.contexto.ver'
+            )
+        ) {
+            throw new \RuntimeException(
+                'No fue posible verificar el rol efectivo del cadete.'
+            );
+        }
+
+        // La habilitacion conserva el servicio y auditoria institucionales.
+        $enabled = app(
+            \App\Access\ChangeUserAccess::class
+        )->execute(
+            $actor,
+            $userId,
+            true,
+            true
+        );
+
+        if (
+            $enabled->access_status !== 'HABILITADO'
+            || ! app(\App\Access\AccessEligibility::class)
+                ->allows($enabled)
+        ) {
+            throw new \RuntimeException(
+                'La cuenta no quedo habilitada para acceso institucional.'
+            );
+        }
+
+        return [
+            'correo' => $email,
+            'password_inicial' => $credential['password_inicial'],
+            'mostrar_una_vez' => true,
+        ];
     }
 
     private function existingIncorporation(
