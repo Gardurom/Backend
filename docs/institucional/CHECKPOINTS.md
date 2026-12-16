@@ -692,3 +692,118 @@ La conciliacion del resto del padron historico permanece como tarea independient
 USUARIO_NUEVO_FUNCIONAL_ENTREGADO.
 Publicacion incremental autorizada para los dos archivos de integracion
 y este registro documental, sin intervencion de SIGA-C2.
+
+## SIGA-C2-EF05-MODELO-20261216-001
+
+- Equipo: SIGA-C2.
+- Responsable: IA-EF-C2.
+- Tarea: EF-05-P02.
+- Base Backend: 2d1e7ddbb02945b0d8a5a29cd8956ec5bf716b4c.
+- Base Frontend: d98427178fde0566c64a61a30f333e888294859c.
+- Dependencia: EF-04-P06 publicado.
+- Inventario geoespacial EF-05-P01: aprobado.
+- PostGIS institucional: 3.6.2, esquema public.
+- Modelo: catalogo y versiones historicas de geocercas.
+- Geometria: MultiPolygon WGS 84, SRID 4326.
+- Integridad: restricciones, relaciones, validacion espacial e indice GiST.
+- Privilegios: lectura e insercion limitada; sin actualizacion ni eliminacion desde siga_app.
+- Permisos fuente: tres permisos para los dos roles institucionales autorizados.
+- Migracion fuente creada; no ejecutada.
+- Validacion sintactica: aprobada.
+- Validacion PostgreSQL real: pendiente.
+- API, interfaz y auditoria funcional: pendientes.
+- No se incorporaron coordenadas reales ni datos personales.
+- Publicacion: pendiente de autorizacion.
+
+## SIGA-C2-EF05-INSTALACION-20261216-001
+
+- Equipo: SIGA-C2.
+- Incremento: EF-05-P03.
+- Modelo de geocercas instalado mediante migracion Laravel autorizada.
+- PostGIS existente: conservado.
+- Geometrias MultiPolygon y SRID 4326: verificados.
+- Restricciones geoespaciales: aprobadas.
+- Registro inicial, modificacion, desactivacion y reactivacion: comprobados.
+- Historial y continuidad temporal: verificados.
+- Privilegios reales siga_app: verificados.
+- Tres permisos y seis reglas institucionales: instalados.
+- Roles, reglas anteriores y asignaciones existentes: conservados.
+- Registros de prueba: revertidos.
+- Geocercas permanentes de prueba: cero.
+- Datos de localizacion personal: no incorporados.
+- API e interfaz: pendientes.
+- Publicacion: pendiente de autorizacion.
+
+## SIGA-C2-EF05-API-20261216-001
+
+- Fecha: 2026-12-15.
+- Contrato: CID-SIGA v1.2.
+- Equipo responsable: SIGA-C2.
+- Asistente: IA-EF-C2.
+- Tarea: EF-05-P04-R02.
+- Dependencia: SIGA-C2-EF05-INSTALACION-20261216-001.
+- Objetivo: API de gestion y versionado de geocercas.
+- Backend base: 61b43f5b24e2e74441cc74cbdb87cefe5b0d70f9.
+- Frontend base: 39a9230a736b41a4074dbfd01be5b81ec7d74369.
+- Controlador: 9161170e446be63589f422dc34176cecfe6ea92e.
+- Rutas: 11af74688797763aa8eaf8fc3078d571f4fd06a9.
+- Cinco rutas verificadas mediante Laravel.
+- Permisos y reautenticacion verificados estructuralmente.
+- Sintaxis PHP aprobada.
+- Modelo PostGIS instalado: 68 pruebas previas conservadas.
+- Historial inmutable y auditoria transaccional integrados.
+- No se ejecutaron migraciones ni escrituras de prueba.
+- Estado: APROBADO_TECNICAMENTE.
+- Validacion HTTP real: PENDIENTE.
+- Interfaz cartografica: PENDIENTE.
+- Gestion geoespacial de rutas: PENDIENTE.
+- Publicacion: PENDIENTE_AUTORIZACION.
+
+## SIGA-C2-EF05-UI-20261216-001
+
+- Fecha: 2026-12-15.
+- Contrato: CID-SIGA v1.2.
+- Equipo responsable: SIGA-C2.
+- Asistente: IA-EF-C2.
+- Tarea: EF-05-P05-R01.
+- Dependencia: SIGA-C2-EF05-API-20261216-001.
+- Backend base: 61b43f5b24e2e74441cc74cbdb87cefe5b0d70f9.
+- Frontend base: 39a9230a736b41a4074dbfd01be5b81ec7d74369.
+- Interfaz cartografica implementada.
+- Componente validado: 88d093b29145d24120468394e29d4a50d7496ba1.
+- Correccion focalizada TS2345.
+- Compilacion Angular aprobada.
+- Archivos restantes conservados.
+- Editor vectorial local WGS 84 integrado.
+- Permisos, API y versionado institucional conservados.
+- 68 pruebas previas del modelo persistente conservadas.
+- Sin escrituras de prueba ni migraciones.
+- Estado: APROBADO_TECNICAMENTE.
+- Prueba funcional integral: PENDIENTE.
+- Cartografia base externa: PENDIENTE.
+- Publicacion: PENDIENTE_AUTORIZACION.
+
+## SIGA-C2-EF05-INTEGRAL-20261216-001
+
+- Fecha: 2026-12-15.
+- Equipo: SIGA-C2.
+- Contrato: CID-SIGA v1.2.
+- Tarea: EF-05-P06.
+- Dependencia: SIGA-C2-EF05-UI-20261216-001.
+- Backend base: 61b43f5b24e2e74441cc74cbdb87cefe5b0d70f9.
+- Frontend base: 39a9230a736b41a4074dbfd01be5b81ec7d74369.
+- Escenario sintetico: PRUEBA-EF05-D298F671038F4B12.
+- Navegador real: APROBADO.
+- Persistencia PostGIS: APROBADA.
+- Cuatro versiones y cuatro auditorias verificadas.
+- Version anterior obsoleta rechazada mediante HTTP 409.
+- Geometria historica y continuidad verificadas.
+- Limpieza administrativa independiente: CONFIRMADA.
+- Registros residuales: 0.
+- Secuencia de auditoria no reiniciada.
+- G02 final: APROBADO.
+- Estado: VALIDADO_FUNCIONALMENTE.
+- Perfil restringido: PENDIENTE.
+- Cartografia base contextual: PENDIENTE.
+- Gestion de rutas: PENDIENTE.
+- Publicacion: PENDIENTE_AUTORIZACION.

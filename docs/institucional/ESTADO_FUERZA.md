@@ -218,3 +218,132 @@ Prueba integral de unidades, adscripciones, traslados y kardex: aprobada con 35 
 Persistencia y auditoria verificadas. Escenario temporal retirado sin residuos.
 
 Publicacion autorizada en EF-04-P06. Permanece pendiente la prueba con un usuario asignado especificamente al ROL_ESTADO_FUERZA.
+
+## EF-05: Incremento de gestion de geocercas y rutas
+
+Por acuerdo de continuidad se prioriza en EF-05 el desarrollo de geocercas y rutas, correspondientes a los componentes EF-07 y EF-10 del plan funcional original.
+
+Los componentes originales de estatus, novedades, turnos y servicios permanecen pendientes; no se eliminan del alcance institucional.
+
+### Modelo de geocercas
+
+- institutional.workforce_geofences.
+- institutional.workforce_geofence_versions.
+- institutional.workforce_geofence_history.
+- institutional.workforce_geofence_current.
+
+Identidad estable de geocerca mediante UUID v7 y codigo unico.
+
+Cada version contiene unidad organizacional, nombre, descripcion, delimitacion MultiPolygon con SRID 4326, usuario responsable, movimiento y vigencia.
+
+La creacion exige una version inicial dentro de la misma transaccion. Las modificaciones, desactivaciones y reactivaciones generan nuevas versiones. No se permiten ramificaciones, cambios retroactivos ni eliminacion del historial desde siga_app.
+
+El modelo utiliza validacion geometrica PostGIS, comprobacion de limites geograficos e indice espacial GiST.
+
+Permisos propuestos:
+
+- estado_fuerza.geocercas.ver.
+- estado_fuerza.geocercas.administrar.
+- estado_fuerza.geocercas.historial.ver.
+
+Roles destino: ROL_ADMIN_SISTEMA y ROL_ESTADO_FUERZA. No se asignan usuarios automaticamente.
+
+La API posterior debera controlar autorizacion, alcance institucional, reautenticacion, auditoria de operaciones y serializacion GeoJSON.
+
+Este incremento no incorpora posiciones personales, observaciones de rastreo ni seguimiento en tiempo real.
+
+Estado: modelo fuente implementado; validacion PostgreSQL, instalacion, API e interfaz pendientes.
+
+
+### EF-05-P04: API institucional de geocercas
+
+Referencia: SIGA-C2-EF05-API-20261216-001.
+
+Operaciones:
+- GET /api/estado-fuerza/geocercas
+- GET /api/estado-fuerza/geocercas/{geocerca}
+- GET /api/estado-fuerza/geocercas/{geocerca}/historial
+- POST /api/estado-fuerza/geocercas
+- POST /api/estado-fuerza/geocercas/{geocerca}/versiones
+
+El listado entrega metadatos paginados; el detalle y el
+historial entregan la geometria GeoJSON.
+
+Se reciben Polygon y MultiPolygon en coordenadas longitud,
+latitud WGS 84. La geometria se normaliza a MultiPolygon
+SRID 4326, sin componentes Z ni CRS externos.
+
+Limite inicial: 10000 vertices por geometria.
+
+Cada modificacion exige identificar la version vigente.
+Las desactivaciones y reactivaciones generan una nueva
+version, copiando la geometria persistida sin alterarla.
+
+Las escrituras requieren permisos especificos,
+reautenticacion reciente y auditoria transaccional.
+El identificador de version permite consultar la
+geometria historica sin duplicarla en la auditoria.
+
+Se conservan los permisos y roles instalados en EF05-P03.
+No se asignan usuarios automaticamente.
+
+Validacion tecnica de rutas, middleware y sintaxis:
+aprobada. Validacion funcional mediante HTTP real:
+pendiente.
+
+La API no incorpora seguimiento de personas, dispositivos
+ni bienes. El editor cartografico y la gestion de rutas
+geograficas corresponden a los siguientes incrementos.
+
+### EF-05-P05: Interfaz cartografica de geocercas
+
+Referencia: SIGA-C2-EF05-UI-20261216-001.
+
+Ruta Angular: /estado-fuerza/geocercas.
+
+Editor vectorial local WGS 84 para Polygon y MultiPolygon,
+incluidos anillos interiores, importacion GeoJSON,
+navegacion por coordenadas y edicion de vertices.
+
+Integracion de catalogo, detalle, historial, creacion,
+modificacion, desactivacion y reactivacion mediante
+la API institucional previamente implementada.
+
+Permisos institucionales y reautenticacion conservados.
+Validacion topologica definitiva mediante PostGIS.
+
+Correccion EF-05-P05-R01: referencia grafica tipada como
+Element con comprobacion de SVGSVGElement en ejecucion.
+Compilacion Angular aprobada.
+
+Sin nuevas bibliotecas ni servicios cartograficos externos.
+Cartografia base de calles o satelite pendiente de
+decision institucional de infraestructura.
+
+Prueba integral mediante navegador y HTTP real pendiente.
+Gestion de rutas geograficas pendiente.
+Publicacion pendiente de autorizacion.
+
+### EF-05-P06: Validacion integral de geocercas
+
+Editor Angular, Laravel y PostGIS reales verificados.
+
+Creacion de geocerca desde editor vectorial, modificacion
+de vertices, importacion de MultiPolygon con anillo interior,
+control de version anterior obsoleta, desactivacion,
+reactivacion y consulta historica.
+
+Cuatro versiones persistentes y cuatro auditorias
+institucionales verificadas.
+
+Geometria historica y continuidad temporal conservadas.
+Escenario sintetico eliminado administrativamente.
+Linea base restablecida y ausencia de residuos confirmada.
+
+No se repitieron las pruebas estructurales aprobadas.
+No se asignaron usuarios a roles automaticamente.
+Permanece pendiente la validacion con un usuario operativo
+restringido del rol Estado de Fuerza, cuando este disponible.
+
+Cartografia base contextual y gestion de rutas pendientes.
+Publicacion pendiente de autorizacion.

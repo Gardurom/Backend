@@ -99,3 +99,50 @@ Route::prefix('estado-fuerza')
             'siga.permission:estado_fuerza.kardex.ver',
         ]);
     });
+
+Route::prefix('estado-fuerza')
+    ->middleware([
+        'auth:sanctum',
+        'siga.session.absolute',
+        'siga.access',
+        'siga.permission:estado_fuerza.ver',
+        'siga.permission:estado_fuerza.geocercas.ver',
+    ])
+    ->group(function () {
+        Route::get(
+            '/geocercas',
+            [\App\Http\Controllers\Api\WorkforceGeofenceController::class, 'index']
+        );
+
+        Route::get(
+            '/geocercas/{geocerca}',
+            [\App\Http\Controllers\Api\WorkforceGeofenceController::class, 'show']
+        )->whereUuid('geocerca');
+
+        Route::get(
+            '/geocercas/{geocerca}/historial',
+            [\App\Http\Controllers\Api\WorkforceGeofenceController::class, 'history']
+        )->whereUuid('geocerca')->middleware([
+            'siga.permission:estado_fuerza.geocercas.historial.ver',
+        ]);
+
+        Route::post(
+            '/geocercas',
+            [\App\Http\Controllers\Api\WorkforceGeofenceController::class, 'store']
+        )->middleware([
+            'siga.permission:estado_fuerza.geocercas.administrar',
+            'siga.permission:estado_fuerza.unidades.ver',
+            'siga.reauthenticated',
+            'throttle:20,1',
+        ]);
+
+        Route::post(
+            '/geocercas/{geocerca}/versiones',
+            [\App\Http\Controllers\Api\WorkforceGeofenceController::class, 'storeVersion']
+        )->whereUuid('geocerca')->middleware([
+            'siga.permission:estado_fuerza.geocercas.administrar',
+            'siga.permission:estado_fuerza.unidades.ver',
+            'siga.reauthenticated',
+            'throttle:20,1',
+        ]);
+    });
