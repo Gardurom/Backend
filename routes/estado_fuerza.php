@@ -146,3 +146,50 @@ Route::prefix('estado-fuerza')
             'throttle:20,1',
         ]);
     });
+
+Route::prefix('estado-fuerza')
+    ->middleware([
+        'auth:sanctum',
+        'siga.session.absolute',
+        'siga.access',
+        'siga.permission:estado_fuerza.ver',
+        'siga.permission:estado_fuerza.rutas.ver',
+    ])
+    ->group(function () {
+        Route::get(
+            '/rutas',
+            [\App\Http\Controllers\Api\WorkforceRouteController::class, 'index']
+        );
+
+        Route::get(
+            '/rutas/{ruta}',
+            [\App\Http\Controllers\Api\WorkforceRouteController::class, 'show']
+        )->whereUuid('ruta');
+
+        Route::get(
+            '/rutas/{ruta}/historial',
+            [\App\Http\Controllers\Api\WorkforceRouteController::class, 'history']
+        )->whereUuid('ruta')->middleware([
+            'siga.permission:estado_fuerza.rutas.historial.ver',
+        ]);
+
+        Route::post(
+            '/rutas',
+            [\App\Http\Controllers\Api\WorkforceRouteController::class, 'store']
+        )->middleware([
+            'siga.permission:estado_fuerza.rutas.administrar',
+            'siga.permission:estado_fuerza.unidades.ver',
+            'siga.reauthenticated',
+            'throttle:20,1',
+        ]);
+
+        Route::post(
+            '/rutas/{ruta}/versiones',
+            [\App\Http\Controllers\Api\WorkforceRouteController::class, 'storeVersion']
+        )->whereUuid('ruta')->middleware([
+            'siga.permission:estado_fuerza.rutas.administrar',
+            'siga.permission:estado_fuerza.unidades.ver',
+            'siga.reauthenticated',
+            'throttle:20,1',
+        ]);
+    });

@@ -347,3 +347,117 @@ restringido del rol Estado de Fuerza, cuando este disponible.
 
 Cartografia base contextual y gestion de rutas pendientes.
 Publicacion pendiente de autorizacion.
+
+### EF-05-P08: Modelo geoespacial de rutas
+
+Geocercas publicadas y validadas funcionalmente en EF-05-P07.
+
+El modelo de recorridos institucionales incorpora:
+
+- institutional.workforce_routes.
+- institutional.workforce_route_versions.
+- institutional.workforce_route_history.
+- institutional.workforce_route_current.
+
+Cada ruta dispone de identidad UUID v7, codigo unico,
+unidad organizacional, nombre y descripcion.
+
+El trazado se representa mediante LineString bidimensional
+WGS 84, SRID 4326, con orden de vertices conservado.
+
+Se requieren entre 2 y 10000 vertices, coordenadas dentro
+de los limites geograficos y longitud positiva.
+
+La longitud en metros se calcula mediante PostGIS geography
+y se expone en las vistas de historial y version vigente.
+
+Se permiten recorridos cerrados y cruces del trazado.
+No se incorporan datos de posicion personal.
+
+El modelo conserva versiones historicas inmutables,
+transiciones controladas, motivo de cambio, usuario
+responsable y continuidad de vigencia.
+
+Permisos propuestos:
+
+- estado_fuerza.rutas.ver.
+- estado_fuerza.rutas.administrar.
+- estado_fuerza.rutas.historial.ver.
+
+Roles destino: ROL_ADMIN_SISTEMA y ROL_ESTADO_FUERZA.
+Sin asignaciones automaticas de usuarios.
+
+La geometria representa un recorrido de referencia,
+no un servicio de navegacion ni una observacion de rastreo.
+
+Los puntos de control, API, editor cartografico, auditoria
+funcional y validacion integral permanecen pendientes.
+
+Migracion fuente: implementada.
+Instalacion PostgreSQL: pendiente de autorizacion.
+
+### EF-05-P10: API institucional de rutas
+
+Operaciones implementadas:
+
+- GET /api/estado-fuerza/rutas
+- GET /api/estado-fuerza/rutas/{ruta}
+- GET /api/estado-fuerza/rutas/{ruta}/historial
+- POST /api/estado-fuerza/rutas
+- POST /api/estado-fuerza/rutas/{ruta}/versiones
+
+El catalogo entrega metadatos paginados y longitud en metros.
+Detalle e historial incluyen la geometria LineString GeoJSON.
+
+Se conserva el orden de los vertices y la direccion del recorrido.
+La longitud se obtiene del modelo PostGIS instalado; no puede ser
+proporcionada ni modificada directamente por el cliente.
+
+Se integran creacion, modificacion, desactivacion y reactivacion
+mediante versiones historicas inmutables.
+
+Las escrituras requieren permisos especificos, reautenticacion,
+control de version anterior y auditoria transaccional.
+
+La auditoria registra identidad de ruta, version, metadatos,
+longitud, usuario responsable y movimiento, sin duplicar el
+trazado geografico persistente.
+
+Validacion tecnica: aprobada.
+Pruebas HTTP funcionales e interfaz cartografica: pendientes.
+Puntos de control: pendientes.
+Rastreo personal: no incorporado.
+
+## EF-05-P11 - Interfaz cartografica de rutas
+
+Estado: implementada y compilada tecnicamente.
+
+- Ruta Angular: /estado-fuerza/rutas.
+- Catalogo paginado con filtros por codigo, nombre, estado y unidad.
+- Editor vectorial local WGS 84 para LineString bidimensional.
+- Entre 2 y 10000 vertices ordenados, sin cierre automatico.
+- Captura grafica y numerica, modificacion, retiro e inversion de vertices.
+- Importacion estricta de GeoJSON LineString.
+- Visualizacion de inicio, fin y longitud oficial calculada por PostGIS.
+- Consulta de la version vigente y del historial inmutable.
+- Modificaciones, desactivaciones y reactivaciones con motivo.
+- Reautenticacion y confirmacion explicita antes de escrituras.
+- Permisos existentes: estado_fuerza.ver, estado_fuerza.rutas.ver,
+  estado_fuerza.rutas.administrar, estado_fuerza.rutas.historial.ver
+  y estado_fuerza.unidades.ver segun la operacion.
+- Roles institucionales previamente instalados conservados.
+- Sin servicios externos de cartografia ni dependencias adicionales.
+- Sin rastreo personal ni navegacion vial automatica.
+- Prueba funcional integral pendiente en EF-05-P12.
+
+## EF-05-P12 - Validacion integral de rutas
+
+Interfaz, API y persistencia verificadas mediante navegador real:
+creacion, edicion, inversion de sentido, desactivacion, reactivacion,
+historial y longitud geodesica de recorridos.
+
+Cinco versiones temporales verificadas con sus auditorias.
+Limpieza administrativa e independiente confirmada.
+No se incorporaron datos permanentes de prueba.
+
+Pendiente: publicacion autorizada y validacion del perfil restringido.

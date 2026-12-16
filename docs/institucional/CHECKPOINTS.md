@@ -873,3 +873,113 @@ y este registro documental, sin intervencion de SIGA-C2.
 Cierre funcional del alcance implementado y validado de Cadetes.
 Las tareas pendientes no se declaran ejecutadas ni aprobadas.
 La publicacion se limita al manifiesto anterior y a este checkpoint.
+
+## SIGA-C2-EF05-RUTAS-MODELO-20261216-001
+
+- Fecha: 2026-12-15.
+- Equipo responsable: SIGA-C2.
+- Asistente: IA-EF-C2.
+- Contrato: CID-SIGA v1.2.
+- Tarea: EF-05-P08.
+- Dependencia: EF-05-P07 publicado.
+- Backend base: 8e982b0819d93295a0faa3feb44bfb2e2c594317.
+- Frontend base: 9759bfa20769e6c4a197dc1e57c75e7481d32197.
+- Migracion de rutas: f7c061a13bbe8ab622f16b2c2000c7ff7249c27a.
+- Modelo WorkforceRoute: b31b133ced6dca1845e470f54cb022f78958a26f.
+- Modelo WorkforceRouteVersion: 55a26ad4cb837f3118645e382aba9a1b0d4e65d3.
+- Geometria: LineString WGS 84, SRID 4326.
+- Longitud positiva y calculo geodesico en metros.
+- Versionado historico y privilegios limitados.
+- Tres permisos fuente y seis reglas propuestas.
+- Validacion sintactica PHP: aprobada.
+- Validacion PostgreSQL real: pendiente.
+- Migracion no ejecutada.
+- Geocercas publicadas conservadas.
+- No se repitieron pruebas aprobadas.
+- Puntos de control, API, interfaz y auditoria funcional: pendientes.
+- Publicacion: pendiente de autorizacion.
+
+## SIGA-C2-EF05-RUTAS-INSTALACION-20261216-001
+
+- Equipo: SIGA-C2.
+- Contrato: CID-SIGA v1.2.
+- Tarea: EF-05-P09.
+- Dependencia: SIGA-C2-EF05-RUTAS-MODELO-20261216-001.
+- Backend base: d144100870346c16b3902f2461329617acb5cc8b.
+- Frontend base: 69b93b3a99af677f891b16782f6dd3ece47a94cb.
+- Migracion instalada: 2026_12_16_020000_create_workforce_routes.
+- Validacion PostgreSQL real: 86 pruebas aprobadas.
+- Geometria LineString 2D, SRID 4326.
+- Longitud geodesica en metros verificada.
+- Direccion, versionado y continuidad historica verificados.
+- Recorridos cerrados con cruces admitidos.
+- Tres permisos y seis reglas institucionales instaladas.
+- Privilegios y acceso real siga_app verificados.
+- Modelos Eloquent verificados mediante datos transaccionales.
+- Escenario sintetico revertido sin residuos.
+- No se reiniciaron secuencias.
+- Geocercas y permisos preexistentes conservados.
+- API, interfaz, puntos de control y auditoria funcional: pendientes.
+- Publicacion: pendiente de autorizacion.
+
+## SIGA-C2-EF05-RUTAS-API-20261216-001
+
+- Fecha: 2026-12-15.
+- Equipo: SIGA-C2.
+- Asistente: IA-EF-C2.
+- Contrato: CID-SIGA v1.2.
+- Tarea: EF-05-P10.
+- Dependencia: SIGA-C2-EF05-RUTAS-INSTALACION-20261216-001.
+- Backend base: d144100870346c16b3902f2461329617acb5cc8b.
+- Frontend base: 69b93b3a99af677f891b16782f6dd3ece47a94cb.
+- Controlador API rutas: 2e9159fcc905ff584d117cca524efef89df557cd.
+- Archivo rutas HTTP: 17bd68c7bf9ec4fefacb3848424c1c964b5c2162.
+- Modelo persistente previamente instalado: 86 pruebas aprobadas.
+- Cinco operaciones HTTP verificadas estructuralmente.
+- GeoJSON LineString WGS 84.
+- Longitud geodesica calculada exclusivamente en PostgreSQL.
+- Versionado, permisos, reautenticacion y auditoria transaccional.
+- Sintaxis PHP y matriz middleware aprobadas.
+- No se ejecutaron migraciones ni escrituras de prueba.
+- Pruebas anteriores conservadas.
+- Validacion HTTP funcional: pendiente.
+- Interfaz cartografica y puntos de control: pendientes.
+- Publicacion: pendiente de autorizacion.
+
+## SIGA-C2-EF05-RUTAS-UI-001
+
+- Fecha: 2026-12-16.
+- Equipo: SIGA-C2.
+- Etapa: EF-05-P11.
+- Dependencias: EF-05-P09 y EF-05-P10 aprobadas.
+- Base Backend: d144100870346c16b3902f2461329617acb5cc8b.
+- Base Frontend: 69b93b3a99af677f891b16782f6dd3ece47a94cb.
+- Interfaz cartografica de rutas implementada.
+- Compilacion Angular de desarrollo aprobada.
+- Geometria LineString WGS 84 con vertices ordenados.
+- Longitud oficial obtenida exclusivamente desde la API.
+- Guard, menu y permisos institucionales integrados.
+- Historial, reautenticacion y confirmacion conservados.
+- Modelo persistente, API y geocercas anteriores intactos.
+- Sin cambios en BD, permisos efectivos o usuarios.
+- Sin migraciones, instalaciones, commit, push ni pull.
+- Prueba integral real, auditoria y limpieza: pendientes EF-05-P12.
+
+## SIGA-C2-EF05-RUTAS-INTEGRAL-001
+
+- Fecha: 2026-12-16.
+- Equipo: SIGA-C2.
+- Etapa EF-05-P12: validacion integral aprobada.
+- Pruebas PostgreSQL previas conservadas: 86.
+- Navegador real Edge y API Laravel sin mocks ni interceptaciones.
+- Creacion, modificacion e inversion de recorrido verificadas.
+- Conservacion de longitud geodesica al invertir el sentido.
+- Desactivacion y reactivacion verificadas.
+- Cinco versiones y cinco auditorias persistentes verificadas.
+- Historial inmutable, continuidad temporal y version vigente confirmados.
+- Permisos efectivos del administrador y reautenticacion comprobados.
+- Limpieza exclusiva e independiente confirmada.
+- Sin registros de prueba residuales.
+- Sin migraciones, instalaciones ni cambios en permisos o usuarios.
+- Perfil restringido pendiente de validacion con usuario autorizado para la prueba.
+- Siguiente etapa: EF-05-P13 publicacion controlada.
