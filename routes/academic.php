@@ -36,6 +36,9 @@ Route::prefix('academico')->middleware([
     Route::get('/participantes', [AcademicRegistryController::class, 'participants'])
         ->middleware('siga.permission:academico.participantes.ver');
 
+    Route::get('/cadetes', [\App\Http\Controllers\Api\AcademicCadetDirectoryController::class, 'index'])
+        ->middleware('siga.permission:academico.participantes.ver');
+
     Route::get('/participantes/{id}', [AcademicRegistryController::class, 'participant'])
         ->whereUuid('id')
         ->middleware('siga.permission:academico.participantes.ver');

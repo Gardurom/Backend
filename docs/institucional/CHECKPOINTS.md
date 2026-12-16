@@ -807,3 +807,69 @@ y este registro documental, sin intervencion de SIGA-C2.
 - Cartografia base contextual: PENDIENTE.
 - Gestion de rutas: PENDIENTE.
 - Publicacion: PENDIENTE_AUTORIZACION.
+
+
+## CAD-CIERRE-01-R07 - Cierre funcional del modulo de Cadetes
+
+- Fecha: 2026-12-15 23:24:53 -06:00
+- Equipo: SIGA-C1 (G00LPPP67HK7PC4).
+- Contrato: CID-SIGA v1.2.
+- Validacion funcional del directorio: CAD-CIERRE-01-R04.
+- Conciliacion GitHub: CAD-CIERRE-01-R06.
+- Base Backend: 8e982b0819d93295a0faa3feb44bfb2e2c594317.
+- Base Frontend: 9759bfa20769e6c4a197dc1e57c75e7481d32197.
+
+### Alcance funcional aprobado
+
+- Registro individual de cadetes.
+- Creacion y vinculacion institucional Persona-Usuario.
+- Entrega de usuario funcional validada en CAD-USR-03-R07.
+- Consulta de contexto academico mediante acceso real.
+- Recuperacion de grupos 4 a 9.
+- Directorio institucional paginado con busqueda y filtros.
+- Visualizacion de estado de persona, usuario, roles y perfiles.
+- Reutilizacion de permisos institucionales existentes.
+- Conservacion del procedimiento de carga masiva Excel.
+
+### Evidencia observada en CAD-CIERRE-01-R04
+
+- 73 cadetes registrados y 73 usuarios vinculados.
+- 4 cuentas habilitadas y 69 pendientes de habilitacion.
+- Una generacion y nueve grupos.
+- 25 registros por pagina.
+- Busqueda real por matricula y nombre.
+- Filtros exactos por generacion, grupo y estado de acceso.
+- Paginacion y filtros comprobados en navegador Edge real.
+- Roles y perfiles contrastados con sus API institucionales.
+- Acceso sin sesion rechazado mediante HTTP 401.
+- Parametros incorrectos rechazados mediante HTTP 422.
+- Respuestas privadas sin almacenamiento en cache.
+- Sin exposicion de RFC, contrasenas ni credenciales iniciales.
+
+### Alcance tecnico autorizado para publicacion
+
+- app/Http/Controllers/Api/AcademicCadetDirectoryController.php
+- routes/academic.php
+- src/app/academico/presentation/components/academic-cadet-directory.component.ts
+- src/app/academico/presentation/pages/academic-organization-page.component.ts
+
+### Conciliacion y controles
+
+- Cambios de SIGA-C2 integrados mediante fast-forward autorizado.
+- Archivos de Cadetes conservados por SHA256.
+- Diferencias recientes de rutas y permisos compartidos revisadas antes de publicar.
+- Evidencia funcional R04 conservada; pruebas funcionales no repetidas tras R06.
+- Sin intervencion de base de datos, migraciones ni instalaciones.
+
+### Pendientes expresamente diferenciados
+
+- Prueba atomica de alta simultanea de Persona y Usuario genuinamente nuevos, cuando exista candidato institucional verificable.
+- Prueba del directorio con cuenta autenticada de permisos reducidos.
+- Conciliacion de cadetes historicos como tarea independiente.
+- Habilitacion y entrega institucional autorizada de cuentas pendientes.
+
+### Dictamen
+
+Cierre funcional del alcance implementado y validado de Cadetes.
+Las tareas pendientes no se declaran ejecutadas ni aprobadas.
+La publicacion se limita al manifiesto anterior y a este checkpoint.
