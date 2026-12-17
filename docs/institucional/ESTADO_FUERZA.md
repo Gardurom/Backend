@@ -765,3 +765,204 @@ real, sin crear usuarios ni asignar permisos de prueba.
 
 La recepcion de coordenadas y el monitoreo geografico
 todavia no se encuentran habilitados.
+
+
+### EF-06-P08 - Modelo geoespacial de telemetria
+
+El registro administrativo de monitoreo de EF-06-P07 se
+encuentra publicado. El incremento de telemetria incorpora
+exclusivamente el modelo persistente de observaciones
+de activos institucionales expresamente autorizados.
+
+Tablas propuestas:
+
+- institutional.workforce_monitoring_observations.
+- institutional.workforce_monitoring_access_grants.
+- institutional.workforce_monitoring_access_revocations.
+
+Las observaciones utilizaran Point bidimensional WGS 84,
+SRID 4326, con indice espacial GiST.
+
+Cada observacion corresponde a una autorizacion exacta.
+Se controlan vigencia, revocacion, unidad activa,
+ambiguedad de autorizaciones y duplicacion de eventos.
+
+La fecha de recepcion y el limite de retencion se
+determinan en PostgreSQL y no por el cliente.
+
+La retencion se calcula desde el instante observado,
+con el periodo autorizado de entre 1 y 30 dias.
+
+Se propone una rutina administrativa de eliminacion
+limitada a observaciones cuya retencion ha vencido.
+Su programacion y validacion operacional permanecen
+pendientes. No se habilita su ejecucion desde la aplicacion.
+
+Permisos propuestos:
+
+- estado_fuerza.monitoreo.geodatos.ver
+- estado_fuerza.monitoreo.geodatos.accesos.administrar
+
+ROL_ADMIN_SISTEMA: dos permisos.
+
+ROL_ESTADO_FUERZA: permiso de consulta, sujeto a alcance
+de unidad y autorizacion individual vigente.
+
+La pertenencia a cualquier rol, incluido el administrador,
+no concede acceso automatico a coordenadas.
+
+Cada acceso requiere usuario identificado, finalidad
+vinculada a la autorizacion, motivo, responsable,
+vigencia limitada y posibilidad de revocacion.
+
+Se prohibe la autoautorizacion. DENY prevalece sobre ALLOW.
+
+La futura consulta debera verificar nuevamente elegibilidad,
+permisos efectivos, alcance de unidad, acceso individual,
+vigencia, revocaciones y limite de retencion.
+
+No se exponen vistas de coordenadas ni endpoints de
+recepcion o consulta de telemetria en este incremento.
+
+Los roles PostgreSQL siga_app, siga_reader y siga_geoserver
+no reciben acceso directo a las nuevas tablas.
+
+Los controles operativos de identidad de dispositivos,
+suspension de fuentes, auditoria y retencion programada
+deberan validarse antes de recibir geodatos reales.
+
+No se incorporan personas como objetivos de seguimiento,
+telefonos personales, datos QR ni rastreo encubierto.
+
+Estado: modelo fuente implementado.
+Validacion e instalacion PostgreSQL: pendientes.
+Monitoreo cartografico operativo: pendiente.
+
+
+### EF-06-P09 - Validacion e instalacion de telemetria
+
+El modelo geoespacial de telemetria quedo instalado en
+PostgreSQL real mediante la migracion exclusiva autorizada.
+
+Comprobaciones focalizadas aprobadas: 162.
+
+Se verificaron geometria Point WGS 84, propiedad de objetos,
+indice GiST, control de autorizaciones, duplicacion de eventos,
+retencion calculada por PostgreSQL, inmutabilidad y
+protecciones de acceso directo.
+
+Los registros sinteticos se revirtieron antes del commit
+estructural. Se confirmo ausencia independiente de residuos.
+
+Caso positivo de acceso individual: PENDIENTE_SEGUNDO_USUARIO_ELEGIBLE.
+
+No se crearon usuarios ni se asignaron roles automaticamente.
+No se habilitaron recepcion ni consulta de coordenadas.
+
+La autenticacion de dispositivos, la suspension de fuentes,
+la auditoria operativa, la consulta protegida y la eliminacion
+programada de observaciones expiradas permanecen pendientes.
+
+El modelo instalado no constituye un servicio de monitoreo
+cartografico operativo.
+
+
+### EF-06-P10 - Identidad criptografica de dispositivos
+
+La identidad propuesta se vincula exclusivamente a dispositivos
+registrados de activos institucionales.
+
+Tablas propuestas:
+
+- institutional.workforce_monitoring_device_credentials.
+- institutional.workforce_monitoring_credential_revocations.
+- institutional.workforce_monitoring_device_suspensions.
+- institutional.workforce_monitoring_device_challenges.
+- institutional.workforce_monitoring_challenge_consumptions.
+
+El servidor registra exclusivamente claves publicas Ed25519.
+La clave privada no se registra, transmite ni persiste en SIGA.
+
+La credencial tiene vigencia maxima propuesta de 90 dias.
+Se admite una sola credencial vigente por dispositivo.
+Las claves publicas no pueden reutilizarse entre credenciales.
+
+La revocacion invalida una credencial individual.
+La suspension impide utilizar todas las credenciales del
+dispositivo y registrar nuevas credenciales para el mismo.
+
+La suspension no dispone de reactivacion automatica.
+Cualquier procedimiento de rehabilitacion requerira un
+incremento institucional autorizado.
+
+Los desafios utilizan un nonce criptografico de 32 bytes,
+identidad del dispositivo, credencial y desafio exactos.
+Su vigencia maxima es de 120 segundos.
+
+El verificador Ed25519 autentica la integridad criptografica
+del mensaje, pero no otorga por si solo autorizacion de
+monitoreo, acceso a geodatos ni permiso de recepcion.
+
+El registro de consumo ofrece la base para impedir un
+segundo uso del desafio. La futura operacion debera
+comprobar la firma antes de consumirlo, dentro de una
+transaccion controlada y exclusivamente desde una interfaz
+de base de datos con privilegios minimos.
+
+Quedan pendientes el enlace transaccional entre verificacion
+y consumo, integracion HTTP autenticada, control de frecuencia,
+TLS, auditoria, alcance de usuario y purga de desafios vencidos.
+
+Permisos institucionales propuestos:
+
+- estado_fuerza.monitoreo.dispositivos.identidad.ver
+- estado_fuerza.monitoreo.dispositivos.identidad.administrar
+
+ROL_ADMIN_SISTEMA: dos permisos.
+
+ROL_ESTADO_FUERZA: permiso de consulta sujeto a futura
+comprobacion de adscripcion y alcance institucional.
+
+No se concede acceso directo a las nuevas tablas desde
+siga_app, siga_reader o siga_geoserver.
+
+Se conservan pendientes el caso positivo de acceso individual
+a geodatos, la validacion del perfil restringido y la
+eliminacion programada de observaciones vencidas.
+
+Pruebas criptograficas reales con claves efimeras: 13 aprobadas.
+
+Estado: implementacion fuente.
+Validacion e instalacion PostgreSQL: pendientes.
+Autenticacion operativa de dispositivos: pendiente.
+Recepcion de telemetria real: deshabilitada.
+
+
+### EF-06-P10-P02 - Instalacion de identidad de dispositivos
+
+El modelo de identidad institucional quedo instalado mediante
+la migracion exclusiva autorizada en PostgreSQL.
+
+Comprobaciones focalizadas nuevas aprobadas: 189.
+
+Se verificaron las cinco tablas, sus propietarios,
+privilegios, restricciones, funciones y protecciones.
+
+La validacion incluye credenciales vigentes, rechazo de
+credenciales no validas, rotacion, revocacion, suspension,
+firma sobre desafio persistido y consumo unico.
+
+Se comprobo el vencimiento real de una credencial temporal.
+La prueba temporal completa del vencimiento propio de un
+desafio de 120 segundos permanece pendiente.
+
+Las pruebas de integracion se ejecutaron sin endpoints
+y con claves criptograficas efimeras.
+
+No se conservaron registros sinteticos ni claves privadas.
+
+La autenticacion HTTP operativa, los privilegios minimos de
+la futura interfaz de acceso y la purga de desafios vencidos
+requieren validacion adicional antes de habilitar operaciones.
+
+La recepcion de coordenadas permanece deshabilitada.

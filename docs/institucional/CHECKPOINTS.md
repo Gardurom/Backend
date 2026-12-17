@@ -1281,3 +1281,122 @@ La publicacion se limita al manifiesto anterior y a este checkpoint.
 - Perfil restringido real: pendiente.
 - Estado: APROBADO_FUNCIONALMENTE.
 - Publicacion: pendiente de autorizacion.
+
+
+## SIGA-C2-EF06-TELEMETRIA-MODELO-001
+
+- Fecha: 2026-12-17.
+- Equipo: SIGA-C2.
+- Tarea: EF-06-P08.
+- Contrato: CID-SIGA v1.2.
+- Dependencia EF-06-P07: publicada y alineada.
+- Backend base: eec2e6ce769553fc7b8890d6e527da5f3e9cb9c5.
+- Frontend base: ccfcaef0f843ce8d935536ea7a5607858feea3d9.
+- Registro de monitoreo previamente validado: conservado.
+- Pruebas anteriores: no repetidas.
+- Modelo fuente de telemetria: implementado.
+- Sintaxis PHP: validada.
+- Instalacion y validacion PostgreSQL: pendientes.
+- Tres tablas propuestas y tres modelos Eloquent.
+- Dos permisos nuevos propuestos y tres reglas de roles.
+- Sin asignacion automatica de usuarios.
+- Observaciones vinculadas a autorizacion institucional exacta.
+- Acceso a geodatos individual, temporal y revocable.
+- Autoautorizacion prohibida.
+- Retencion individual entre 1 y 30 dias.
+- Recepcion y consulta operativa de coordenadas: deshabilitadas.
+- Autenticacion de fuentes y purga programada: pendientes.
+- Perfil operativo restringido real: pendiente.
+- Migraciones ejecutadas: ninguna.
+- Coordenadas capturadas: ninguna.
+- Publicacion: pendiente de autorizacion.
+
+Siguiente: EF-06-P09, validacion e instalacion del modelo.
+
+
+## SIGA-C2-EF06-TELEMETRIA-INSTALACION-001
+
+- Fecha: 2026-12-17.
+- Equipo: SIGA-C2.
+- Tarea: EF-06-P09.
+- Contrato: CID-SIGA v1.2.
+- Dependencia: SIGA-C2-EF06-TELEMETRIA-MODELO-001.
+- Backend base: eec2e6ce769553fc7b8890d6e527da5f3e9cb9c5.
+- Frontend base: ccfcaef0f843ce8d935536ea7a5607858feea3d9.
+- Migracion exclusiva: 2026_12_17_010000_create_workforce_monitoring_telemetry.
+- Migracion estructural instalada y confirmada.
+- Validaciones focalizadas aprobadas: 162.
+- Caso positivo de acceso individual: PENDIENTE_SEGUNDO_USUARIO_ELEGIBLE.
+- Roles anteriores y asignaciones conservados.
+- Coordenadas reales capturadas: 0.
+- Registros sinteticos revertidos.
+- Ausencia independiente de residuos confirmada.
+- Acceso directo desde siga_app denegado.
+- Autenticacion operativa de dispositivos pendiente.
+- Purga programada y eliminacion de datos vencidos pendientes.
+- Recepcion y consulta operativa de coordenadas deshabilitadas.
+- No se repitieron pruebas aprobadas.
+- Publicacion pendiente de autorizacion.
+
+Siguiente incremento: identidad y autenticacion de dispositivos
+institucionales. Los casos pendientes de control de acceso y
+retencion deberan resolverse antes de habilitar telemetria real.
+
+
+## SIGA-C2-EF06-DISPOSITIVOS-IDENTIDAD-001
+
+- Fecha: 2026-12-17.
+- Equipo responsable: SIGA-C2.
+- Tarea: EF-06-P10.
+- Contrato: CID-SIGA v1.2.
+- Dependencia: SIGA-C2-EF06-TELEMETRIA-INSTALACION-001.
+- Backend base: eec2e6ce769553fc7b8890d6e527da5f3e9cb9c5.
+- Frontend base: ccfcaef0f843ce8d935536ea7a5607858feea3d9.
+- Validaciones anteriores conservadas: 162.
+- Modelo de identidad criptografica: implementado en fuente.
+- Firmas Ed25519: 13 comprobaciones criptograficas aprobadas.
+- Vigencia maxima propuesta de credenciales: 90 dias.
+- Vigencia maxima de desafio: 120 segundos.
+- Registro de claves publicas, revocaciones y suspensiones.
+- Desafios individuales y registro de consumo unico.
+- El verificador aislado no constituye autenticacion operativa.
+- La integracion transaccional entre firma y consumo queda pendiente.
+- Sin acceso directo de los roles de aplicacion a las tablas.
+- Sin modificacion de usuarios ni asignaciones de roles.
+- Sin creacion de credenciales reales.
+- Sin recepcion de coordenadas ni activacion de rastreo.
+- Validacion e instalacion PostgreSQL: pendientes.
+- Purga de desafios vencidos: pendiente de implementacion.
+- Publicacion pendiente de autorizacion.
+
+Siguiente: validacion e instalacion del modelo de identidad.
+
+
+## SIGA-C2-EF06-DISPOSITIVOS-INSTALACION-001
+
+- Fecha: 2026-12-17.
+- Equipo: SIGA-C2.
+- Tarea: EF-06-P10-P02.
+- Contrato: CID-SIGA v1.2.
+- Dependencia: SIGA-C2-EF06-DISPOSITIVOS-IDENTIDAD-001.
+- Backend base: eec2e6ce769553fc7b8890d6e527da5f3e9cb9c5.
+- Frontend base: ccfcaef0f843ce8d935536ea7a5607858feea3d9.
+- Migracion exclusiva de identidad instalada.
+- Pruebas anteriores conservadas: 175.
+- Nuevas comprobaciones focalizadas aprobadas: 189.
+- Credenciales, revocaciones y suspensiones verificadas.
+- Desafio persistido, firma valida y consumo unico verificados.
+- Reutilizacion del desafio rechazada.
+- Vencimiento de credenciales comprobado.
+- Expiracion completa de desafio de 120 segundos: pendiente.
+- Protecciones de tablas y funciones verificadas.
+- Datos sinteticos revertidos.
+- Ausencia independiente de residuos confirmada.
+- Claves privadas persistidas: cero.
+- Usuarios y asignaciones anteriores conservados.
+- Autenticacion HTTP operativa: pendiente.
+- Purga de desafios vencidos: pendiente.
+- Acceso individual positivo a geodatos: pendiente.
+- Purga programada de observaciones: pendiente.
+- Recepcion de telemetria real: deshabilitada.
+- Publicacion pendiente de autorizacion.
