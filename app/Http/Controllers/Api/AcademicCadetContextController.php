@@ -56,6 +56,12 @@ final class AcademicCadetContextController extends Controller
                     '=',
                     'c.id_programa'
                 )
+                ->leftJoin(
+                    'institutional.academic_cadet_lifecycle_current as lc',
+                    'lc.id_incorporacion',
+                    '=',
+                    'i.id_incorporacion'
+                )
                 ->where(
                     'p.id_persona',
                     $user->id_persona
@@ -69,6 +75,9 @@ final class AcademicCadetContextController extends Controller
                     'c.tipo',
                     'pr.codigo as programa_codigo',
                     'pr.nombre as programa_nombre',
+                    'lc.estado_registrado as estado_academico_registrado',
+                    'lc.estado_efectivo as estado_academico',
+                    'lc.suspension_hasta as suspension_academica_hasta',
                 ]);
 
             return response()->json([

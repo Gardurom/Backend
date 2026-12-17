@@ -375,3 +375,51 @@ Route::middleware([
         'throttle:10,1',
     ]);
 });
+
+// SIGA-C1 | PCU-04-R04
+// Ciclo academico independiente de Persona y Usuario.
+Route::middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:personas.ver',
+    'siga.permission:academico.organizacion.ver',
+    'siga.permission:academico.participantes.ver',
+])->group(function (): void {
+
+    $prefix = '/academico/cadetes/{incorporacion}/ciclo-vida';
+
+    $controller =
+        \App\Http\Controllers\Api\AcademicCadetLifecycleController::class;
+
+    Route::get(
+        $prefix,
+        [$controller, 'show']
+    )->whereUuid('incorporacion')
+        ->middleware('throttle:60,1');
+
+    Route::get(
+        $prefix . '/historial',
+        [$controller, 'history']
+    )->whereUuid('incorporacion')
+        ->middleware('throttle:60,1');
+
+    foreach ([
+        'baja' => 'academico.cadetes.baja',
+        'bloqueo' => 'academico.cadetes.bloquear',
+        'suspension' => 'academico.cadetes.suspender',
+        'reactivacion' => 'academico.cadetes.reactivar',
+        'reingreso' => 'academico.cadetes.reingreso',
+    ] as $operation => $permission) {
+
+        Route::post(
+            $prefix . '/' . $operation,
+            [$controller, $operation]
+        )->whereUuid('incorporacion')
+            ->middleware([
+                'siga.permission:' . $permission,
+                'siga.reauthenticated',
+                'throttle:10,1',
+            ]);
+    }
+});

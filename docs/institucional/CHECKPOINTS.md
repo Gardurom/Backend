@@ -1400,3 +1400,27 @@ Siguiente: validacion e instalacion del modelo de identidad.
 - Purga programada de observaciones: pendiente.
 - Recepcion de telemetria real: deshabilitada.
 - Publicacion pendiente de autorizacion.
+
+## EVA-FINAL-01-R01 - Consolidacion de gestion de cadetes
+
+- Fecha: 2026-12-17.
+- Equipo: SIGA-C1.
+- Contrato: CID-SIGA v1.2.
+- Objetivo rector: concluir el modulo de Evaluacion Docente.
+- Alcance: publicacion incremental de avances PCU-03 y PCU-04.
+- Frontend: cedca617d074495168983c77273f79f3b82c7c1d.
+- Registro individual, carga masiva, directorio y usuario funcional: avances previamente aprobados.
+- PCU-03: edicion academica contextual, materias, horarios y enlace con Evaluacion Docente integrados; compilacion aprobada. Validacion DOM especifica pendiente.
+- PCU-04: baja, bloqueo, suspension temporal, reactivacion y reingreso; modelo persistente, API y gestion administrativa integrados.
+- Migracion del modelo de ciclo de vida: instalada y validada previamente en SIGA-C1.
+- Migracion de restricciones de participacion: instalada y validada previamente en SIGA-C1.
+- Evidencia conservada: 77 comprobaciones PostgreSQL, cinco acciones HTTP, restricciones efectivas, rollback sin residuos, contexto institucional y DOM administrativo.
+- Identidad, matricula, usuario, roles, perfiles e historial academico preservados.
+- Pendientes no declarados aprobados: DOM desde sesion real del cadete, persistencia de una correccion personal real y prueba integral de nueva Persona y Usuario atomicos.
+- Recuperacion historica restante: tarea independiente.
+- Evaluacion Docente: autorizacion y concentrado previamente aprobados; aplicacion real, conclusion academica y producto de resultados pendientes.
+- No se ejecutan migraciones nuevas ni se modifican datos institucionales en esta publicacion.
+- No se interviene la carga masiva Excel.
+- Las calificaciones individuales no forman parte del alcance inmediato de Evaluacion Docente.
+- Siguiente etapa: EVA-FINAL-02, completar gestion de docentes y continuar con materias y asignaciones en EVA-FINAL-03.
+- Criterio: no repetir pruebas aprobadas ni ampliar funcionalidades ajenas al objetivo principal.
