@@ -1056,3 +1056,100 @@ La publicacion se limita al manifiesto anterior y a este checkpoint.
 - Sin modificacion de fechas, asignaciones, permisos o respuestas durante esta etapa.
 - Sin intervencion en SIGA-C2.
 - La publicacion del codigo no autoriza ejecutar migraciones en otro equipo.
+
+## SIGA-C2-EF05-PUNTOS-MODELO-001
+
+- Fecha: 2026-12-16.
+- Equipo: SIGA-C2.
+- Responsable: IA-EF-C2.
+- Etapa: EF-05-P14.
+- Alcance: modelo fuente de puntos de control de rutas.
+- Base Backend: 09a23c93d74fc0bc5fac512421dc89c5435c0bbd.
+- Base Frontend: 0931ac9886feba14b395a84e501e2a8c8b88f9a8.
+- EF-05-P13 publicado y confirmado.
+- Modelo de revisiones completas e inmutables.
+- Vinculo obligatorio con version exacta del recorrido.
+- Puntos calculados por PostGIS mediante segmento y fraccion.
+- Tipos: INICIO, PASO, CONTROL, DESTINO.
+- Tres permisos especificos propuestos y seis reglas de roles.
+- Archivo migracion: database/migrations/2026_12_16_030000_create_workforce_route_checkpoint_plans.php.
+- Blob migracion: 6ede1c6d1f0e3b301cb472dd8bf0f9c8ffadf9b9.
+- Archivo modelo: app/Models/WorkforceRouteCheckpointPlan.php.
+- Blob modelo: 25dfe5dad8828bde5b6a9c47d918e17f874b4cab.
+- Sintaxis PHP aprobada.
+- Validacion PostgreSQL pendiente.
+- Sin migraciones ejecutadas, permisos efectivos modificados o usuarios nuevos.
+- API e interfaz pendientes.
+- Sin commit, push, pull ni instalaciones.
+- Siguiente: EF-05-P15 validacion e instalacion controlada.
+
+## SIGA-C2-EF05-PUNTOS-INSTALACION-001
+
+- Equipo: SIGA-C2.
+- Fecha: 2026-12-16.
+- Etapa: EF-05-P15.
+- Modelo persistente de puntos de control instalado.
+- Migracion: 2026_12_16_030000_create_workforce_route_checkpoint_plans.
+- Pruebas focalizadas PostgreSQL aprobadas: 104.
+- Geometria POINT 4326 derivada de la version exacta de ruta.
+- Orden, versionado e historial comprobados.
+- Herencia automatica entre versiones de ruta prohibida.
+- Tres permisos y seis reglas institucionales verificadas.
+- Roles: ROL_ADMIN_SISTEMA y ROL_ESTADO_FUERZA.
+- Asignaciones de usuarios: intactas.
+- Escritura real siga_app validada.
+- Registros temporales revertidos: sin residuos.
+- Secuencias: no reiniciadas.
+- Pruebas anteriores de geocercas y rutas: conservadas.
+- Publicacion Git: pendiente.
+- Siguiente etapa: EF-05-P16, API de puntos de control.
+
+## SIGA-C2-EF05-PUNTOS-API-001
+
+- Fecha: 2026-12-16.
+- Equipo: SIGA-C2.
+- Etapa: EF-05-P16.
+- API institucional de puntos de control implementada.
+- Cuatro operaciones REST registradas y verificadas.
+- Permisos, reautenticacion y auditoria transaccional integrados.
+- Consultas PostgreSQL verificadas con siga_app en solo lectura.
+- Control de version de ruta y revision de plan.
+- Historial inmutable y geometria derivada de PostGIS.
+- Modelo instalado en P15: conservado.
+- Validacion tecnica: aprobada.
+- Prueba HTTP funcional: pendiente.
+- Publicacion: pendiente de autorizacion.
+- Siguiente: EF-05-P17, interfaz cartografica de puntos de control.
+
+## SIGA-C2-EF05-PUNTOS-UI-001
+
+- Fecha: 2026-12-16.
+- Equipo: SIGA-C2.
+- Etapa: EF-05-P17.
+- Interfaz cartografica de puntos de control implementada.
+- Integracion en /estado-fuerza/rutas.
+- Seleccion de segmento y fraccion del trazado.
+- Creacion de plan inicial y revisiones inmutables.
+- Consulta de puntos persistidos e historial por version.
+- Permisos y reautenticacion integrados.
+- Compilacion Angular: aprobada.
+- Persistencia real: mediante API institucional P16.
+- Pruebas funcionales HTTP y navegador: pendientes.
+- Publicacion: pendiente de autorizacion.
+- Siguiente: EF-05-P18, validacion integral.
+
+## SIGA-C2-EF05-PUNTOS-INTEGRAL-001
+
+- Equipo: SIGA-C2.
+- Incremento: EF-05-P18.
+- Validacion integral real de puntos de control de rutas.
+- Identificador de prueba: PRUEBA-EF05-PC-B16AB9C84621405E.
+- Comprobaciones de navegador aprobadas: 37.
+- Dos revisiones persistentes, historial y auditorias verificadas.
+- Cruce cartografico con segmentos independientes verificado en PostGIS.
+- Conflicto por revision obsoleta HTTP 409 verificado.
+- Limpieza administrativa exclusiva confirmada.
+- Registros residuales: 0.
+- Geocercas, rutas y modelo previamente aprobados: conservados.
+- Asignacion real de usuario al ROL_ESTADO_FUERZA: pendiente.
+- Publicacion: pendiente de EF-05-P19.

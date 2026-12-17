@@ -461,3 +461,122 @@ Limpieza administrativa e independiente confirmada.
 No se incorporaron datos permanentes de prueba.
 
 Pendiente: publicacion autorizada y validacion del perfil restringido.
+
+## EF-05-P14 - Modelo de puntos de control de rutas
+
+Modelo fuente implementado, pendiente de validacion e instalacion PostgreSQL.
+
+Cada plan corresponde exactamente a una version de ruta.
+Las modificaciones generan revisiones completas e inmutables,
+sin modificar los planes anteriores.
+
+Tipos permitidos:
+
+- INICIO.
+- PASO.
+- CONTROL.
+- DESTINO.
+
+Cada plan requiere un inicio y un destino, con puntos intermedios
+opcionales y orden estricto. Maximo: 200 puntos.
+
+La posicion se representa mediante numero de segmento y fraccion
+entre 0 y 1, con precision maxima de nueve decimales.
+
+PostGIS obtiene la geometria Point WGS 84 de cada punto a partir
+del LineString original, sin aceptar coordenadas arbitrarias.
+
+Se conserva la ocurrencia de cada punto en recorridos con cruces
+o retornos. El inicio y destino corresponden a los extremos del
+sentido de recorrido autorizado.
+
+No se transfieren puntos automaticamente a otra version de ruta.
+Los planes de versiones anteriores permanecen disponibles como
+historial. La vista vigente excluye rutas inactivas.
+
+Permisos propuestos:
+
+- estado_fuerza.rutas.puntos.ver.
+- estado_fuerza.rutas.puntos.administrar.
+- estado_fuerza.rutas.puntos.historial.ver.
+
+Roles destino: ROL_ADMIN_SISTEMA y ROL_ESTADO_FUERZA.
+
+Sin asignaciones automaticas de usuarios.
+Sin registro de presencia, geolocalizacion personal o rastreo.
+La API, auditoria funcional e interfaz permanecen pendientes.
+
+### Validacion e instalacion de puntos de control
+
+EF-05-P15 aprobado mediante 104 comprobaciones focalizadas.
+El modelo persistente, su historial y los permisos institucionales
+se encuentran instalados y validados en SIGA-C2.
+
+No se asignaron roles a usuarios ni se conservaron registros de prueba.
+La implementacion de la API corresponde a EF-05-P16.
+
+### EF-05-P16: API de puntos de control
+
+Operaciones:
+
+- GET /api/estado-fuerza/rutas/{ruta}/puntos
+- GET /api/estado-fuerza/rutas/{ruta}/puntos/historial
+- GET /api/estado-fuerza/rutas/{ruta}/puntos/historial/{plan}
+- POST /api/estado-fuerza/rutas/{ruta}/puntos
+
+La consulta vigente devuelve identidad de la version de ruta,
+estado activo y plan vigente, o plan nulo cuando no existe.
+
+El historial es paginado y admite filtro id_version_ruta.
+El detalle historico devuelve los puntos ordenados con geometria
+GeoJSON obtenida de PostGIS.
+
+La creacion requiere id_version_ruta, id_plan_anterior,
+motivo y puntos. Para el plan inicial, id_plan_anterior
+y motivo deben ser nulos. Las revisiones requieren plan anterior
+vigente y motivo.
+
+Cada punto admite tipo, nombre, descripcion opcional,
+segmento y fraccion. No se admiten coordenadas proporcionadas
+por el cliente ni campos de auditoria o identidad controlada.
+
+Cada revision genera un registro nuevo. No se exponen
+operaciones UPDATE, DELETE o TRUNCATE.
+
+La escritura exige permisos institucionales especificos,
+reautenticacion reciente y auditoria transaccional.
+La auditoria referencia las identidades persistentes sin
+duplicar la geometria.
+
+Permisos y roles instalados en P15 conservados.
+
+Estado: implementada y validada tecnicamente.
+Pruebas HTTP funcionales, interfaz y validacion integral:
+pendientes.
+
+### EF-05-P17: Interfaz de puntos de control
+
+Panel integrado en /estado-fuerza/rutas.
+
+El editor permite crear el plan inicial y nuevas revisiones.
+Cada punto se identifica por tipo, nombre, descripcion,
+segmento y fraccion. La ubicacion grafica se proyecta sobre
+el segmento seleccionado, sin perder el orden del recorrido
+en cruces geometricos.
+
+Inicio y destino conservan los extremos del trazado.
+Los puntos intermedios pueden editarse o retirarse del borrador.
+Las revisiones persistidas no se modifican ni eliminan.
+
+La consulta historica se vincula a la version exacta
+de la ruta seleccionada.
+
+La representacion definitiva de puntos procede de PostGIS.
+No hay modificacion directa de coordenadas persistidas,
+cartografia externa ni dependencias adicionales.
+
+Escrituras mediante API institucional, confirmacion expresa,
+reautenticacion reciente y control de permisos.
+
+Compilacion Angular aprobada. Validacion funcional integral
+pendiente en EF-05-P18.

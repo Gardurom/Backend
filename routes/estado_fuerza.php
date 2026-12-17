@@ -193,3 +193,44 @@ Route::prefix('estado-fuerza')
             'throttle:20,1',
         ]);
     });
+
+// SIGA-C2 | EF-05-P16 | Puntos de control de rutas
+
+Route::prefix('estado-fuerza')
+    ->middleware([
+        'auth:sanctum',
+        'siga.session.absolute',
+        'siga.access',
+        'siga.permission:estado_fuerza.ver',
+        'siga.permission:estado_fuerza.rutas.ver',
+        'siga.permission:estado_fuerza.rutas.puntos.ver',
+    ])
+    ->group(function () {
+        Route::get(
+            '/rutas/{ruta}/puntos',
+            [\App\Http\Controllers\Api\WorkforceRouteCheckpointController::class, 'show']
+        )->whereUuid('ruta');
+
+        Route::get(
+            '/rutas/{ruta}/puntos/historial',
+            [\App\Http\Controllers\Api\WorkforceRouteCheckpointController::class, 'history']
+        )->whereUuid('ruta')->middleware([
+            'siga.permission:estado_fuerza.rutas.puntos.historial.ver',
+        ]);
+
+        Route::get(
+            '/rutas/{ruta}/puntos/historial/{plan}',
+            [\App\Http\Controllers\Api\WorkforceRouteCheckpointController::class, 'historyDetail']
+        )->whereUuid('ruta')->whereUuid('plan')->middleware([
+            'siga.permission:estado_fuerza.rutas.puntos.historial.ver',
+        ]);
+
+        Route::post(
+            '/rutas/{ruta}/puntos',
+            [\App\Http\Controllers\Api\WorkforceRouteCheckpointController::class, 'store']
+        )->whereUuid('ruta')->middleware([
+            'siga.permission:estado_fuerza.rutas.puntos.administrar',
+            'siga.reauthenticated',
+            'throttle:20,1',
+        ]);
+    });
