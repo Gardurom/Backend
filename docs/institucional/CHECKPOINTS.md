@@ -983,3 +983,76 @@ La publicacion se limita al manifiesto anterior y a este checkpoint.
 - Sin migraciones, instalaciones ni cambios en permisos o usuarios.
 - Perfil restringido pendiente de validacion con usuario autorizado para la prueba.
 - Siguiente etapa: EF-05-P13 publicacion controlada.
+
+
+## PCU-01-R04
+
+- Fecha: 2026-12-16 18:45:32 -06:00.
+- Equipo: SIGA-C1.
+- Contrato: CID-SIGA v1.2.
+- Modulo: gestion integral Persona-Cadete-Usuario.
+- Responsable de integracion: SIGA-C1.
+- Dependencias: CAD-CIERRE-01-R07, PCU-01-R01 y PCU-01-R03.
+- Base Backend: 09a23c93d74fc0bc5fac512421dc89c5435c0bbd.
+- Base Frontend: 0931ac9886feba14b395a84e501e2a8c8b88f9a8.
+- Commit Frontend autorizado: 73d32543f19d613f847cf2d8804495efa940c749.
+- Directorio institucional y acciones contextuales integrados.
+- Nuevo: acceso a registro individual y masivo existentes.
+- Editar: correccion de datos de Persona y datos asociados al rol.
+- Eliminar: retiro, bloqueo, baja y suspension temporal, preservando historial.
+- Modificar: cambios de grupo, generacion, horario y estados especiales.
+- Cambiar: administracion de roles, permisos, perfiles y contextos.
+- Nuevo individual y masivo: navegacion funcional aprobada.
+- Gestion contextual: validada en navegador real.
+- Edicion Persona: formulario institucional reutilizado.
+- Consulta de datos reales, validaciones y cancelacion: aprobadas.
+- PCU-01-R03: cero escrituras institucionales.
+- Persistencia de una correccion personal real: pendiente.
+- Edicion de datos academicos asociados al rol: pendiente PCU-03.
+- Eliminar: pendiente PCU-04.
+- Modificar: pendiente PCU-05.
+- Cambiar: pendiente PCU-06.
+- Cierre integral: pendiente.
+- Formularios publicados y carga masiva Excel conservados.
+- Alta simultanea de Persona nueva y Usuario funcional: prueba diferida.
+- Conciliacion historica: tarea independiente.
+- Compilacion Angular PCU-01-R01 aprobada.
+- No se repiten las pruebas aprobadas.
+- Publicacion incremental autorizada por el operador.
+- Sin escrituras en BD durante esta etapa.
+- Sin intervencion en SIGA-C2.
+
+## EVA-CIERRE-01-R14
+
+- Fecha: 2026-12-16 18:45:32 -06:00.
+- Equipo: SIGA-C1.
+- Contrato: CID-SIGA v1.2.
+- Modulo: Evaluacion Docente.
+- Responsable de integracion: SIGA-C1.
+- Dependencias: EVA-CIERRE-01-R07, R12 y R13.
+- Base Backend: 09a23c93d74fc0bc5fac512421dc89c5435c0bbd.
+- Migracion R07: database/migrations/2026_12_16_001000_grant_teacher_evaluation_permissions_to_academic_admin.php.
+- SHA256 R07: 05C7A2F15A89E41E4D570ACFB335943699F08C857870D4E7B9AF83C83E467DC0.
+- Migracion R12: database/migrations/2026_12_16_001500_scope_teacher_evaluation_audit_actions.php.
+- SHA256 R12: 9CB6CE8D1EFEA74B4CE76FA7303DD600DC07FCA6B3D1262E67964303B51DBD61.
+- R07: provisionamiento de dos reglas focalizadas para ROL_ADMIN_ACADEMICO.
+- Permisos: academico.evaluacion_docente.autorizar y academico.evaluacion_docente.concluir.
+- Sin nuevos roles ni permisos en catalogo.
+- R12: correccion focalizada de activities_accion_check.
+- Acciones AUTORIZACION y CONCLUSION_ACADEMICA admitidas exclusivamente para ACADEMICO_EVALUACION_ASIGNACION.
+- Restriccion general, auditoria y privilegios conservados.
+- R12: 21 comprobaciones de restriccion aprobadas.
+- Ambas migraciones previamente ejecutadas y verificadas en SIGA-C1.
+- Coordinacion institucional articulo 13 confirmada por el operador.
+- R13: autorizacion real de asignacion HTTP 200.
+- Estado verificado en R13: AUTORIZADA.
+- Auditoria de autorizacion unica confirmada.
+- Datos academicos originales y ventana autorizada conservados.
+- Concentrado real R13: 23 elegibles, 0 evaluaciones realizadas y 23 faltantes.
+- Conclusion academica y evaluaciones reales: pendientes.
+- No se declara concluido el modulo.
+- Publicacion incremental autorizada de las migraciones R07 y R12.
+- Sin ejecucion adicional de migraciones.
+- Sin modificacion de fechas, asignaciones, permisos o respuestas durante esta etapa.
+- Sin intervencion en SIGA-C2.
+- La publicacion del codigo no autoriza ejecutar migraciones en otro equipo.
