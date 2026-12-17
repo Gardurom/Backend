@@ -234,3 +234,77 @@ Route::prefix('estado-fuerza')
             'throttle:20,1',
         ]);
     });
+
+
+// SIGA-C2 | EF-06-P04 | Registro institucional de monitoreo
+
+Route::prefix('estado-fuerza/monitoreo')
+    ->middleware([
+        'auth:sanctum',
+        'siga.session.absolute',
+        'siga.access',
+        'siga.permission:estado_fuerza.ver',
+        'siga.permission:estado_fuerza.monitoreo.catalogo.ver',
+    ])
+    ->group(function () {
+
+        Route::get(
+            '/unidades',
+            [\App\Http\Controllers\Api\WorkforceMonitoringController::class, 'units']
+        );
+
+        Route::get(
+            '/activos',
+            [\App\Http\Controllers\Api\WorkforceMonitoringController::class, 'assets']
+        );
+
+        Route::get(
+            '/activos/{activo}/dispositivos',
+            [\App\Http\Controllers\Api\WorkforceMonitoringController::class, 'devices']
+        )->whereUuid('activo');
+
+        Route::get(
+            '/dispositivos/{dispositivo}/autorizaciones',
+            [\App\Http\Controllers\Api\WorkforceMonitoringController::class, 'authorizations']
+        )->whereUuid('dispositivo')->middleware([
+            'siga.permission:estado_fuerza.monitoreo.autorizaciones.ver',
+        ]);
+
+        Route::post(
+            '/activos',
+            [\App\Http\Controllers\Api\WorkforceMonitoringController::class, 'storeAsset']
+        )->middleware([
+            'siga.permission:estado_fuerza.monitoreo.catalogo.administrar',
+            'siga.reauthenticated',
+            'throttle:20,1',
+        ]);
+
+        Route::post(
+            '/activos/{activo}/dispositivos',
+            [\App\Http\Controllers\Api\WorkforceMonitoringController::class, 'storeDevice']
+        )->whereUuid('activo')->middleware([
+            'siga.permission:estado_fuerza.monitoreo.catalogo.administrar',
+            'siga.reauthenticated',
+            'throttle:20,1',
+        ]);
+
+        Route::post(
+            '/dispositivos/{dispositivo}/autorizaciones',
+            [\App\Http\Controllers\Api\WorkforceMonitoringController::class, 'storeAuthorization']
+        )->whereUuid('dispositivo')->middleware([
+            'siga.permission:estado_fuerza.monitoreo.autorizaciones.ver',
+            'siga.permission:estado_fuerza.monitoreo.autorizaciones.administrar',
+            'siga.reauthenticated',
+            'throttle:20,1',
+        ]);
+
+        Route::post(
+            '/autorizaciones/{autorizacion}/revocaciones',
+            [\App\Http\Controllers\Api\WorkforceMonitoringController::class, 'revoke']
+        )->whereUuid('autorizacion')->middleware([
+            'siga.permission:estado_fuerza.monitoreo.autorizaciones.ver',
+            'siga.permission:estado_fuerza.monitoreo.autorizaciones.administrar',
+            'siga.reauthenticated',
+            'throttle:20,1',
+        ]);
+    });

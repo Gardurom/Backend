@@ -580,3 +580,188 @@ reautenticacion reciente y control de permisos.
 
 Compilacion Angular aprobada. Validacion funcional integral
 pendiente en EF-05-P18.
+
+## EF-06: Incremento de monitoreo geoespacial institucional
+
+Responsable de integracion: SIGA-C2.
+Asistente: IA-EF-C2.
+
+Se priorizan los componentes de seguimiento autorizado
+y panel de monitoreo del plan funcional original
+(EF-11 y EF-12).
+
+No se cancelan turnos, servicios, disponibilidad,
+asistencia, novedades ni los demas componentes pendientes.
+
+EF-05 se encuentra publicado. Se conserva la evidencia
+de geocercas, rutas y puntos de control. La validacion del
+perfil operativo restringido permanece pendiente.
+
+### Inventario EF-06-P01
+
+- PostGIS 3.6.2 disponible.
+- Dieciocho relaciones candidatas identificadas.
+- Treinta y dos reglas institucionales inventariadas.
+- Sin permisos especificos de monitoreo identificados.
+- Sin fuente de telemetria de activos confirmada.
+- Sin consultas de coordenadas personales.
+
+Los datos de eventos y lecturas QR conservan su finalidad
+original y no se utilizan para seguimiento.
+
+### Registro persistente EF-06-P02
+
+Tablas propuestas:
+
+- institutional.workforce_monitoring_assets.
+- institutional.workforce_monitoring_devices.
+- institutional.workforce_monitoring_authorizations.
+- institutional.workforce_monitoring_revocations.
+
+Vista propuesta:
+
+- institutional.workforce_monitoring_current.
+
+El registro comprende exclusivamente activos, vehiculos
+y dispositivos de propiedad o control institucional
+expresamente autorizados.
+
+No se admiten personas como objetivos de seguimiento,
+ni identificadores personales, telefonos particulares,
+IMEI, ubicaciones personales o rastreo encubierto.
+
+Cada activo pertenece a una unidad institucional.
+Cada dispositivo mantiene una identidad propia vinculada
+al activo registrado.
+
+La autorizacion exige finalidad delimitada, referencia
+administrativa, aviso confirmado, responsable y vencimiento.
+
+Vigencia maxima inicial: 24 horas.
+Retencion propuesta de futuras observaciones: 1 a 30 dias.
+
+Estos limites requieren cumplimiento efectivo antes de
+habilitar la recepcion de coordenadas.
+
+Las autorizaciones se identifican individualmente.
+La revocacion afecta a la autorizacion exacta.
+La vista vigente excluye autorizaciones vencidas,
+revocadas o pertenecientes a unidades inactivas.
+
+No se habilita recepcion de telemetria en este incremento.
+Una etapa posterior debera establecer la autenticacion
+de fuentes, suspension de dispositivos, control de
+asociaciones activas y autorizacion por alcance de usuario.
+
+Permisos propuestos:
+
+- estado_fuerza.monitoreo.catalogo.ver
+- estado_fuerza.monitoreo.catalogo.administrar
+- estado_fuerza.monitoreo.autorizaciones.ver
+- estado_fuerza.monitoreo.autorizaciones.administrar
+
+ROL_ADMIN_SISTEMA: cuatro permisos.
+ROL_ESTADO_FUERZA: tres permisos, excluida la administracion
+de autorizaciones.
+
+La pertenencia al rol no otorga acceso global a posiciones.
+Las futuras consultas deberan comprobar alcance y finalidad
+autorizados, con auditoria efectiva y denegacion por defecto.
+
+No se asignan usuarios automaticamente.
+No se modifican permisos efectivos durante esta etapa.
+
+El registro conserva sus antecedentes mediante operaciones
+de insercion controladas, sin UPDATE, DELETE o TRUNCATE
+desde siga_app.
+
+Estado: modelo fuente preparado.
+Validacion PostgreSQL e instalacion: pendientes.
+Telemetria, API, interfaz, retencion efectiva y operacion
+integral: pendientes.
+
+
+### EF-06-P04 - API institucional de monitoreo
+
+Se incorpora el controlador WorkforceMonitoringController
+con ocho endpoints bajo /api/estado-fuerza/monitoreo.
+
+Funciones:
+
+- Consulta de unidades con alcance institucional.
+- Consulta y registro de activos institucionales.
+- Consulta y registro de dispositivos institucionales.
+- Consulta de autorizaciones de monitoreo.
+- Registro y revocacion de autorizaciones administrativas.
+
+La gestion del catalogo requiere los permisos existentes
+de monitoreo. El gestor de Estado de Fuerza queda limitado
+a la unidad correspondiente a su adscripcion laboral
+vigente. Sin adscripcion valida no obtiene alcance.
+
+Las autorizaciones y revocaciones requieren el rol
+ROL_ADMIN_SISTEMA y los permisos efectivos correspondientes.
+
+El acceso administrativo al catalogo no concede acceso a
+posiciones geograficas ni a historiales de telemetria.
+
+La API controla periodos de hasta 24 horas y retencion
+autorizada de 1 a 30 dias. La confirmacion de aviso es
+obligatoria. Se serializan autorizaciones y revocaciones
+por dispositivo dentro de la transaccion para evitar
+autorizaciones simultaneas a traves de esta API.
+
+No existe todavia recepcion, almacenamiento, consulta
+ni retransmision de coordenadas.
+
+Antes de incorporar posiciones se requeriran controles
+independientes de identidad de dispositivos, autorizacion
+individual de acceso, revocacion efectiva y aplicacion
+real de los limites de retencion.
+
+Estado: implementacion y validacion tecnica.
+Validacion HTTP funcional: pendiente.
+Interfaz Angular: pendiente.
+Perfil restringido real: pendiente.
+
+
+### EF-06-P05 - Interfaz administrativa de monitoreo
+
+Se integra la pantalla Monitoreo en Estado de Fuerza,
+con la ruta /estado-fuerza/monitoreo.
+
+La interfaz consulta las unidades autorizadas por Laravel
+y permite consultar activos, dispositivos y autorizaciones.
+
+Las operaciones disponibles dependen de los permisos
+efectivos del usuario. Las mutaciones exigen confirmacion
+expresa y reautenticacion institucional.
+
+La autorizacion y revocacion administrativa conservan
+la comprobacion de rol del controlador Backend.
+
+No se guardan contrasenas en el estado del componente
+ni se reutilizan para otros procesos. Las solicitudes
+se realizan mediante los servicios oficiales existentes.
+
+No se implementa seguimiento personal ni recepcion
+de geodatos en esta etapa.
+
+Compilacion Angular: aprobada.
+Validacion funcional integral: pendiente (EF-06-P06).
+
+
+### EF-06-P06 - Validacion integral del registro
+
+Registro de activos, vinculacion de dispositivos,
+autorizacion de periodos y revocacion comprobados
+mediante Angular, Laravel y PostgreSQL reales.
+
+El escenario sintetico fue eliminado exclusivamente,
+con auditoria verificada y ausencia de residuos.
+
+Se conserva pendiente la prueba con perfil restringido
+real, sin crear usuarios ni asignar permisos de prueba.
+
+La recepcion de coordenadas y el monitoreo geografico
+todavia no se encuentran habilitados.

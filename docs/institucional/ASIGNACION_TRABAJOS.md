@@ -100,7 +100,8 @@ Este registro se actualizará con asignaciones reales.
 | EF-02 | SIGA-C2 | Estado de Fuerza | IA-EF-C2 | PUBLICADA | 7df4a5d78d7ff4442e2d3aa6d370a4c17e2158d3 |
 | EF-03 | SIGA-C2 | Gestion de personal | IA-EF-C2 | EN_DESARROLLO | - |
 | EF-04 | SIGA-C2 | Adscripciones y Kardex | IA-EF-C2 | PUBLICADA | 2d1e7ddbb02945b0d8a5a29cd8956ec5bf716b4c |
-| EF-05 | SIGA-C2 | Gestion de geocercas y rutas | IA-EF-C2 | EN_DESARROLLO | - |
+| EF-05 | SIGA-C2 | Gestion de geocercas y rutas | IA-EF-C2 | PUBLICADA | a99ec80e9abcba86e45c44d892020f68d75777e6 |
+| EF-06 | SIGA-C2 | Monitoreo geoespacial institucional | IA-EF-C2 | EN_DESARROLLO | - |
 
 Las filas anteriores describen áreas de responsabilidad;
 no constituyen asignaciones activas.

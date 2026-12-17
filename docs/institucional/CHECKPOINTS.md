@@ -1153,3 +1153,131 @@ La publicacion se limita al manifiesto anterior y a este checkpoint.
 - Geocercas, rutas y modelo previamente aprobados: conservados.
 - Asignacion real de usuario al ROL_ESTADO_FUERZA: pendiente.
 - Publicacion: pendiente de EF-05-P19.
+
+## SIGA-C2-EF06-MODELO-001
+
+- Equipo: SIGA-C2.
+- Etapa: EF-06-P02.
+- Responsable: IA-EF-C2.
+- Contrato: CID-SIGA v1.2.
+- Base Backend: a99ec80e9abcba86e45c44d892020f68d75777e6.
+- Base Frontend: e3be6b368200355753a276c1ac7436a2b7945b18.
+- EF-05-P19 publicado y confirmado.
+- EF-06-P01 inventario aprobado.
+- PostGIS 3.6.2 existente.
+- Dieciocho relaciones candidatas.
+- Treinta y dos reglas institucionales inventariadas.
+- Modelo fuente: cuatro tablas, una vista y cuatro modelos.
+- Cuatro permisos propuestos y siete reglas de roles.
+- Autorizaciones temporales y revocacion explicita.
+- Seguimiento personal y rastreo encubierto excluidos.
+- Sin coordenadas capturadas.
+- Sin asignacion automatica de usuarios.
+- Sin ejecucion de migraciones.
+- Sin cambios efectivos en permisos o base de datos.
+- Sintaxis PHP aprobada.
+- Validacion PostgreSQL pendiente.
+- Publicacion pendiente de autorizacion.
+- Siguiente: EF-06-P03 validacion e instalacion controlada.
+
+## SIGA-C2-EF06-INSTALACION-001
+
+- Equipo: SIGA-C2.
+- Etapa: EF-06-P03.
+- Contrato: CID-SIGA v1.2.
+- Migracion: 2026_12_16_040000_create_workforce_monitoring_registry.
+- Modelo persistente instalado y validado.
+- Cuatro tablas y una vista de autorizaciones vigentes.
+- Cuatro permisos y siete reglas institucionales.
+- Administracion de autorizaciones reservada al ROL_ADMIN_SISTEMA.
+- Roles y asignaciones de usuarios anteriores conservados.
+- Pruebas focalizadas aprobadas: 83.
+- Escenario temporal: PRUEBA-EF06-9E0113E50F8B47A0.
+- Registros de prueba revertidos.
+- Residuos: 0.
+- Lectura y escritura siga_app verificadas.
+- Modelos Eloquent verificados.
+- Vigencia, revocacion y restricciones comprobadas.
+- Sin coordenadas capturadas.
+- Sin seguimiento personal.
+- Sin ejecucion de otras migraciones.
+- Sin reinicio de secuencias.
+- Sin commit o push.
+- Telemetria, control de alcance, API e interfaz pendientes.
+- Publicacion pendiente de autorizacion.
+- Siguiente: EF-06-P04.
+
+
+## SIGA-C2-EF06-API-001
+
+- Fecha local: 2026-12-16 23:51:45
+- Equipo responsable: SIGA-C2.
+- Contrato: CID-SIGA v1.2.
+- Etapa: EF-06-P04.
+- Dependencia: EF-06-P03 aprobado, 83 comprobaciones.
+- API de registro institucional de monitoreo implementada.
+- Ocho endpoints con autenticacion y permisos efectivos.
+- Escrituras sujetas a reautenticacion y auditoria transaccional.
+- Gestor Estado de Fuerza limitado a su unidad laboral vigente.
+- Administrador del sistema: autorizaciones y revocaciones.
+- Autorizacion maxima: 24 horas.
+- Retencion autorizada maxima: 30 dias.
+- Validacion tecnica de Laravel y contratos SQL de solo lectura.
+- Controlador: 8e19b14510a5df9c4047708c4e5978fa0677fd6f.
+- Rutas: ea89fcfe4bac87d2be934de56861c7194045ced9.
+- Sin seguimiento de personas ni captura de coordenadas.
+- Sin cambios de roles, permisos, usuarios o migraciones.
+- Validacion funcional HTTP y perfil restringido: pendientes.
+- Estado: APROBADO_TECNICAMENTE.
+- Publicacion: pendiente de autorizacion.
+- Bases Git: a99ec80e9abcba86e45c44d892020f68d75777e6 / e3be6b368200355753a276c1ac7436a2b7945b18.
+
+
+## SIGA-C2-EF06-UI-001
+
+- Fecha local: 2026-12-17 00:03:28.
+- Responsable: SIGA-C2.
+- Contrato: CID-SIGA v1.2.
+- Etapa: EF-06-P05.
+- Dependencias: EF-06-P03 y EF-06-P04 aprobadas.
+- Interfaz Angular de registro institucional de monitoreo.
+- Ruta: /estado-fuerza/monitoreo.
+- Integracion con los ocho endpoints reales de EF-06-P04.
+- Catalogo de activos y dispositivos.
+- Consulta, registro y revocacion de autorizaciones.
+- Paginacion y alcance aplicados por Laravel.
+- Confirmacion explicita y reautenticacion para escrituras.
+- Permisos institucionales existentes conservados.
+- Contrato Backend previamente aprobado intacto.
+- Compilacion Angular aprobada.
+- Sin recepcion de coordenadas ni rastreo de personas.
+- Validacion HTTP y navegador real: pendientes.
+- Perfil restringido real: pendiente.
+- Estado: APROBADO_TECNICAMENTE.
+- Publicacion: pendiente de autorizacion.
+- Bases Git: a99ec80e9abcba86e45c44d892020f68d75777e6 / e3be6b368200355753a276c1ac7436a2b7945b18.
+
+
+## SIGA-C2-EF06-INTEGRAL-001
+
+- Fecha local: 2026-12-17 00:21:01.
+- Equipo: SIGA-C2.
+- Contrato: CID-SIGA v1.2.
+- Etapa: EF-06-P06.
+- Escenario: PRUEBA-EF06-D5820D061E234171.
+- Interfaz Angular y servicios Laravel reales.
+- Registro temporal de activo institucional confirmado.
+- Vinculacion temporal de dispositivo confirmada.
+- Autorizacion de periodo confirmada.
+- Autorizacion simultanea rechazada mediante HTTP 409.
+- Revocacion confirmada.
+- Cuatro auditorias transaccionales verificadas.
+- Identificadores HTTP y PostgreSQL coincidentes.
+- Historial institucional conservado.
+- Limpieza administrativa exclusiva confirmada.
+- Residuos: 0.
+- Sin coordenadas ni rastreo personal.
+- Sin modificaciones de usuarios, roles o permisos.
+- Perfil restringido real: pendiente.
+- Estado: APROBADO_FUNCIONALMENTE.
+- Publicacion: pendiente de autorizacion.
