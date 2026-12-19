@@ -6,4 +6,6 @@ return [
     AppServiceProvider::class,
     App\Modules\Acceso\Infrastructure\AccesoServiceProvider::class,
     App\Modules\Personas\Infrastructure\PersonasServiceProvider::class,
+    \App\Modules\Docentes\Infrastructure\DocentesServiceProvider::class,
+    \App\Modules\Materias\Infrastructure\MateriasServiceProvider::class,
 ];

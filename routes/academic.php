@@ -54,14 +54,14 @@ Route::prefix('academico')->middleware([
         'siga.reauthenticated',
     ]);
 
-    Route::get('/formadores', [AcademicRegistryController::class, 'trainers'])
+    Route::get('/formadores', [\App\Modules\Docentes\Presentation\DocentesController::class, 'index'])
         ->middleware('siga.permission:academico.formadores.ver');
 
-    Route::get('/formadores/{id}', [AcademicRegistryController::class, 'trainer'])
+    Route::get('/formadores/{id}', [\App\Modules\Docentes\Presentation\DocentesController::class, 'show'])
         ->whereUuid('id')
         ->middleware('siga.permission:academico.formadores.ver');
 
-    Route::post('/formadores', [AcademicRegistryController::class, 'storeTrainer'])
+    Route::post('/formadores', [\App\Modules\Docentes\Presentation\DocentesController::class, 'store'])
         ->middleware('siga.permission:academico.formadores.registrar');
 
     Route::middleware('siga.permission:academico.organizacion.registrar')
@@ -323,8 +323,8 @@ Route::get(
 Route::patch(
     '/academico/horarios/{id}/materias/{subject}/codigo',
     [
-        \App\Http\Controllers\Api\AcademicScheduleSubjectCodeController::class,
-        'update',
+        \App\Modules\Materias\Presentation\MateriasController::class,
+        'updateCode',
     ]
 )->whereUuid('id')->whereUuid('subject')->middleware([
     'auth:sanctum',
@@ -423,3 +423,15 @@ Route::middleware([
             ]);
     }
 });
+
+// SIGA-C1 | EVA-FINAL-03-R03
+Route::get('/academico/materias', [
+    \App\Modules\Materias\Presentation\MateriasController::class,
+    'index',
+])->middleware([
+    'auth:sanctum',
+    'siga.session.absolute',
+    'siga.access',
+    'siga.permission:academico.organizacion.ver',
+    'siga.permission:academico.horarios.ver',
+]);
