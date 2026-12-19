@@ -1610,3 +1610,26 @@ Siguiente: validacion e instalacion del modelo de identidad.
 - Sincronizacion posterior: un incremento documental por repositorio; conciliar con fast-forward autorizado antes de iniciar la siguiente tarea, conforme al articulo 11.
 - Siguiente: cierre de la proteccion obligatoria de CI cuando exista acceso administrativo suficiente; continuacion de EF-06 bajo los acuerdos vigentes y previa alineacion.
 
+
+## CID-SIGA-ARQ-CONTRATOS-BACKEND-001
+
+- Etapa: ARQ-05-P02-R01.
+- Contrato institucional: CID-SIGA v1.3.
+- Dependencia ARQ-05-P01: confirmada mediante autorizacion expresa.
+- Contratos publicos Backend implementados:
+  - IdentityContract.
+  - AuthenticationContract.
+  - UserQueryContract.
+  - PersonQueryContract.
+- Fuentes originales recuperadas: 10.
+- Composicion Laravel: dos proveedores institucionales registrados.
+- Sintaxis y arquitectura: evidencia aprobada de ARQ-05-P02 conservada.
+- Resolucion Laravel y denegacion de acceso anonimo: 9 comprobaciones aprobadas.
+- Modelos, permisos y modulos academicos existentes: conservados.
+- Avances EF-06: conservados.
+- Lineas base arquitectonicas: sin modificaciones.
+- Pruebas previamente aprobadas: no repetidas.
+- Validacion autenticada e integracion de consumidores: pendiente.
+- Migraciones e instalaciones: ninguna.
+- Publicacion: pendiente de autorizacion independiente.
+- Siguiente etapa: ARQ-05-P03, contratos publicos Angular.

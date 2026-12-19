@@ -4,4 +4,6 @@ use App\Providers\AppServiceProvider;
 
 return [
     AppServiceProvider::class,
+    App\Modules\Acceso\Infrastructure\AccesoServiceProvider::class,
+    App\Modules\Personas\Infrastructure\PersonasServiceProvider::class,
 ];
