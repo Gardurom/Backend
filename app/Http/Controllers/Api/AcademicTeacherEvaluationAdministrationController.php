@@ -682,9 +682,11 @@ final class AcademicTeacherEvaluationAdministrationController extends Controller
                 ->get([
                     'a.id_asignacion',
                     's.id_horario',
+                    'a.id_formador',
                 ]);
 
             $horarios = [];
+            $formadores = [];
 
             foreach ($linked as $item) {
                 $id = (string) $item->id_asignacion;
@@ -696,6 +698,7 @@ final class AcademicTeacherEvaluationAdministrationController extends Controller
                 }
 
                 $horarios[$id] = (string) $item->id_horario;
+                $formadores[$id] = (string) $item->id_formador;
             }
 
             if (count($horarios) !== count($ids)) {
@@ -714,6 +717,7 @@ final class AcademicTeacherEvaluationAdministrationController extends Controller
                 }
 
                 $row['id_horario'] = $horarios[$id];
+                $row['id_formador'] = $formadores[$id];
             }
 
             unset($row);

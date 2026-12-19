@@ -1,0 +1,75 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Acceso\Infrastructure;
+
+use App\Models\User;
+use App\Modules\Acceso\Application\PublicApi\IdentityContract;
+use App\Modules\Acceso\Application\PublicApi\AuthenticationContract;
+use App\Modules\Acceso\Application\PublicApi\UserQueryContract;
+use App\Modules\Acceso\Application\PublicApi\UserAccountQueryContract;
+use Illuminate\Contracts\Auth\Access\Gate;
+use Illuminate\Support\ServiceProvider;
+use RuntimeException;
+
+final class AccesoServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        $this->app->bind(
+            IdentityContract::class,
+            CurrentSessionAccess::class
+        );
+
+        $this->app->bind(
+            AuthenticationContract::class,
+            CurrentSessionAccess::class
+        );
+
+        $this->app->bind(
+            UserQueryContract::class,
+            CurrentSessionAccess::class
+        );
+
+        $this->app->bind(
+            UserAccountQueryContract::class,
+            EloquentUserAccountQuery::class
+        );
+    }
+
+    public function boot(Gate $gate): void
+    {
+        $ability = 'siga.arq05.personas.ver';
+
+        if ($gate->has($ability)) {
+            throw new RuntimeException(
+                'CONTRATO_AUTORIZACION_DUPLICADO'
+            );
+        }
+
+        $app = $this->app;
+
+        $gate->define(
+            $ability,
+            static function (mixed $candidate) use ($app): bool {
+                if (!$candidate instanceof User) {
+                    return false;
+                }
+
+                $users = $app->make(UserQueryContract::class);
+
+                if (
+                    $users->currentUserId()
+                    !== (int) $candidate->getKey()
+                ) {
+                    return false;
+                }
+
+                return $app
+                    ->make(AuthenticationContract::class)
+                    ->allows('personas.ver');
+            }
+        );
+    }
+}
