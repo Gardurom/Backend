@@ -1633,3 +1633,38 @@ Siguiente: validacion e instalacion del modelo de identidad.
 - Migraciones e instalaciones: ninguna.
 - Publicacion: pendiente de autorizacion independiente.
 - Siguiente etapa: ARQ-05-P03, contratos publicos Angular.
+
+## CID-SIGA-ARQ-05-P05-CUENTA-PERSONA-001
+
+- Equipo: SIGA-C2.
+- Contrato: CID-SIGA v1.3.
+- Origen: REC04-R01-A03.
+- Objetivo: consulta institucional de cuenta por id_persona.
+- Contrato: App\Modules\Acceso\Application\PublicApi\UserAccountQueryContract.
+- Metodo: findByPersonId(string $personId): ?UserAccountReference.
+- Referencia publica inmutable: UserAccountReference.
+- Adaptador: EloquentUserAccountQuery.
+- Proveedor: AccesoServiceProvider.
+- Autorizacion previa obligatoria: usuarios.ver.
+- Perfiles condicionados a perfiles.ver.
+- Resolucion de permisos delegada a AuthenticationContract.
+- Precedencia DENY institucional conservada.
+- Accion reutilizada: ListUserProfiles.
+- Cuenta inexistente: null.
+- Perfil sin permiso: propiedad null y omision en JSON.
+- Perfiles autorizados sin asignaciones: lista vacia.
+- Cuenta duplicada: rechazo por integridad.
+- Identificador de persona: UUID.
+- Campos de acceso, vigencia, bloqueo y suspension incluidos.
+- Roles institucionales incluidos.
+- Contrasenas y tokens excluidos.
+- Modelos Eloquent excluidos de la respuesta publica.
+- UserQueryContract.currentUserId() conservado.
+- Arquitectura del incremento sin nuevas infracciones.
+- Resolucion Laravel y denegacion anonima aprobadas.
+- Modulos academicos y avances EF06 conservados.
+- Lineas base e inspectores conservados.
+- Sin migraciones, instalaciones ni modificaciones de permisos.
+- Consumidor Docentes: responsabilidad exclusiva de SIGA-C1.
+- Validacion autenticada integral: pendiente.
+- Publicacion: pendiente de autorizacion independiente.

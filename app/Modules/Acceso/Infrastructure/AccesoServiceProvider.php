@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Modules\Acceso\Application\PublicApi\IdentityContract;
 use App\Modules\Acceso\Application\PublicApi\AuthenticationContract;
 use App\Modules\Acceso\Application\PublicApi\UserQueryContract;
+use App\Modules\Acceso\Application\PublicApi\UserAccountQueryContract;
 use Illuminate\Contracts\Auth\Access\Gate;
 use Illuminate\Support\ServiceProvider;
 use RuntimeException;
@@ -29,6 +30,11 @@ final class AccesoServiceProvider extends ServiceProvider
         $this->app->bind(
             UserQueryContract::class,
             CurrentSessionAccess::class
+        );
+
+        $this->app->bind(
+            UserAccountQueryContract::class,
+            EloquentUserAccountQuery::class
         );
     }
 
