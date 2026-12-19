@@ -966,3 +966,22 @@ la futura interfaz de acceso y la purga de desafios vencidos
 requieren validacion adicional antes de habilitar operaciones.
 
 La recepcion de coordenadas permanece deshabilitada.
+
+### EF-06-P11-P01 - Expiracion real de desafios
+
+Se comprobo el vencimiento real de 120 segundos utilizando
+el reloj de PostgreSQL, sin modificar fechas artificialmente.
+
+Una firma Ed25519 criptograficamente valida y una credencial
+todavia vigente no permiten consumir un desafio expirado.
+
+La base rechazo el consumo mediante SQLSTATE 23514.
+El escenario sintetico fue revertido y se confirmo
+independientemente la ausencia de residuos.
+
+No se habilitaron endpoints, recepcion de coordenadas,
+permisos nuevos ni identidades reales de dispositivos.
+
+La interfaz transaccional de autenticacion, el aislamiento
+del servicio verificador y sus privilegios minimos
+permanecen pendientes de implementacion autorizada.

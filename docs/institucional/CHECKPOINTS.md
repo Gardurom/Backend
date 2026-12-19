@@ -1424,3 +1424,160 @@ Siguiente: validacion e instalacion del modelo de identidad.
 - Las calificaciones individuales no forman parte del alcance inmediato de Evaluacion Docente.
 - Siguiente etapa: EVA-FINAL-02, completar gestion de docentes y continuar con materias y asignaciones en EVA-FINAL-03.
 - Criterio: no repetir pruebas aprobadas ni ampliar funcionalidades ajenas al objetivo principal.
+
+## SIGA-C2-EF06-DESAFIO-EXPIRACION-001
+
+- Fecha: 2026-12-17.
+- Equipo: SIGA-C2.
+- Responsable IA: IA-EF-C2.
+- Etapa: EF-06-P11-P01.
+- Base Backend: afaab786fc326852e7f0a7063113a3e227649a84.
+- Prueba previa pendiente: expiracion real del desafio de 120 segundos.
+- Resultado: aprobada mediante PostgreSQL real y firma Ed25519.
+- Una firma valida no permite consumir un desafio vencido.
+- SQLSTATE esperado: 23514, DESAFIO_NO_VIGENTE.
+- Escenario sintetico: revertido.
+- Ausencia independiente de residuos: confirmada.
+- Pruebas anteriores conservadas: 364.
+- Migraciones, roles nuevos y dispositivos reales: ninguno.
+- Recepcion de coordenadas: deshabilitada.
+- Autenticacion HTTP operativa: pendiente.
+- Aprovisionamiento de identidad tecnica aislada: requiere autorizacion.
+- Publicacion documental: pendiente.
+
+## CID-SIGA-ARQ-20261217-001
+
+- Fecha: 2026-12-17.
+- Equipo integrador: SIGA-C2.
+- Aplicación: SIGA-C1 y SIGA-C2.
+- Etapa: ARQ-01, formalización documental.
+- Contrato anterior: CID-SIGA v1.2.
+- Contrato objetivo: CID-SIGA v1.3.
+- Artículo incorporado: 16.
+- Arquitectura objetivo: monolito modular Laravel y organización Angular por funcionalidades.
+- Separación Domain, Application, Infrastructure y Presentation.
+- Patrón Actions y comunicación mediante contratos públicos.
+- Componentes standalone, servicios Angular y carga diferida.
+- Reglas obligatorias: ARQ-01 a ARQ-09.
+- Búsquedas remotas protegidas contra respuestas obsoletas.
+- Integridad institucional, identidad, permisos e historial conservados.
+- Herramientas iniciales: PHPUnit, TypeScript y Vitest existentes.
+- Adecuación incremental sin reconstrucción general.
+- Línea base de arquitectura y pruebas automatizadas: pendientes.
+- Workflows CI y bloqueo efectivo de integración: pendientes.
+- Asignaciones exclusivas C1 y C2: conservadas.
+- Acuerdos anteriores y artículo 15: conservados.
+- Pruebas funcionales aprobadas: no repetidas.
+- Base Backend: 3e125fcb1c51ef5f5ec1e453c2813c23a1a4c99e.
+- Base Frontend: cedca617d074495168983c77273f79f3b82c7c1d.
+- Sin migraciones, instalaciones ni modificaciones de código funcional.
+- Publicación documental: pendiente de autorización.
+- Vigencia: al publicarse en main de ambos repositorios.
+- Siguiente: ARQ-02, controles arquitectónicos Backend.
+
+## CID-SIGA-ARQ-BACKEND-20261217-001
+
+- Fecha: 2026-12-17.
+- Equipo: SIGA-C2.
+- Etapa: ARQ-02.
+- Contrato objetivo: CID-SIGA v1.3.
+- Dependencia: CID-SIGA-ARQ-20261217-001.
+- Responsable: IA-ARQ-C2.
+- Backend base: 3e125fcb1c51ef5f5ec1e453c2813c23a1a4c99e.
+- Frontend base: cedca617d074495168983c77273f79f3b82c7c1d.
+- Controles estaticos mediante PHP Parser y PHPUnit existentes.
+- Aislamiento de modulos, contratos publicos y dependencias entre capas.
+- Domain independiente del framework.
+- Referencias a Actions y deteccion estatica de acceso a persistencia.
+- Linea base inicial SHA256: 72EE154E00DC50DBA79EEE25405B392AE7E0409992E4CB253BE2259C2075DDA4.
+- Excepciones iniciales: 764.
+- Pruebas PHPUnit nuevas aprobadas: 8.
+- Evidencia ARQ-02-R02: siete pruebas aprobadas y una pendiente.
+- Evidencia ARQ-02-R03: exclusivamente testValidModularDependency aprobada.
+- Correccion focalizada: clasificacion del namespace raiz de cada capa.
+- Las otras siete pruebas no fueron ejecutadas nuevamente.
+- Linea base original de 764 excepciones conservada mediante SHA256 identico.
+- Pruebas funcionales anteriores: conservadas.
+- Regeneracion automatica de linea base: prohibida.
+- Adecuacion del legado: incremental y autorizada.
+- Las comprobaciones estaticas no sustituyen validacion funcional.
+- Activacion CI obligatoria: pendiente ARQ-04.
+- Base de datos y codigo funcional: sin modificaciones.
+- Dependencias nuevas: ninguna.
+- Estado: aprobado tecnicamente; pendiente publicacion.
+
+## CID-SIGA-ARQ-FRONTEND-20261217-001
+
+- Fecha: 2026-12-17.
+- Equipo: SIGA-C2.
+- Etapa: ARQ-03.
+- Contrato objetivo: CID-SIGA v1.3.
+- Dependencia: CID-SIGA-ARQ-BACKEND-20261217-001.
+- Backend base: 3e125fcb1c51ef5f5ec1e453c2813c23a1a4c99e.
+- Frontend base: cedca617d074495168983c77273f79f3b82c7c1d.
+- Responsable: IA-ARQ-C2.
+- Controles nuevos mediante TypeScript AST y Vitest existentes.
+- Reglas cubiertas: ARQ-01, ARQ-02, ARQ-03, ARQ-05, ARQ-06 y control complementario ARQ-07.
+- Aislamiento modular, contratos publicos, capas y ciclos.
+- Componentes standalone y carga diferida.
+- Deteccion estatica de dependencias HTTP en presentacion.
+- Utilidad reutilizable de ultima busqueda vigente.
+- Pruebas arquitectonicas nuevas aprobadas: 10.
+- Pruebas unitarias nuevas de busqueda aprobadas: 5.
+- Total Vitest focalizado: 15 pruebas aprobadas.
+- TypeScript focalizado: aprobado.
+- Correccion ARQ-03-R01: captura estable de body para el recorrido AST en funciones anidadas.
+- Linea base original de 186 excepciones conservada mediante SHA256 identico.
+- Evidencia ARQ-03-R02: TypeScript aprobado y catorce pruebas Vitest aprobadas.
+- Evidencia ARQ-03-R03: filtro demasiado restrictivo; ninguna prueba ejecutada.
+- Evidencia ARQ-03-R04: exclusivamente la prueba de linea base pendiente aprobada.
+- Timeout de la prueba de inventario completo ampliado a 120 segundos.
+- Las catorce pruebas aprobadas no fueron ejecutadas nuevamente.
+- Inspector, utilidad de busquedas y linea base original conservados.
+- Ocho pruebas PHPUnit anteriores conservadas sin repeticion.
+- Linea base inicial SHA256: 63C04A2DCA5C97E434825481159774B380663AF2DFCA794AC930E3BC126CB531.
+- Excepciones iniciales: 186.
+- Regeneracion automatica de linea base: prohibida.
+- Las busquedas existentes no fueron modificadas ni declaradas funcionalmente certificadas.
+- Adecuacion del legado: incremental y autorizada.
+- CI obligatorio: pendiente ARQ-04.
+- Base de datos y componentes existentes: sin modificaciones.
+- Dependencias nuevas: ninguna.
+- Estado: aprobado tecnicamente; pendiente publicacion.
+
+
+
+## CID-SIGA-ARQ-CI-20261218-001
+
+- Equipo responsable: SIGA-C2.
+- Contrato objetivo: CID-SIGA v1.3, Articulo 16.
+- Etapa: ARQ-04, preparacion local de integracion continua.
+- Dependencias: ARQ-01, ARQ-02 y ARQ-03 aprobadas.
+- Evidencia anterior conservada: 8 PHPUnit y 15 Vitest.
+- No se repitieron pruebas arquitectonicas locales.
+- Workflow Backend: `.github/workflows/architecture.yml`.
+- Workflow Frontend: `.github/workflows/architecture.yml`.
+- Control Backend: `SIGA Architecture Backend`.
+- Control Frontend: `SIGA Architecture Frontend`.
+- Eventos futuros: push y pull_request sobre main.
+- Permisos del runner: lectura del repositorio.
+- Acciones externas fijadas mediante SHA.
+- Dependencias restauradas exclusivamente desde lockfiles.
+- Sin instalaciones adicionales en SIGA-C2.
+- Linea base Backend: 764 excepciones autorizadas.
+- Linea base Frontend: 186 excepciones autorizadas.
+- Prohibido ampliar automaticamente las excepciones.
+- Reduccion de deuda sujeta a revision institucional.
+- Sin ejecucion de migraciones ni acceso a la BD institucional.
+- Sin cambios funcionales, permisos o usuarios.
+- Avances locales de EF-06 preservados.
+- Sin commit, push, pull ni publicacion automatica.
+- Estado: CI_PREPARADO_LOCALMENTE.
+- Validacion real de GitHub Actions: pendiente.
+- Proteccion obligatoria de main: pendiente de autorizacion.
+- La publicacion inicial debe conciliar los avances EF-06
+  incluidos en el inventario arquitectonico Backend.
+- Requerir controles de estado estrictos y revision de cambios
+  en workflows, inspectores, pruebas y lineas base.
+- No permitir omision administrativa de controles obligatorios.
+- Siguiente etapa: ARQ-04-R01_PUBLICACION_Y_ACTIVACION_CI.

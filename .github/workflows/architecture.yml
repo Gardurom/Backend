@@ -1,0 +1,90 @@
+name: SIGA Arquitectura Backend
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  architecture-backend:
+    name: SIGA Architecture Backend
+    runs-on: windows-2025
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Protect architecture baseline
+        shell: pwsh
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          & .github/scripts/verify-architecture-baseline.ps1 `
+            -BaselinePath 'tests/Architecture/backend-baseline.json' `
+            -BaseCommit $env:BASE_SHA `
+            -InitialCommit '3e125fcb1c51ef5f5ec1e453c2813c23a1a4c99e' `
+            -InitialSha256 '50D2AC0C1EA309BC65EABAF3ADAF6F373B6F29A3556851E14C8E488EE3C8CF5E'
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
+        with:
+          php-version: '8.4'
+          extensions: mbstring, dom, xml, xmlreader, xmlwriter, zip, fileinfo, iconv
+          tools: composer:v2
+          coverage: none
+
+      - name: Restore locked dependencies
+        shell: pwsh
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress --no-scripts --no-plugins
+          if ($LASTEXITCODE -ne 0) {
+            throw 'Composer install failed.'
+          }
+
+      - name: Institutional architecture PHPUnit
+        shell: pwsh
+        run: |
+          $Report = Join-Path $env:RUNNER_TEMP 'siga-architecture-phpunit.xml'
+
+          php vendor/phpunit/phpunit/phpunit `
+            --no-configuration `
+            --bootstrap vendor/autoload.php `
+            --do-not-cache-result `
+            --colors=never `
+            --fail-on-empty-test-suite `
+            --fail-on-warning `
+            --fail-on-risky `
+            --fail-on-skipped `
+            --fail-on-incomplete `
+            --log-junit $Report `
+            tests/Unit/Architecture/BackendArchitectureTest.php
+
+          if ($LASTEXITCODE -ne 0) {
+            throw 'Architecture PHPUnit failed.'
+          }
+
+          [xml]$Result = Get-Content -LiteralPath $Report -Raw
+
+          $Cases = @($Result.SelectNodes('//testcase'))
+
+          if ($Cases.Count -lt 8) {
+            throw 'Architecture test inventory below approved minimum.'
+          }
+
+          foreach ($Case in $Cases) {
+            if ($Case.SelectNodes('./failure|./error|./skipped').Count -gt 0) {
+              throw 'Architecture report contains non-passing tests.'
+            }
+          }
+
+          Write-Host "ARCHITECTURE_TESTS_PASSED=$($Cases.Count)"
