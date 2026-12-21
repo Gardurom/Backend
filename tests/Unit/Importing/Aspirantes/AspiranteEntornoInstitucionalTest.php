@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Importing\Aspirantes;
 
-use App\Importing\Aspirantes\AspiranteEntornoInstitucional;
+use App\Modules\Aspirantes\Infrastructure\AspiranteEntornoInstitucional;
 use Illuminate\Database\Connection;
 use PHPUnit\Framework\MockObject\MockObject;
 use RuntimeException;

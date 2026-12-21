@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Importing\Aspirantes;
 
-use App\Importing\Aspirantes\AspiranteAlmacenDocumental;
-use App\Importing\Aspirantes\AspiranteArchivosInspector;
-use App\Importing\Aspirantes\AspiranteExcelInspector;
-use App\Importing\Aspirantes\AspiranteRecepcionCoordinador;
-use App\Importing\ImportSourceRow;
-use App\Importing\Readers\XlsxImportSourceReader;
+use App\Modules\Aspirantes\Infrastructure\AspiranteAlmacenDocumental;
+use App\Modules\Aspirantes\Infrastructure\AspiranteFactory;
+use App\Modules\Aspirantes\Domain\AspiranteExcelInspector;
+use App\Modules\Aspirantes\Infrastructure\AspiranteRecepcionCoordinador;
+use App\Modules\Importacion\Application\PublicApi\XlsxSourceRow;
+use App\Modules\Importacion\Application\PublicApi\XlsxReadContract;
 use DateTimeImmutable;
 use FilesystemIterator;
 use Generator;
@@ -25,6 +25,8 @@ use ZipArchive;
  */
 final class AspiranteXlsxIntegracionTest extends TestCase
 {
+    use AspiranteXlsxContractFixture;
+
     private const ENTREGA = '11111111-1111-4111-8111-111111111111';
     private const INTENTO = '22222222-2222-4222-8222-222222222222';
     private const PROCESO = '33333333-3333-4333-8333-333333333333';
@@ -34,6 +36,7 @@ final class AspiranteXlsxIntegracionTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->bindAspiranteXlsxContract();
         $this->raiz = sys_get_temp_dir().DIRECTORY_SEPARATOR.'siga-c79-08-'.bin2hex(random_bytes(7));
         self::assertTrue(mkdir($this->raiz, 0700));
     }
@@ -54,6 +57,7 @@ final class AspiranteXlsxIntegracionTest extends TestCase
             }
             rmdir($this->raiz);
         }
+        $this->restoreAspiranteXlsxContract();
         parent::tearDown();
     }
 
@@ -62,7 +66,7 @@ final class AspiranteXlsxIntegracionTest extends TestCase
         [$xlsx, $pdf] = $this->entrada();
         $this->crearXlsx($xlsx);
 
-        $resultado = (new AspiranteArchivosInspector())->inspeccionar($xlsx, $pdf);
+        $resultado = (AspiranteFactory::archivos())->inspeccionar($xlsx, $pdf);
 
         // Sin PDF se observa la entrega, pero el Excel no bloquea su revision.
         self::assertSame('OBSERVADA', $resultado['estado']);
@@ -100,7 +104,7 @@ final class AspiranteXlsxIntegracionTest extends TestCase
 
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('El XLSX cambio durante la inspeccion documental.');
-        (new AspiranteArchivosInspector($this->lectorQueAlteraXlsx()))->inspeccionar($xlsx, $pdf);
+        (AspiranteFactory::archivos($this->lectorQueAlteraXlsx()))->inspeccionar($xlsx, $pdf);
     }
 
     public function test_coordinador_rechaza_segunda_hoja_y_audita_sin_datos_personales(): void
@@ -145,7 +149,7 @@ final class AspiranteXlsxIntegracionTest extends TestCase
     {
         [$xlsx, $pdf] = $this->entrada(true);
         $this->crearXlsx($xlsx);
-        $inspector = new AspiranteArchivosInspector($this->lectorQueAlteraXlsx());
+        $inspector = AspiranteFactory::archivos($this->lectorQueAlteraXlsx());
 
         $resultado = (new AspiranteRecepcionCoordinador($this->raiz, $inspector))->recibir(
             self::ENTREGA,
@@ -178,7 +182,7 @@ final class AspiranteXlsxIntegracionTest extends TestCase
         string $pdf,
         string $codigoEsperado = 'LECTURA_XLSX_INVALIDA',
     ): array {
-        $resultado = (new AspiranteArchivosInspector())->inspeccionar($xlsx, $pdf);
+        $resultado = (AspiranteFactory::archivos())->inspeccionar($xlsx, $pdf);
 
         self::assertSame('OBSERVADA', $resultado['estado']);
         self::assertFalse($resultado['integra']);
@@ -189,16 +193,16 @@ final class AspiranteXlsxIntegracionTest extends TestCase
         return $resultado;
     }
 
-    private function lectorQueAlteraXlsx(): XlsxImportSourceReader
+    private function lectorQueAlteraXlsx(): XlsxReadContract
     {
-        return new class extends XlsxImportSourceReader {
+        return new class implements XlsxReadContract {
             public function read(string $filePath, ?array $selectedHeaders = null, ?array $optionalHeaders = null): Generator
             {
                 // Simula una escritura no autorizada DESPUES del preflight.
                 if (file_put_contents($filePath, 'ALTERACION_SIMULADA', FILE_APPEND) === false) {
                     throw new RuntimeException('No se pudo simular la alteracion.');
                 }
-                yield new ImportSourceRow(2, array_combine(
+                yield new XlsxSourceRow(2, array_combine(
                     AspiranteExcelInspector::COLUMNAS,
                     [
                         '000123', 'PRUEBA', 'APELLIDO', 'FICTICIO',

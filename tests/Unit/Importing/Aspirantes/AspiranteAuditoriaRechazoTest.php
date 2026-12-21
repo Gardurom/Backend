@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Importing\Aspirantes;
 
-use App\Importing\Aspirantes\AspiranteAuditoriaRechazo;
+use App\Modules\Aspirantes\Domain\AspiranteAuditoriaRechazo;
 use DateTimeImmutable;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;

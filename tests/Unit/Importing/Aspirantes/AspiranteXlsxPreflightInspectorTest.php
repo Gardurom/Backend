@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Importing\Aspirantes;
 
-use App\Importing\Aspirantes\AspiranteExcelInspector;
-use App\Importing\Aspirantes\AspiranteXlsxPreflightInspector;
-use App\Importing\InvalidXlsxImportSource;
+use App\Modules\Aspirantes\Domain\AspiranteExcelInspector;
+use App\Modules\Aspirantes\Application\AspiranteFilas;
+use App\Modules\Aspirantes\Infrastructure\AspiranteXlsxPreflightInspector;
+use App\Modules\Importacion\Application\PublicApi\InvalidXlsxSource;
 use App\Importing\Readers\XlsxImportSourceReader;
+use App\Modules\Importacion\Infrastructure\InstitutionalXlsxReader;
 use PHPUnit\Framework\TestCase;
 use ZipArchive;
 
@@ -43,7 +45,7 @@ final class AspiranteXlsxPreflightInspectorTest extends TestCase
     {
         $filePath = $this->workbook([$this->headers(), $this->validRow()], [['texto']]);
 
-        $this->expectException(InvalidXlsxImportSource::class);
+        $this->expectException(InvalidXlsxSource::class);
         $this->expectExceptionMessage('exactamente una hoja');
         (new AspiranteXlsxPreflightInspector)->inspeccionar($filePath);
     }
@@ -52,7 +54,7 @@ final class AspiranteXlsxPreflightInspectorTest extends TestCase
     {
         $filePath = $this->workbook([$this->headers(), $this->validRow()], []);
 
-        $this->expectException(InvalidXlsxImportSource::class);
+        $this->expectException(InvalidXlsxSource::class);
         $this->expectExceptionMessage('exactamente una hoja');
         (new AspiranteXlsxPreflightInspector)->inspeccionar($filePath);
     }
@@ -61,7 +63,7 @@ final class AspiranteXlsxPreflightInspectorTest extends TestCase
     {
         $filePath = $this->workbook([$this->headers(), $this->validRow()], [], true);
 
-        $this->expectException(InvalidXlsxImportSource::class);
+        $this->expectException(InvalidXlsxSource::class);
         $this->expectExceptionMessage('exactamente una hoja');
         (new AspiranteXlsxPreflightInspector)->inspeccionar($filePath);
     }
@@ -72,7 +74,7 @@ final class AspiranteXlsxPreflightInspectorTest extends TestCase
         $row[0] = ['kind' => 'formula', 'value' => 'ASP0001'];
         $filePath = $this->workbook([$this->headers(), $row]);
 
-        $this->expectException(InvalidXlsxImportSource::class);
+        $this->expectException(InvalidXlsxSource::class);
         $this->expectExceptionMessage('Formula no permitida en fila 2, columna A');
         (new AspiranteXlsxPreflightInspector)->inspeccionar($filePath);
     }
@@ -83,7 +85,7 @@ final class AspiranteXlsxPreflightInspectorTest extends TestCase
             ['kind' => 'formula', 'value' => ''],
         ]]);
 
-        $this->expectException(InvalidXlsxImportSource::class);
+        $this->expectException(InvalidXlsxSource::class);
         $this->expectExceptionMessage('Formula no permitida');
         (new AspiranteXlsxPreflightInspector)->inspeccionar($filePath);
     }
@@ -94,7 +96,7 @@ final class AspiranteXlsxPreflightInspectorTest extends TestCase
         $row[0] = ['kind' => 'numeric', 'value' => '123'];
         $filePath = $this->workbook([$this->headers(), $row]);
 
-        $this->expectException(InvalidXlsxImportSource::class);
+        $this->expectException(InvalidXlsxSource::class);
         $this->expectExceptionMessage('Celda no textual en fila 2, columna A');
         (new AspiranteXlsxPreflightInspector)->inspeccionar($filePath);
     }
@@ -105,7 +107,7 @@ final class AspiranteXlsxPreflightInspectorTest extends TestCase
         $row[1] = ['kind' => 'boolean', 'value' => '1'];
         $filePath = $this->workbook([$this->headers(), $row]);
 
-        $this->expectException(InvalidXlsxImportSource::class);
+        $this->expectException(InvalidXlsxSource::class);
         $this->expectExceptionMessage('Celda no textual en fila 2, columna B');
         (new AspiranteXlsxPreflightInspector)->inspeccionar($filePath);
     }
@@ -116,7 +118,7 @@ final class AspiranteXlsxPreflightInspectorTest extends TestCase
         (new AspiranteXlsxPreflightInspector)->inspeccionar($filePath);
 
         $result = (new AspiranteExcelInspector)->inspeccionar(
-            (new XlsxImportSourceReader)->read($filePath)
+            AspiranteFilas::proyectar((new InstitutionalXlsxReader(new XlsxImportSourceReader()))->read($filePath))
         );
 
         $this->assertTrue($result['integra']);
@@ -134,7 +136,7 @@ final class AspiranteXlsxPreflightInspectorTest extends TestCase
 
         (new AspiranteXlsxPreflightInspector)->inspeccionar($filePath);
 
-        $rows = iterator_to_array((new XlsxImportSourceReader)->read($filePath), false);
+        $rows = iterator_to_array(AspiranteFilas::proyectar((new InstitutionalXlsxReader(new XlsxImportSourceReader()))->read($filePath)), false);
         $this->assertCount(1, $rows);
         $this->assertSame(3, $rows[0]->rowNumber);
         $this->assertSame('000123', $rows[0]->rawData['Folio']);

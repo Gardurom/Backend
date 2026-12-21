@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Importing\Aspirantes;
 
-use App\Importing\Aspirantes\AspiranteEntregaInspector;
-use App\Importing\ImportSourceRow;
+use App\Modules\Aspirantes\Application\AspiranteEntregaInspector;
+use App\Modules\Aspirantes\Domain\AspiranteExcelInspector;
+use App\Modules\Aspirantes\Infrastructure\AspirantePdfInspector;
+use App\Modules\Aspirantes\Domain\AspiranteFila;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 
@@ -180,7 +182,7 @@ final class AspiranteEntregaInspectorTest extends TestCase
         unset($datos['Alterno']);
 
         $this->expectException(InvalidArgumentException::class);
-        $this->inspeccionar([new ImportSourceRow(2, $datos)], []);
+        $this->inspeccionar([new AspiranteFila(2, $datos)], []);
     }
 
     public function test_descriptor_pdf_incorrecto_produce_error_de_contrato(): void
@@ -199,16 +201,16 @@ final class AspiranteEntregaInspectorTest extends TestCase
         self::assertSame('SIN_FILAS', $resultado['observaciones'][0]['codigo']);
     }
 
-    /** @param iterable<ImportSourceRow> $filas @param iterable<array<string,string>> $documentos */
+    /** @param iterable<AspiranteFila> $filas @param iterable<array<string,string>> $documentos */
     private function inspeccionar(iterable $filas, iterable $documentos): array
     {
-        return (new AspiranteEntregaInspector)->inspeccionar($filas, $documentos);
+        return (new AspiranteEntregaInspector(new AspiranteExcelInspector(), new AspirantePdfInspector()))->inspeccionar($filas, $documentos);
     }
 
     /** @param array<string,mixed> $cambios */
-    private function fila(int $numero, array $cambios = []): ImportSourceRow
+    private function fila(int $numero, array $cambios = []): AspiranteFila
     {
-        return new ImportSourceRow($numero, $this->datosFila($cambios));
+        return new AspiranteFila($numero, $this->datosFila($cambios));
     }
 
     /** @param array<string,mixed> $cambios @return array<string,mixed> */

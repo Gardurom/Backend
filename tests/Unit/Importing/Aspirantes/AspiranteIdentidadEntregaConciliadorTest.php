@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Importing\Aspirantes\AspiranteIdentidadEntregaConciliador;
+use App\Modules\Aspirantes\Domain\AspiranteIdentidadEntregaConciliador;
 use PHPUnit\Framework\TestCase;
 
 

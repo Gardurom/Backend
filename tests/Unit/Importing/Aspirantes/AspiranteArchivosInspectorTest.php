@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Importing\Aspirantes;
 
-use App\Importing\Aspirantes\AspiranteArchivosInspector;
-use App\Importing\Aspirantes\AspiranteExcelInspector;
+use App\Modules\Aspirantes\Infrastructure\AspiranteFactory;
+use App\Modules\Aspirantes\Domain\AspiranteExcelInspector;
 use OpenSpout\Common\Entity\Row;
 use OpenSpout\Writer\XLSX\Writer;
 use PHPUnit\Framework\TestCase;
@@ -14,12 +14,15 @@ use RecursiveIteratorIterator;
 
 final class AspiranteArchivosInspectorTest extends TestCase
 {
+    use AspiranteXlsxContractFixture;
+
     private string $carpetaTrabajo;
     private string $carpetaPdf;
 
     protected function setUp(): void
     {
         parent::setUp();
+        $this->bindAspiranteXlsxContract();
         $this->carpetaTrabajo = sys_get_temp_dir() . DIRECTORY_SEPARATOR
             . 'siga_c79_05_' . bin2hex(random_bytes(8));
         self::assertTrue(mkdir($this->carpetaTrabajo));
@@ -47,6 +50,7 @@ final class AspiranteArchivosInspectorTest extends TestCase
             rmdir($this->carpetaTrabajo);
         }
 
+        $this->restoreAspiranteXlsxContract();
         parent::tearDown();
     }
 
@@ -178,7 +182,7 @@ final class AspiranteArchivosInspectorTest extends TestCase
     public function test_directorio_pdf_inexistente_se_reporta(): void
     {
         $excel = $this->crearExcel([$this->fila()]);
-        $resultado = (new AspiranteArchivosInspector)->inspeccionar(
+        $resultado = (AspiranteFactory::archivos())->inspeccionar(
             $excel,
             $this->carpetaTrabajo . DIRECTORY_SEPARATOR . 'sin_pdf',
         );
@@ -239,7 +243,7 @@ final class AspiranteArchivosInspectorTest extends TestCase
     /** @return array<string,mixed> */
     private function inspeccionar(string $rutaExcel): array
     {
-        return (new AspiranteArchivosInspector)->inspeccionar($rutaExcel, $this->carpetaPdf);
+        return (AspiranteFactory::archivos())->inspeccionar($rutaExcel, $this->carpetaPdf);
     }
 
     /** @param array<string,mixed> $cambios @return array<string,mixed> */

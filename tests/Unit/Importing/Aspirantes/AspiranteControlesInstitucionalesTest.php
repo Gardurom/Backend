@@ -4,10 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Importing\Aspirantes;
 
-use App\Http\Controllers\Api\AspiranteInspeccionExcelController;
-use App\Importing\Aspirantes\AspiranteEntornoInstitucional;
-use App\Importing\Aspirantes\AspiranteInspeccionExcelServicio;
-use App\Importing\Aspirantes\AspiranteRecepcionLotes;
+use App\Modules\Aspirantes\Presentation\Controllers\AspiranteInspeccionExcelController;
+use App\Modules\Aspirantes\Infrastructure\AspiranteEntornoInstitucional;
+use App\Modules\Aspirantes\Application\Actions\InspeccionarExcelAction;
+use App\Modules\Aspirantes\Infrastructure\InspeccionEntradaAdapter;
+use App\Modules\Aspirantes\Infrastructure\AspiranteRecepcionLotes;
+use App\Modules\Importacion\Application\PublicApi\XlsxReadContract;
+use App\Modules\Importacion\Infrastructure\InstitutionalXlsxReader;
+use App\Importing\Readers\XlsxImportSourceReader;
 use Illuminate\Config\Repository;
 use Illuminate\Container\Container;
 use Illuminate\Database\Connection;
@@ -49,6 +53,7 @@ final class AspiranteControlesInstitucionalesTest extends TestCase
         mkdir($this->root.'/public', 0700, true);
 
         $app = new Application($this->root);
+        $app->bind(XlsxReadContract::class, static fn () => new InstitutionalXlsxReader(new XlsxImportSourceReader()));
 
         $app->instance('config', new Repository([
             'aspirantes' => [
@@ -196,7 +201,7 @@ final class AspiranteControlesInstitucionalesTest extends TestCase
 
         $respuesta = (new AspiranteInspeccionExcelController())(
             Request::create('/inspeccion', 'POST'),
-            new AspiranteInspeccionExcelServicio()
+            new InspeccionarExcelAction(new InspeccionEntradaAdapter())
         );
 
         self::assertSame(503, $respuesta->getStatusCode());

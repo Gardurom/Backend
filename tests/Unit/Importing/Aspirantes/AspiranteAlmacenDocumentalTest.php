@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Importing\Aspirantes;
 
-use App\Importing\Aspirantes\AspiranteAlmacenDocumental;
-use App\Importing\Aspirantes\AspiranteExcelInspector;
+use App\Modules\Aspirantes\Infrastructure\AspiranteAlmacenDocumental;
+use App\Modules\Aspirantes\Domain\AspiranteExcelInspector;
 use FilesystemIterator;
 use InvalidArgumentException;
 use LogicException;
@@ -18,6 +18,8 @@ use RuntimeException;
 
 final class AspiranteAlmacenDocumentalTest extends TestCase
 {
+    use AspiranteXlsxContractFixture;
+
     private string $trabajo;
     private string $raizPrivada;
     private string $pdf;
@@ -26,6 +28,7 @@ final class AspiranteAlmacenDocumentalTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->bindAspiranteXlsxContract();
         $this->trabajo = sys_get_temp_dir() . DIRECTORY_SEPARATOR
             . 'siga_c79_06_02_' . bin2hex(random_bytes(8));
         self::assertTrue(mkdir($this->trabajo));
@@ -51,6 +54,7 @@ final class AspiranteAlmacenDocumentalTest extends TestCase
             }
             rmdir($this->trabajo);
         }
+        $this->restoreAspiranteXlsxContract();
         parent::tearDown();
     }
 

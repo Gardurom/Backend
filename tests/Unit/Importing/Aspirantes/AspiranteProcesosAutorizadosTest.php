@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Importing\Aspirantes;
 
-use App\Importing\Aspirantes\AspiranteContextoInstitucional;
+use App\Modules\Aspirantes\Infrastructure\AspiranteContextoInstitucional;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Query\Builder;
 use RuntimeException;

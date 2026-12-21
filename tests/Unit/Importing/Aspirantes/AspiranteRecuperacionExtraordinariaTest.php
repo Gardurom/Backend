@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Importing\Aspirantes;
 
-use App\Importing\Aspirantes\AspiranteRecepcionLotes;
+use App\Modules\Aspirantes\Infrastructure\AspiranteRecepcionLotes;
 use Illuminate\Filesystem\Filesystem;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
 final class AspiranteRecuperacionExtraordinariaTest extends TestCase
 {
+    use AspiranteXlsxContractFixture;
+
     private const ID = '11111111-1111-4111-8111-111111111111';
     private const PROCESO = '22222222-2222-4222-8222-222222222222';
 
@@ -21,6 +23,7 @@ final class AspiranteRecuperacionExtraordinariaTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->bindAspiranteXlsxContract();
 
         $parent = getenv('SIGA_C85_TEST_ROOT') ?: sys_get_temp_dir();
 
@@ -41,6 +44,7 @@ final class AspiranteRecuperacionExtraordinariaTest extends TestCase
         try {
             (new Filesystem())->deleteDirectory($this->root);
         } finally {
+            $this->restoreAspiranteXlsxContract();
             parent::tearDown();
         }
     }

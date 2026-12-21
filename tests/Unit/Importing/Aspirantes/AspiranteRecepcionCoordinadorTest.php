@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Importing\Aspirantes;
 
-use App\Importing\Aspirantes\AspiranteExcelInspector;
-use App\Importing\Aspirantes\AspiranteRecepcionCoordinador;
+use App\Modules\Aspirantes\Domain\AspiranteExcelInspector;
+use App\Modules\Aspirantes\Infrastructure\AspiranteRecepcionCoordinador;
 use DateTimeImmutable;
 use FilesystemIterator;
 use InvalidArgumentException;
@@ -19,6 +19,8 @@ use RuntimeException;
 
 final class AspiranteRecepcionCoordinadorTest extends TestCase
 {
+    use AspiranteXlsxContractFixture;
+
     private const ENTREGA = '11111111-1111-4111-8111-111111111111';
     private const INTENTO = '22222222-2222-4222-8222-222222222222';
     private const OTRO = '44444444-4444-4444-8444-444444444444';
@@ -28,6 +30,7 @@ final class AspiranteRecepcionCoordinadorTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->bindAspiranteXlsxContract();
         $this->raiz = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'siga_c79_06_04_' . bin2hex(random_bytes(8));
         self::assertTrue(mkdir($this->raiz));
     }
@@ -42,6 +45,7 @@ final class AspiranteRecepcionCoordinadorTest extends TestCase
             }
             rmdir($this->raiz);
         }
+        $this->restoreAspiranteXlsxContract();
         parent::tearDown();
     }
 

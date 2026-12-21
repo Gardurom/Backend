@@ -641,7 +641,7 @@ require __DIR__.'/estado_fuerza.php';
 // SIGA_C79_07_02B_15D_ASPIRANTES_EXCEL
 Route::post(
     '/aspirantes/inspecciones/excel',
-    \App\Http\Controllers\Api\AspiranteInspeccionExcelController::class
+    \App\Modules\Aspirantes\Presentation\Controllers\AspiranteInspeccionExcelController::class
 )->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -652,64 +652,64 @@ Route::post(
 
 
 // SIGA C81-03B.3A — consulta de contexto preliminar, sin persistir entregas.
-Route::get('/aspirantes/procesos-prueba', \App\Http\Controllers\Api\AspiranteProcesosPruebaController::class)
+Route::get('/aspirantes/procesos-prueba', \App\Modules\Aspirantes\Presentation\Controllers\AspiranteProcesosPruebaController::class)
     ->middleware(['auth:sanctum','siga.session.absolute','siga.access','siga.permission:aspirantes.consultar_recepcion','throttle:10,1,aspirantes-procesos'])
     ->name('aspirantes.procesos.prueba');
-Route::post('/aspirantes/procesos/{proceso}/inspecciones/excel', \App\Http\Controllers\Api\AspiranteInspeccionExcelController::class)
+Route::post('/aspirantes/procesos/{proceso}/inspecciones/excel', \App\Modules\Aspirantes\Presentation\Controllers\AspiranteInspeccionExcelController::class)
     ->whereUuid('proceso')
     ->middleware(['auth:sanctum','siga.session.absolute','siga.access','siga.permission:aspirantes.inspeccionar_excel','siga.permission:aspirantes.consultar_recepcion','throttle:10,1,aspirantes-excel'])
     ->name('aspirantes.procesos.inspeccion.excel');
 
 
 // SIGA C81-03B.3B - recepcion privada temporal por lotes, solo laboratorio.
-Route::get('/aspirantes/recepcion-lotes', [\App\Http\Controllers\Api\AspiranteRecepcionLotesController::class, 'estado'])
+Route::get('/aspirantes/recepcion-lotes', [\App\Modules\Aspirantes\Presentation\Controllers\AspiranteRecepcionLotesController::class, 'estado'])
     ->middleware(['auth:sanctum','siga.session.absolute','siga.access','siga.permission:aspirantes.consultar_recepcion','throttle:120,1,aspirantes-lotes'])
     ->name('aspirantes.recepcion-lotes.estado');
-Route::post('/aspirantes/recepcion-lotes/procesos/{proceso}', [\App\Http\Controllers\Api\AspiranteRecepcionLotesController::class, 'iniciar'])
+Route::post('/aspirantes/recepcion-lotes/procesos/{proceso}', [\App\Modules\Aspirantes\Presentation\Controllers\AspiranteRecepcionLotesController::class, 'iniciar'])
     ->whereUuid('proceso')
     ->middleware(['auth:sanctum','siga.session.absolute','siga.access','siga.permission:aspirantes.recibir_entregas','siga.permission:aspirantes.consultar_recepcion','throttle:10,1,aspirantes-lotes-inicio'])
     ->name('aspirantes.recepcion-lotes.iniciar');
-Route::post('/aspirantes/recepcion-lotes/procesos/{proceso}/revision/{anterior}', [\App\Http\Controllers\Api\AspiranteRecepcionLotesController::class, 'iniciarRevision'])
+Route::post('/aspirantes/recepcion-lotes/procesos/{proceso}/revision/{anterior}', [\App\Modules\Aspirantes\Presentation\Controllers\AspiranteRecepcionLotesController::class, 'iniciarRevision'])
     ->whereUuid('proceso')->whereUuid('anterior')
     ->middleware(['auth:sanctum','siga.session.absolute','siga.access','siga.permission:aspirantes.recibir_entregas','siga.permission:aspirantes.consultar_recepcion','throttle:10,1,aspirantes-lotes-inicio'])
     ->name('aspirantes.recepcion-lotes.iniciar-revision');
-Route::post('/aspirantes/recepcion-lotes/{intento}/rechazar', [\App\Http\Controllers\Api\AspiranteRecepcionLotesController::class, 'rechazar'])
+Route::post('/aspirantes/recepcion-lotes/{intento}/rechazar', [\App\Modules\Aspirantes\Presentation\Controllers\AspiranteRecepcionLotesController::class, 'rechazar'])
     ->whereUuid('intento')
     ->middleware(['auth:sanctum','siga.session.absolute','siga.access','siga.permission:aspirantes.recibir_entregas','siga.permission:aspirantes.consultar_recepcion','throttle:10,1,aspirantes-lotes-rechazo'])
     ->name('aspirantes.recepcion-lotes.rechazar');
-Route::post('/aspirantes/recepcion-lotes/{intento}/pdf', [\App\Http\Controllers\Api\AspiranteRecepcionLotesController::class, 'agregar'])
+Route::post('/aspirantes/recepcion-lotes/{intento}/pdf', [\App\Modules\Aspirantes\Presentation\Controllers\AspiranteRecepcionLotesController::class, 'agregar'])
     ->whereUuid('intento')
     ->middleware(['auth:sanctum','siga.session.absolute','siga.access','siga.permission:aspirantes.recibir_entregas','siga.permission:aspirantes.consultar_recepcion','throttle:120,1,aspirantes-lotes'])
     ->name('aspirantes.recepcion-lotes.agregar');
-Route::post('/aspirantes/recepcion-lotes/{intento}/cerrar', [\App\Http\Controllers\Api\AspiranteRecepcionLotesController::class, 'cerrar'])
+Route::post('/aspirantes/recepcion-lotes/{intento}/cerrar', [\App\Modules\Aspirantes\Presentation\Controllers\AspiranteRecepcionLotesController::class, 'cerrar'])
     ->whereUuid('intento')
     ->middleware(['auth:sanctum','siga.session.absolute','siga.access','siga.permission:aspirantes.recibir_entregas','siga.permission:aspirantes.consultar_recepcion','throttle:120,1,aspirantes-lotes'])
     ->name('aspirantes.recepcion-lotes.cerrar');
-Route::post('/aspirantes/recepcion-lotes/{intento}/descartar', [\App\Http\Controllers\Api\AspiranteRecepcionLotesController::class, 'descartar'])
+Route::post('/aspirantes/recepcion-lotes/{intento}/descartar', [\App\Modules\Aspirantes\Presentation\Controllers\AspiranteRecepcionLotesController::class, 'descartar'])
     ->whereUuid('intento')
     ->middleware(['auth:sanctum','siga.session.absolute','siga.access','siga.permission:aspirantes.recibir_entregas','siga.permission:aspirantes.consultar_recepcion','throttle:120,1,aspirantes-lotes'])
     ->name('aspirantes.recepcion-lotes.descartar');
 
 
 // SIGA C81-03B.3C - registro preliminar de entrega, no aceptacion.
-Route::post('/aspirantes/recepcion-lotes/{intento}/persistir', [\App\Http\Controllers\Api\AspiranteRecepcionLotesController::class, 'persistir'])
+Route::post('/aspirantes/recepcion-lotes/{intento}/persistir', [\App\Modules\Aspirantes\Presentation\Controllers\AspiranteRecepcionLotesController::class, 'persistir'])
     ->whereUuid('intento')
     ->middleware(['auth:sanctum','siga.session.absolute','siga.access','siga.permission:aspirantes.recibir_entregas','siga.permission:aspirantes.consultar_recepcion','throttle:10,1,aspirantes-lotes-persistir'])
     ->name('aspirantes.recepcion-lotes.persistir');
 
 
 // SIGA C81-03C - aceptacion integral exclusivamente del piloto ficticio.
-Route::post('/aspirantes/recepcion-lotes/{intento}/aceptar', [\App\Http\Controllers\Api\AspiranteRecepcionLotesController::class, 'aceptar'])
+Route::post('/aspirantes/recepcion-lotes/{intento}/aceptar', [\App\Modules\Aspirantes\Presentation\Controllers\AspiranteRecepcionLotesController::class, 'aceptar'])
     ->whereUuid('intento')
     ->middleware(['auth:sanctum','siga.session.absolute','siga.access','siga.permission:aspirantes.consultar_recepcion','siga.permission:aspirantes.aceptar_entregas','throttle:5,1,aspirantes-lotes-aceptar'])
     ->name('aspirantes.recepcion-lotes.aceptar');
 
 
 // SIGA C81-03C.2 - historial y liberacion de turno tras aceptacion verificada.
-Route::get('/aspirantes/recepcion-lotes/historial', [\App\Http\Controllers\Api\AspiranteRecepcionLotesController::class, 'historial'])
+Route::get('/aspirantes/recepcion-lotes/historial', [\App\Modules\Aspirantes\Presentation\Controllers\AspiranteRecepcionLotesController::class, 'historial'])
     ->middleware(['auth:sanctum','siga.session.absolute','siga.access','siga.permission:aspirantes.consultar_recepcion','throttle:30,1,aspirantes-lotes-historial'])
     ->name('aspirantes.recepcion-lotes.historial');
-Route::post('/aspirantes/recepcion-lotes/{intento}/archivar', [\App\Http\Controllers\Api\AspiranteRecepcionLotesController::class, 'archivar'])
+Route::post('/aspirantes/recepcion-lotes/{intento}/archivar', [\App\Modules\Aspirantes\Presentation\Controllers\AspiranteRecepcionLotesController::class, 'archivar'])
     ->whereUuid('intento')
     ->middleware(['auth:sanctum','siga.session.absolute','siga.access','siga.permission:aspirantes.recibir_entregas','siga.permission:aspirantes.consultar_recepcion','throttle:10,1,aspirantes-lotes-archivar'])
     ->name('aspirantes.recepcion-lotes.archivar');
@@ -717,9 +717,9 @@ Route::post('/aspirantes/recepcion-lotes/{intento}/archivar', [\App\Http\Control
 
 // SIGA C81-03D - consulta de aspirantes aceptados del laboratorio.
 Route::middleware(['auth:sanctum','siga.session.absolute','siga.access','throttle:60,1,aspirantes-aceptados'])->group(function () {
-    Route::get('/aspirantes/aceptados/capacidades', [\App\Http\Controllers\Api\AspirantesAceptadosController::class,'capacidades'])->name('aspirantes.aceptados.capacidades');
-    Route::post('/aspirantes/aceptados/buscar', [\App\Http\Controllers\Api\AspirantesAceptadosController::class,'buscar'])->name('aspirantes.aceptados.buscar');
-    Route::get('/aspirantes/aceptados/{persona}', [\App\Http\Controllers\Api\AspirantesAceptadosController::class,'ficha'])->whereUuid('persona')->name('aspirantes.aceptados.ficha');
-    Route::get('/aspirantes/aceptados/documentos/{documento}/consultar', [\App\Http\Controllers\Api\AspirantesAceptadosController::class,'consultarDocumento'])->name('aspirantes.aceptados.documentos.consultar');
-    Route::get('/aspirantes/aceptados/documentos/{documento}/descargar', [\App\Http\Controllers\Api\AspirantesAceptadosController::class,'descargarDocumento'])->name('aspirantes.aceptados.documentos.descargar');
+    Route::get('/aspirantes/aceptados/capacidades', [\App\Modules\Aspirantes\Presentation\Controllers\AspirantesAceptadosController::class,'capacidades'])->name('aspirantes.aceptados.capacidades');
+    Route::post('/aspirantes/aceptados/buscar', [\App\Modules\Aspirantes\Presentation\Controllers\AspirantesAceptadosController::class,'buscar'])->name('aspirantes.aceptados.buscar');
+    Route::get('/aspirantes/aceptados/{persona}', [\App\Modules\Aspirantes\Presentation\Controllers\AspirantesAceptadosController::class,'ficha'])->whereUuid('persona')->name('aspirantes.aceptados.ficha');
+    Route::get('/aspirantes/aceptados/documentos/{documento}/consultar', [\App\Modules\Aspirantes\Presentation\Controllers\AspirantesAceptadosController::class,'consultarDocumento'])->name('aspirantes.aceptados.documentos.consultar');
+    Route::get('/aspirantes/aceptados/documentos/{documento}/descargar', [\App\Modules\Aspirantes\Presentation\Controllers\AspirantesAceptadosController::class,'descargarDocumento'])->name('aspirantes.aceptados.documentos.descargar');
 });

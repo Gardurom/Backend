@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Importing\Aspirantes;
 
-use App\Importing\Aspirantes\AspiranteExcelInspector;
-use App\Importing\ImportSourceRow;
+use App\Modules\Aspirantes\Domain\AspiranteExcelInspector;
+use App\Modules\Aspirantes\Domain\AspiranteFila;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 
@@ -14,7 +14,7 @@ final class AspiranteExcelInspectorTest extends TestCase
     public function test_entrega_valida_conserva_folio_con_ceros_iniciales(): void
     {
         $resultado = (new AspiranteExcelInspector)->inspeccionar([
-            new ImportSourceRow(2, $this->fila(['Folio' => '00050815CON1'])),
+            new AspiranteFila(2, $this->fila(['Folio' => '00050815CON1'])),
         ]);
 
         self::assertTrue($resultado['integra']);
@@ -29,13 +29,13 @@ final class AspiranteExcelInspectorTest extends TestCase
         unset($fila['Alterno']);
 
         $this->expectException(InvalidArgumentException::class);
-        (new AspiranteExcelInspector)->inspeccionar([new ImportSourceRow(2, $fila)]);
+        (new AspiranteExcelInspector)->inspeccionar([new AspiranteFila(2, $fila)]);
     }
 
     public function test_exige_diez_campos_con_valor(): void
     {
         $resultado = (new AspiranteExcelInspector)->inspeccionar([
-            new ImportSourceRow(2, $this->fila(['Alterno' => ' '])),
+            new AspiranteFila(2, $this->fila(['Alterno' => ' '])),
         ]);
 
         self::assertFalse($resultado['integra']);
@@ -49,7 +49,7 @@ final class AspiranteExcelInspectorTest extends TestCase
     public function test_rechaza_folio_con_guion(): void
     {
         $resultado = (new AspiranteExcelInspector)->inspeccionar([
-            new ImportSourceRow(2, $this->fila(['Folio' => '50815-CON1'])),
+            new AspiranteFila(2, $this->fila(['Folio' => '50815-CON1'])),
         ]);
 
         self::assertFalse($resultado['integra']);
@@ -63,7 +63,7 @@ final class AspiranteExcelInspectorTest extends TestCase
     public function test_rechaza_folio_con_letras_minusculas_sin_convertirlo(): void
     {
         $resultado = (new AspiranteExcelInspector)->inspeccionar([
-            new ImportSourceRow(2, $this->fila(['Folio' => '50815con1'])),
+            new AspiranteFila(2, $this->fila(['Folio' => '50815con1'])),
         ]);
 
         self::assertFalse($resultado['integra']);
@@ -78,8 +78,8 @@ final class AspiranteExcelInspectorTest extends TestCase
     public function test_rechaza_folio_duplicado_en_excel(): void
     {
         $resultado = (new AspiranteExcelInspector)->inspeccionar([
-            new ImportSourceRow(2, $this->fila()),
-            new ImportSourceRow(3, $this->fila([
+            new AspiranteFila(2, $this->fila()),
+            new AspiranteFila(3, $this->fila([
                 'CURP' => 'ABCD900101HNTRRR02',
                 'RFC con homoclave' => 'ABCD900101ABD',
             ])),
@@ -96,8 +96,8 @@ final class AspiranteExcelInspectorTest extends TestCase
     public function test_rechaza_curp_y_rfc_duplicados(): void
     {
         $resultado = (new AspiranteExcelInspector)->inspeccionar([
-            new ImportSourceRow(2, $this->fila()),
-            new ImportSourceRow(3, $this->fila(['Folio' => '50815CON2'])),
+            new AspiranteFila(2, $this->fila()),
+            new AspiranteFila(3, $this->fila(['Folio' => '50815CON2'])),
         ]);
 
         $codigos = array_column($resultado['observaciones'], 'campo');
@@ -108,7 +108,7 @@ final class AspiranteExcelInspectorTest extends TestCase
     public function test_rechaza_curp_y_rfc_de_longitud_incorrecta(): void
     {
         $resultado = (new AspiranteExcelInspector)->inspeccionar([
-            new ImportSourceRow(2, $this->fila([
+            new AspiranteFila(2, $this->fila([
                 'CURP' => 'CURP-CORTA',
                 'RFC con homoclave' => 'CORTO',
             ])),
@@ -124,7 +124,7 @@ final class AspiranteExcelInspectorTest extends TestCase
     public function test_no_admite_celdas_numericas_que_puedan_perder_ceros(): void
     {
         $resultado = (new AspiranteExcelInspector)->inspeccionar([
-            new ImportSourceRow(2, $this->fila(['Folio' => 50815])),
+            new AspiranteFila(2, $this->fila(['Folio' => 50815])),
         ]);
 
         self::assertFalse($resultado['integra']);

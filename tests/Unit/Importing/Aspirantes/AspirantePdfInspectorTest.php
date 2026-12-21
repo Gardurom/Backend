@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Importing\Aspirantes;
 
-use App\Importing\Aspirantes\AspiranteExcelInspector;
-use App\Importing\Aspirantes\AspirantePdfInspector;
-use App\Importing\ImportSourceRow;
+use App\Modules\Aspirantes\Domain\AspiranteExcelInspector;
+use App\Modules\Aspirantes\Infrastructure\AspirantePdfInspector;
+use App\Modules\Aspirantes\Domain\AspiranteFila;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 
@@ -192,7 +192,7 @@ final class AspirantePdfInspectorTest extends TestCase
     public function test_integra_resultado_real_del_inspector_excel_c79_02(): void
     {
         $excel = (new AspiranteExcelInspector)->inspeccionar([
-            new ImportSourceRow(2, [
+            new AspiranteFila(2, [
                 'Folio' => '50815CON1',
                 'Nombre(s)' => 'MARIA',
                 'Primer Apellido' => 'LOPEZ',
