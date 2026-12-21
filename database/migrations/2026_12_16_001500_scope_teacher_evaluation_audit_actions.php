@@ -61,10 +61,20 @@ return new class extends Migration
 
         $expected = "CHECK (accion::text = ANY (ARRAY['CREACION'::character varying, 'ACTUALIZACION'::character varying, 'BAJA'::character varying, 'REINGRESO'::character varying]::text[]))";
 
+        // CID-SIGA-CONSOLIDACION-001-P05-R04
+        // Segunda representacion exacta acreditada en PostgreSQL 18.
+        // No aceptar expresiones arbitrarias ni ampliar acciones previas.
+
+        $expectedPostgreSql18 = "CHECK (accion::text = ANY (ARRAY['CREACION'::character varying::text, 'ACTUALIZACION'::character varying::text, 'BAJA'::character varying::text, 'REINGRESO'::character varying::text]))";
+
         if (
             !$old ||
             !$old->validada ||
-            $old->definicion !== $expected
+            !in_array(
+                $old->definicion,
+                [$expected, $expectedPostgreSql18],
+                true
+            )
         ) {
             throw new RuntimeException(
                 'RESTRICCION_DISTINTA_DEL_DIAGNOSTICO_R11'
@@ -294,6 +304,7 @@ SQL);
 
         // No se cambian asignaciones, usuarios ni permisos.
         // La ejecucion queda registrada por Laravel.
+        DB::statement('RESET ROLE');
     }
 
     public function down(): void
