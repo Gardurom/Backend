@@ -59,12 +59,16 @@ return new class extends Migration
 
         $old = $readConstraint('activities_accion_check');
 
-        $expected = "CHECK (accion::text = ANY (ARRAY['CREACION'::character varying, 'ACTUALIZACION'::character varying, 'BAJA'::character varying, 'REINGRESO'::character varying]::text[]))";
+        // Representaciones equivalentes acreditadas del CHECK institucional.
+        $expectedDefinitions = [
+            "CHECK (accion::text = ANY (ARRAY['CREACION'::character varying, 'ACTUALIZACION'::character varying, 'BAJA'::character varying, 'REINGRESO'::character varying]::text[]))",
+            "CHECK (accion::text = ANY (ARRAY['CREACION'::character varying::text, 'ACTUALIZACION'::character varying::text, 'BAJA'::character varying::text, 'REINGRESO'::character varying::text]))",
+        ];
 
         if (
             !$old ||
             !$old->validada ||
-            $old->definicion !== $expected
+            !in_array($old->definicion, $expectedDefinitions, true)
         ) {
             throw new RuntimeException(
                 'RESTRICCION_DISTINTA_DEL_DIAGNOSTICO_R11'
