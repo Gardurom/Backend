@@ -2257,3 +2257,165 @@ Este checkpoint conserva la continuidad institucional sin declarar
 el cierre global del sistema ni la equivalencia entre equipos.
 
 Fin del checkpoint consolidado de migraciones P05-R09.
+
+
+## CID-SIGA-CONSOLIDACION-001-P06-R03
+
+**Fecha:** 2026-12-21 14:20:58 -06:00
+
+**Contrato:** CID-SIGA v1.4
+
+**Equipo rector y responsable:** SIGA-C2
+
+**Plan maestro:** P06. Integridad de identidad y permisos.
+
+**Autorizacion:** Decisiones expresas del titular en el chat.
+
+### 1. Alcance y continuidad institucional
+
+- P05-R10 publicado y aprobado previamente.
+- CI Backend previo 50761557659.
+- Siete migraciones confirmadas.
+- MIG-08 reservada para P12.
+- P06-R01 y P06-R02 aprobados previamente.
+- Consulta individual P06-R02-A01 aprobada.
+- Proteccion de main diferida por decision del titular.
+- Sin intervencion directa en SIGA-C1.
+
+### 2. Referencias Git de origen
+
+- Backend Gardurom/Backend main 0ae194b7a905952a8ecc770698717524c65686c2
+- Frontend SysNayarit/frontend main cf160a78667cc2497e327208ef8aee9883dad4a1
+
+### 3. Evidencia tecnica conservada
+
+| Etapa | Comprobaciones |
+| --- | ---: |
+| P06 identidad e integridad | 38 |
+| P06-R01 contratos autenticados | 48 |
+| P06-R02 precedencia DENY aislada | 9 |
+| P06-R02 autenticacion HTTP institucional | 22 |
+| Total | 117 |
+
+Huellas SHA256 de los dictamenes anteriores.
+
+- P06 7A974B4DE6F96D65DC7D1BC45CA967EC912376C889C35DFF51BA395E7A1CCEA3
+- P06-R01 B476CABE0D2AD257831C0639AA966C252C07B46712B2687A6834676F03E01714
+- P06-R02 FDE4D1C3F2C5B49E11D0F5232F02FEE2302FDC8ED2B68C48B4822BAA96C9E395
+
+### 4. Integridad de identidad y permisos
+
+- 74 usuarios visibles durante el diagnostico aprobado.
+- 83 personas visibles durante el diagnostico aprobado.
+- Nueve personas sin cuenta, sin altas automaticas.
+- Cinco cuentas elegibles y 69 no elegibles.
+- Una cuenta habilitada sin rol y con perfil Cadete.
+- Sin diferencias de elegibilidad Laravel y PostgreSQL.
+- Sin diferencias detectadas en la matriz efectiva.
+- Cinco contratos publicos autenticados comprobados.
+- Administrador institucional con 66 permisos efectivos.
+- Autenticacion y reautenticacion HTTP acreditadas.
+- Cierre e invalidacion de la sesion temporal acreditados.
+- Precedencia DENY acreditada en entorno tecnico aislado.
+- Sin conflictos DENY reales disponibles para comprobacion.
+
+### 5. Resolucion institucional de la cuenta Cadete
+
+DECISION_CUENTA=CONSERVAR_HABILITADA_CON_PERFIL_CADETE_SIN_ROL
+
+El titular autoriza conservar habilitada la cuenta
+individual identificada en P06-R02-A01.
+
+Se conserva su perfil Cadete predeterminado.
+
+Se mantiene sin roles adicionales y sin conceder
+privilegios administrativos.
+
+No se modifican la persona, la cuenta, sus credenciales,
+su perfil ni sus relaciones institucionales.
+
+La participacion academica individual debera comprobarse
+en la etapa funcional correspondiente.
+
+Los datos personales y los identificadores individuales
+se excluyen de la documentacion publicada.
+
+### 6. Resolucion del permiso de edicion docente
+
+PERMISO=academico.evaluacion_docente.editar
+
+DECISION_EDITAR=CONSERVAR_NO_RULE
+
+El titular autoriza conservar el permiso en el catalogo
+institucional sin concederlo a ningun rol adicional.
+
+Se conserva el estado efectivo NO_RULE.
+
+Se mantienen las facultades existentes para autorizar
+y concluir evaluaciones docentes.
+
+Una futura concesion del permiso de edicion requerira
+necesidad funcional acreditada, alcance definido,
+auditoria y autorizacion especifica del titular.
+
+No se modifican las reglas ALLOW ni DENY existentes.
+
+### 7. Responsabilidades institucionales
+
+SIGA-C2 conserva la rectoria exclusiva de la estructura
+principal, identidad transversal, contratos publicos,
+permisos y acuerdos institucionales.
+
+SIGA-C1 conserva sus responsabilidades academicas
+y debera adecuarse a la estructura institucional
+publicada por SIGA-C2.
+
+Las comprobaciones funcionales relacionadas con Cadetes
+y Evaluacion Docente corresponden a las etapas P09 y P10,
+de acuerdo con el plan maestro.
+
+La coordinacion institucional se realizara mediante
+la documentacion oficial publicada en GitHub.
+
+### 8. Procedimiento de decisiones
+
+Las decisiones y autorizaciones del titular se reciben
+en el chat antes de preparar los ejecutores.
+
+Los ejecutores PowerShell aplican exclusivamente las
+acciones previamente acordadas dentro de su alcance.
+
+Esta resolucion no modifica el texto del contrato
+institucional vigente.
+
+### 9. Controles de esta formalizacion
+
+- Guardian G02 inicial aprobado.
+- Evidencias tecnicas anteriores conservadas.
+- Decisiones expresas del titular incorporadas.
+- Alcance exclusivamente documental.
+- Sin repeticion de las 117 comprobaciones anteriores.
+- Sin conexiones PostgreSQL.
+- Sin intervencion en cuentas, roles, perfiles o permisos.
+- Sin cambios funcionales ni ampliacion de lineas base.
+- Sin ejecucion de migraciones.
+- Sin intervencion en SIGA-C1.
+
+La integridad posterior, la referencia de publicacion
+y el resultado del CI se acreditaran mediante el
+dictamen de ejecucion P06-R04.
+
+### 10. Continuidad y pendientes
+
+- P07. Conciliacion y reduccion de deuda arquitectonica.
+- P08. Equivalencia funcional entre SIGA-C2 y SIGA-C1.
+- P09. Integracion funcional academica.
+- P10. Evaluacion docente.
+- Validacion funcional individual del Cadete.
+- MIG-08 y EF06-P11-R02 reservadas para P12.
+
+La formalizacion de las decisiones de P06 no declara
+concluidas las validaciones funcionales pendientes
+ni el cierre global de SIGA.
+
+Fin del checkpoint CID-SIGA-CONSOLIDACION-001-P06-R03.
