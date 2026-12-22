@@ -1811,3 +1811,611 @@ Contrato vigente: CID-SIGA v1.4.
 - Alineacion posterior de SIGA-C1 mediante GitHub.
 
 Estado: preparacion local. Sin publicacion.
+
+
+## CID-SIGA-CONSOLIDACION-001-P03-RESPONSABILIDADES-001
+
+- Fecha: 2026-12-20
+- Equipo rector: SIGA-C2.
+- Contrato: CID-SIGA v1.4.
+- Etapa: CID-SIGA-CONSOLIDACION-001-P03-R02.
+- Alcance: responsabilidades y plan maestro institucional.
+- Dependencia: inventario P01 conservado.
+- Evidencia original P02: no recuperada.
+- Conciliación documental sustitutiva: autorizada por el titular.
+- Hallazgos de origen: 29.
+- Migraciones pendientes de conciliación: 8.
+- Excepciones arquitectónicas de origen: 946.
+- Responsabilidades SIGA-C2: 17.
+- Responsabilidades SIGA-C1: 14.
+- Plan maestro: PLAN_MAESTRO_CONSOLIDACION.md.
+- SHA256 plan maestro: 613D6852D2876F5AFCDA43B4809E7290545D79F883AB8B060ADF5A212D6F59A8
+- Referencia Backend: 0e08cee3e369a6e030a5531fd3f3287032362c0d
+- Referencia Frontend: c70e0d7cda32c4e35ff97bbe4a8df267e3ce1c80
+- Pruebas anteriores repetidas: 0.
+- Consultas PostgreSQL ejecutadas: 0.
+- Código funcional modificado: no.
+- Contrato modificado: no.
+- Permisos, usuarios y roles modificados: no.
+- Migraciones ejecutadas: no.
+- Publicación: pendiente de P04.
+- Protección obligatoria de main: pendiente de acreditación.
+- Equivalencia funcional y visual: pendiente.
+- EF-06-P11-R02: pausado.
+- Cierre global: pendiente.
+
+Las comprobaciones técnicas cuya evidencia original no se encuentra
+disponible deberán conciliarse individualmente, sin declarar resultados
+no demostrados ni repetir comprobaciones que conserven evidencia válida.
+
+## CID-SIGA-CONSOLIDACION-001-P05-R09
+
+- Fecha de registro: 2026-12-21 02:23:06 -06:00
+- Responsable: SIGA-C2.
+- Equipo rector: SIGA-C2.
+- Contrato institucional: CID-SIGA v1.4.
+- Etapa: P05, conciliación de migraciones.
+- Alcance: consolidación documental de MIG-01 a MIG-07.
+- Dependencia inmediata: P05-R08 aprobada.
+- Fuente de evidencia: dictámenes de ejecución aportados por el titular.
+- Referencia Backend: 6f7e10c0390fd7464703a98f7e5bf8b6995b3120.
+- Referencia Frontend: cf160a78667cc2497e327208ef8aee9883dad4a1.
+- Publicación de este checkpoint: pendiente.
+- Intervención en SIGA-C1: ninguna.
+
+### 1. Continuidad institucional
+
+Se conserva el inventario P01 y la formalización documental
+del plan maestro realizada mediante P03-R02 y publicada en P04.
+
+El expediente CONCILIACION_MIGRACIONES_P05.md permanece intacto
+como evidencia del diagnóstico anterior a las intervenciones.
+
+- Evidencias individuales P05-R02: 42.
+- Evidencias complementarias P05-R03: 31.
+- Total de evidencias diagnósticas conservadas: 73.
+- Fuentes de migración conciliadas: 8.
+- Migraciones con instalación o regularización confirmada: 7.
+- Migraciones diferidas: 1.
+- Pruebas aprobadas repetidas durante R09: 0.
+- Consultas PostgreSQL durante R09: 0.
+
+SHA256 de evidencia P05-R02:
+
+D5D5454B5E2CC3BE248035C33F56B25F2288CCEC114C8924CD224A73A0AC3BA8
+
+SHA256 del expediente P05-R03:
+
+63B0559D4D3F7596D213E64A4B288AE345D415710AF2CC9812AA23C8410D4388
+
+SHA256 del plan maestro:
+
+613D6852D2876F5AFCDA43B4809E7290545D79F883AB8B060ADF5A212D6F59A8
+
+### 2. Resolución individual consolidada
+
+| ID | Etapa | Intervención | Estado |
+|---|---|---|---|
+| MIG-01 | R04-R01 | Restricciones de acceso | REGULARIZADA |
+| MIG-02 | R05 | Edición de asignaciones docentes | INSTALADA |
+| MIG-03 | R05 | Protección contra solapamientos | INSTALADA |
+| MIG-04 | R06-R01 | Permisos de evaluación docente | INSTALADA |
+| MIG-05 | R04-R01 | Restricción de auditoría | INSTALADA |
+| MIG-06 | R07 | Ciclo de vida de cadetes | INSTALADA |
+| MIG-07 | R08 | Participación académica de cadetes | INSTALADA |
+| MIG-08 | P12 | Verificador institucional de dispositivos | DIFERIDA |
+
+Las siete instalaciones o regularizaciones cuentan con registro
+mediante el migrador institucional de Laravel y comprobación
+independiente según los dictámenes conservados.
+
+Las intervenciones realizadas en PostgreSQL corresponden a SIGA-C2.
+La equivalencia de bases de datos entre equipos queda pendiente
+de acreditación independiente.
+
+### 3. MIG-01. Restricciones de identidad y acceso
+
+Fuente:
+
+`2026_11_19_180000_add_user_access_restriction_columns`
+
+- Etapa aprobada: P05-R04-R01.
+- Cuatro columnas existentes compatibles conservadas.
+- Restricción equivalente siga_access_validity_order conservada.
+- Ventanas de acceso inválidas detectadas en R03: 0.
+- Columnas recreadas: 0.
+- Registro automático de migración confirmado.
+- Usuarios modificados por la regularización: 0.
+- Fuente PHP corregida localmente.
+- Publicación de la corrección: pendiente.
+
+SHA256 de fuente corregida:
+
+58DD5DC19AE75BBFF1C17B90F9D0FF2E22AC8AC9DE4853B89B140B9292C8727A
+
+La recuperación deberá conservar las columnas y restricciones
+institucionales existentes antes de la regularización.
+
+### 4. MIG-02. Edición de asignaciones docentes
+
+Fuente:
+
+`2026_12_10_190000_edit_teacher_evaluation_assignments`
+
+- Etapa aprobada: P05-R05.
+- Función institucional de edición instalada.
+- Permiso de catálogo academico.evaluacion_docente.editar registrado.
+- Ejecución de la función por siga_app confirmada.
+- Asignación automática del permiso a usuarios o roles: ninguna.
+- Matriz de permisos previa conservada.
+- Cantidad de asignaciones conservada.
+- Validación funcional autenticada de edición: pendiente.
+
+La asignación efectiva del permiso requiere una decisión institucional
+específica. La existencia del permiso en el catálogo no concede acceso.
+
+### 5. MIG-03. Integridad de asignaciones docentes
+
+Fuente:
+
+`2026_12_10_191000_guard_teacher_evaluation_assignment_overlaps`
+
+- Etapa aprobada: P05-R05.
+- Función de protección contra solapamientos instalada.
+- Trigger institucional instalado.
+- Columnas controladas por el trigger: 6.
+- Triggers anteriores conservados.
+- Solapamientos preexistentes identificados en R03: 0.
+- Asignaciones inválidas identificadas en R03: 0.
+- Validación funcional de concurrencia: pendiente.
+
+Cualquier recuperación deberá conciliar la función y el trigger
+sin eliminar asignaciones ni desactivar protecciones ajenas.
+
+### 6. MIG-04. Permisos de evaluación docente
+
+Fuente:
+
+`2026_12_16_001000_grant_teacher_evaluation_permissions_to_academic_admin`
+
+- Etapa aprobada: P05-R06-R01.
+- Autorización específica del titular conservada.
+- Rol institucional destinatario: ROL_ADMIN_ACADEMICO.
+- Permiso academico.evaluacion_docente.autorizar.
+- Permiso academico.evaluacion_docente.concluir.
+- Reglas ALLOW incorporadas: 2.
+- Permisos de catálogo nuevos: 0.
+- Auditorías institucionales incorporadas: 1.
+- Referencia de auditoría: EVA-CIERRE-01-R07.
+- Reglas DENY anteriores conservadas.
+- Roles anteriores conservados.
+- Asignaciones usuario-rol conservadas.
+- Permiso de edición asignado automáticamente: no.
+- Verificación de persistencia independiente: aprobada.
+- Validación autenticada de permisos efectivos: pendiente.
+
+SHA256 de fuente:
+
+05C7A2F15A89E41E4D570ACFB335943699F08C857870D4E7B9AF83C83E467DC0
+
+La recuperación de permisos deberá ser individual, autorizada
+y auditada. Se conservarán las reglas DENY y el historial.
+
+### 7. MIG-05. Auditoría de evaluación docente
+
+Fuente:
+
+`2026_12_16_001500_scope_teacher_evaluation_audit_actions`
+
+- Etapa aprobada: P05-R04-R01.
+- Definición previa de PostgreSQL conciliada.
+- Compatibilidad estricta de la restricción incorporada.
+- Nueva restricción de auditoría validada.
+- Historial incompatible identificado en R03: 0.
+- Cantidad de registros históricos conservada.
+- Restricciones transitorias restantes: 0.
+- Fuente PHP corregida localmente.
+- Publicación de la corrección: pendiente.
+
+SHA256 de fuente corregida:
+
+13BBB19CDD5B8D84DA4A2215A945552DC341530F216E4A9CBA95B8BDC6EC4A83
+
+La recuperación deberá validar previamente la compatibilidad de las
+acciones históricas y conservar íntegramente la auditoría.
+
+### 8. MIG-06. Ciclo de vida académico de cadetes
+
+Fuente:
+
+`2026_12_16_040000_create_academic_cadet_lifecycle`
+
+- Etapa aprobada: P05-R07.
+- Autorización específica del titular conservada.
+- Tabla institucional de eventos instalada.
+- Vista institucional de estado actual instalada.
+- Funciones PostgreSQL instaladas: 2.
+- Trigger de inmutabilidad instalado: 1.
+- Cadetes cubiertos por la vista al momento de la instalación: 71.
+- Historial artificial generado: 0.
+- Incorporaciones académicas conservadas.
+- Escritura directa de siga_app sobre el historial: denegada.
+- Transición institucional controlada: disponible.
+- Permisos de catálogo incorporados: 5.
+- Reglas ALLOW incorporadas: 5.
+- Rol destinatario: ROL_ADMIN_ACADEMICO.
+- Auditorías institucionales incorporadas: 1.
+- Referencia de auditoría: PCU-04.
+- Reglas DENY anteriores conservadas.
+- Asignaciones usuario-rol conservadas.
+- Transiciones reales ejecutadas sobre cadetes: 0.
+
+Permisos institucionales incorporados:
+
+- academico.cadetes.baja
+- academico.cadetes.bloquear
+- academico.cadetes.suspender
+- academico.cadetes.reactivar
+- academico.cadetes.reingreso
+
+Objetos principales:
+
+- institutional.academic_cadet_lifecycle_events
+- institutional.academic_cadet_lifecycle_current
+- institutional.siga_cadet_lifecycle_immutable
+- institutional.siga_cadet_lifecycle_transition
+
+La validación funcional autenticada de las transiciones permanece
+pendiente. La recuperación deberá respetar la inmutabilidad del
+historial y conservar las incorporaciones existentes.
+
+### 9. MIG-07. Participación académica de cadetes
+
+Fuente:
+
+`2026_12_17_010000_enforce_academic_cadet_lifecycle_participation`
+
+- Etapa aprobada: P05-R08.
+- Dependencia directa MIG-06 confirmada.
+- Seis dependencias registradas antes de la instalación.
+- Plan original de migración aprobado.
+- Definiciones originales compatibles: 4.
+- Funciones modificadas: 2.
+- Funciones conservadas: 2.
+- Alcance académico: cohortes de tipo G.
+- Nueva participación condicionada al estado ACTIVO.
+- Precedencia de evaluaciones históricas confirmada en la definición.
+- Control de incorporación exacta confirmado en la definición.
+- Cerrojo compartido con las transiciones confirmado.
+- Propietarios, ACL y configuración de funciones conservados.
+- Cantidades de registros académicos controlados conservadas.
+- Historial previo de migraciones conservado.
+- Commit PostgreSQL confirmado.
+- Verificación independiente de persistencia aprobada.
+- Registros manuales de migración: 0.
+- Evaluaciones reales solicitadas durante la instalación: 0.
+- Validación funcional autenticada posterior: pendiente.
+
+Funciones modificadas:
+
+- institutional.siga_eval_cadet_assignments
+- institutional.siga_eval_submit_cadet_answers
+
+Funciones preservadas:
+
+- institutional.siga_eval_capture_cadet_eligibility
+- institutional.siga_cadet_lifecycle_transition
+
+SHA256 de definiciones PostgreSQL registradas en R08:
+
+| Función | SHA256 |
+|---|---|
+| Listado | 3200534389DBFBF02116DD6501506B7A98F70FF46E69473B26D8D5B1A612F376 |
+| Envío | 34BE50A1E066A16082747B6A36467644A763B8C67662A957C092E40B72AADCC7 |
+| Elegibilidad | E7DFE74C4A05BA1F34E9F92A64E49C1C74FC555E76736C2A7EA0A798C0E6D809 |
+| Transición | DF8E70F210739D2CA21E110C7C3963E0336A4CB6F841400FBB5CE743E552ED0D |
+
+SHA256 de fuente MIG-07:
+
+2147500EB39AB03F308619C1F892D8C200AA873DDA9E88B200E4BA0FE5B6B7C1
+
+La reversión requiere conciliación institucional específica.
+Se conservarán las evaluaciones históricas, las respuestas,
+las funciones originales autorizadas y sus privilegios.
+
+### 10. MIG-08. Verificación institucional de dispositivos
+
+Fuente:
+
+`2026_12_17_030000_create_workforce_monitoring_device_verifier_interface`
+
+- Estado: DIFERIDA_A_P12.
+- Responsable: SIGA-C2.
+- Dependencia técnica de identidad: identificada previamente.
+- Registro de migración ausente en el diagnóstico P05-R02.
+- Rol técnico ausente en el diagnóstico P05-R02.
+- Interfaz PostgreSQL ausente en el diagnóstico P05-R02.
+- Capacidad de creación del rol: requiere administración.
+- Instalación realizada en P05: ninguna.
+- Creación de roles durante R09: ninguna.
+- Activación de dispositivos reales: ninguna.
+- Captura de coordenadas: ninguna.
+- Dependencias del plan maestro: P05, P06 y autorización específica.
+
+La continuidad de EF-06-P11-R02 queda reservada a P12.
+Se conciliará el estado vigente antes de cualquier intervención
+y se acreditará el alcance mínimo del rol técnico.
+
+### 11. Balance institucional de intervenciones
+
+Según los dictámenes aprobados de P05-R04-R01 a P05-R08:
+
+- Migraciones originales identificadas: 8.
+- Migraciones regularizadas o instaladas: 7.
+- Migraciones diferidas: 1.
+- Fuentes PHP con correcciones locales: 2.
+- Permisos de catálogo incorporados: 6.
+- Reglas ALLOW incorporadas: 7.
+- Auditorías de aprovisionamiento incorporadas: 2.
+- Roles nuevos solicitados en las intervenciones: 0.
+- Asignaciones automáticas usuario-rol: 0.
+- Alteraciones autorizadas de reglas DENY: 0.
+- Registros manuales en el catálogo de migraciones: 0.
+- Reinicios de secuencias: 0.
+- Migraciones globales: 0.
+- Instalaciones adicionales de software: 0.
+
+Estos resultados corresponden a las intervenciones documentadas
+en SIGA-C2. Las comprobaciones funcionales autenticadas permanecen
+separadas de la acreditación estructural.
+
+### 12. Procedimiento institucional de recuperación
+
+Ante una discrepancia posterior:
+
+1. Suspender únicamente la intervención afectada.
+2. Conservar las fuentes, referencias y evidencias existentes.
+3. Identificar la migración y sus objetos específicos.
+4. Conciliar el registro de Laravel con el catálogo PostgreSQL.
+5. Determinar si existe un commit confirmado o incierto.
+6. Revisar dependencias y efectos sobre datos y permisos.
+7. Preparar una corrección focalizada y obtener la autorización aplicable.
+8. Ejecutar la intervención autorizada dentro de una transacción compatible.
+9. Confirmar la persistencia mediante una conexión independiente.
+10. Registrar la resolución en el checkpoint correspondiente.
+
+Quedan excluidos de este procedimiento los reinicios de secuencias,
+la eliminación de historial, las migraciones globales, las
+regularizaciones manuales del catálogo y las recuperaciones
+destructivas sin autorización institucional.
+
+### 13. Responsabilidades y continuidad
+
+SIGA-C2 conserva la rectoría exclusiva sobre el contrato,
+los acuerdos, la estructura principal y la conciliación institucional.
+
+SIGA-C2 deberá continuar con:
+
+- Publicación controlada de las correcciones de MIG-01 y MIG-05.
+- Publicación del expediente P05-R03 y de este checkpoint.
+- Confirmación del CI correspondiente a la nueva publicación.
+- P06, integridad de identidad, contratos y permisos efectivos.
+- Coordinación de equivalencia y validación funcional.
+- P12, reanudación controlada del verificador de dispositivos.
+
+SIGA-C1 conservará sus avances académicos y recibirá las fuentes
+institucionales mediante GitHub conforme a sus asignaciones.
+
+La publicación del código no acredita automáticamente la instalación
+de migraciones en otra base de datos.
+
+La equivalencia de SIGA-C1 y SIGA-C2 deberá acreditarse sin
+sobrescribir avances locales ni duplicar intervenciones.
+
+### 14. Pendientes expresos
+
+- Publicación documental y de las dos fuentes corregidas.
+- Confirmación del CI de la publicación correspondiente.
+- Validación funcional autenticada de asignaciones docentes.
+- Validación funcional autenticada del ciclo de vida de cadetes.
+- Validación funcional autenticada de la participación académica.
+- Acreditación de permisos efectivos y precedencia DENY.
+- Equivalencia funcional y visual entre equipos.
+- MIG-08 y EF-06, reservadas a P12.
+- Protección obligatoria de main, diferida por el titular.
+- Certificación global del sistema, pendiente de P15.
+
+### 15. Control documental P05-R09
+
+- Guardián G02 inicial: aprobado.
+- Guardián G02 previo a escritura: aprobado.
+- Verificación de las ocho fuentes frente a las referencias autorizadas.
+- Conservación de las dos correcciones locales de migraciones.
+- Conservación íntegra del expediente P05-R03.
+- Conservación del contenido anterior de CHECKPOINTS.md.
+- Comprobaciones nuevas limitadas a integridad documental.
+- Pruebas aprobadas repetidas: 0.
+- Consultas PostgreSQL: 0.
+- Migraciones ejecutadas durante R09: 0.
+- Navegadores utilizados: 0.
+- Cambios funcionales durante R09: 0.
+- Modificación de contrato, plan maestro y líneas base: ninguna.
+- Publicación durante R09: ninguna.
+
+El dictamen final G02 de R09 se emite después de la escritura
+y se conservará junto con la evidencia de publicación posterior.
+
+### 16. Estado de consolidación
+
+P05 cuenta con resolución individual documentada para las ocho
+fuentes y evidencia de instalación o regularización de siete.
+
+MIG-08 permanece diferida conforme al plan maestro.
+La publicación de fuentes y la acreditación funcional siguen pendientes.
+
+Este checkpoint conserva la continuidad institucional sin declarar
+el cierre global del sistema ni la equivalencia entre equipos.
+
+Fin del checkpoint consolidado de migraciones P05-R09.
+
+
+## CID-SIGA-CONSOLIDACION-001-P06-R03
+
+**Fecha:** 2026-12-21 14:20:58 -06:00
+
+**Contrato:** CID-SIGA v1.4
+
+**Equipo rector y responsable:** SIGA-C2
+
+**Plan maestro:** P06. Integridad de identidad y permisos.
+
+**Autorizacion:** Decisiones expresas del titular en el chat.
+
+### 1. Alcance y continuidad institucional
+
+- P05-R10 publicado y aprobado previamente.
+- CI Backend previo 50761557659.
+- Siete migraciones confirmadas.
+- MIG-08 reservada para P12.
+- P06-R01 y P06-R02 aprobados previamente.
+- Consulta individual P06-R02-A01 aprobada.
+- Proteccion de main diferida por decision del titular.
+- Sin intervencion directa en SIGA-C1.
+
+### 2. Referencias Git de origen
+
+- Backend Gardurom/Backend main 0ae194b7a905952a8ecc770698717524c65686c2
+- Frontend SysNayarit/frontend main cf160a78667cc2497e327208ef8aee9883dad4a1
+
+### 3. Evidencia tecnica conservada
+
+| Etapa | Comprobaciones |
+| --- | ---: |
+| P06 identidad e integridad | 38 |
+| P06-R01 contratos autenticados | 48 |
+| P06-R02 precedencia DENY aislada | 9 |
+| P06-R02 autenticacion HTTP institucional | 22 |
+| Total | 117 |
+
+Huellas SHA256 de los dictamenes anteriores.
+
+- P06 7A974B4DE6F96D65DC7D1BC45CA967EC912376C889C35DFF51BA395E7A1CCEA3
+- P06-R01 B476CABE0D2AD257831C0639AA966C252C07B46712B2687A6834676F03E01714
+- P06-R02 FDE4D1C3F2C5B49E11D0F5232F02FEE2302FDC8ED2B68C48B4822BAA96C9E395
+
+### 4. Integridad de identidad y permisos
+
+- 74 usuarios visibles durante el diagnostico aprobado.
+- 83 personas visibles durante el diagnostico aprobado.
+- Nueve personas sin cuenta, sin altas automaticas.
+- Cinco cuentas elegibles y 69 no elegibles.
+- Una cuenta habilitada sin rol y con perfil Cadete.
+- Sin diferencias de elegibilidad Laravel y PostgreSQL.
+- Sin diferencias detectadas en la matriz efectiva.
+- Cinco contratos publicos autenticados comprobados.
+- Administrador institucional con 66 permisos efectivos.
+- Autenticacion y reautenticacion HTTP acreditadas.
+- Cierre e invalidacion de la sesion temporal acreditados.
+- Precedencia DENY acreditada en entorno tecnico aislado.
+- Sin conflictos DENY reales disponibles para comprobacion.
+
+### 5. Resolucion institucional de la cuenta Cadete
+
+DECISION_CUENTA=CONSERVAR_HABILITADA_CON_PERFIL_CADETE_SIN_ROL
+
+El titular autoriza conservar habilitada la cuenta
+individual identificada en P06-R02-A01.
+
+Se conserva su perfil Cadete predeterminado.
+
+Se mantiene sin roles adicionales y sin conceder
+privilegios administrativos.
+
+No se modifican la persona, la cuenta, sus credenciales,
+su perfil ni sus relaciones institucionales.
+
+La participacion academica individual debera comprobarse
+en la etapa funcional correspondiente.
+
+Los datos personales y los identificadores individuales
+se excluyen de la documentacion publicada.
+
+### 6. Resolucion del permiso de edicion docente
+
+PERMISO=academico.evaluacion_docente.editar
+
+DECISION_EDITAR=CONSERVAR_NO_RULE
+
+El titular autoriza conservar el permiso en el catalogo
+institucional sin concederlo a ningun rol adicional.
+
+Se conserva el estado efectivo NO_RULE.
+
+Se mantienen las facultades existentes para autorizar
+y concluir evaluaciones docentes.
+
+Una futura concesion del permiso de edicion requerira
+necesidad funcional acreditada, alcance definido,
+auditoria y autorizacion especifica del titular.
+
+No se modifican las reglas ALLOW ni DENY existentes.
+
+### 7. Responsabilidades institucionales
+
+SIGA-C2 conserva la rectoria exclusiva de la estructura
+principal, identidad transversal, contratos publicos,
+permisos y acuerdos institucionales.
+
+SIGA-C1 conserva sus responsabilidades academicas
+y debera adecuarse a la estructura institucional
+publicada por SIGA-C2.
+
+Las comprobaciones funcionales relacionadas con Cadetes
+y Evaluacion Docente corresponden a las etapas P09 y P10,
+de acuerdo con el plan maestro.
+
+La coordinacion institucional se realizara mediante
+la documentacion oficial publicada en GitHub.
+
+### 8. Procedimiento de decisiones
+
+Las decisiones y autorizaciones del titular se reciben
+en el chat antes de preparar los ejecutores.
+
+Los ejecutores PowerShell aplican exclusivamente las
+acciones previamente acordadas dentro de su alcance.
+
+Esta resolucion no modifica el texto del contrato
+institucional vigente.
+
+### 9. Controles de esta formalizacion
+
+- Guardian G02 inicial aprobado.
+- Evidencias tecnicas anteriores conservadas.
+- Decisiones expresas del titular incorporadas.
+- Alcance exclusivamente documental.
+- Sin repeticion de las 117 comprobaciones anteriores.
+- Sin conexiones PostgreSQL.
+- Sin intervencion en cuentas, roles, perfiles o permisos.
+- Sin cambios funcionales ni ampliacion de lineas base.
+- Sin ejecucion de migraciones.
+- Sin intervencion en SIGA-C1.
+
+La integridad posterior, la referencia de publicacion
+y el resultado del CI se acreditaran mediante el
+dictamen de ejecucion P06-R04.
+
+### 10. Continuidad y pendientes
+
+- P07. Conciliacion y reduccion de deuda arquitectonica.
+- P08. Equivalencia funcional entre SIGA-C2 y SIGA-C1.
+- P09. Integracion funcional academica.
+- P10. Evaluacion docente.
+- Validacion funcional individual del Cadete.
+- MIG-08 y EF06-P11-R02 reservadas para P12.
+
+La formalizacion de las decisiones de P06 no declara
+concluidas las validaciones funcionales pendientes
+ni el cierre global de SIGA.
+
+Fin del checkpoint CID-SIGA-CONSOLIDACION-001-P06-R03.
