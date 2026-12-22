@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Modules\Acceso\Presentation\Console;
 
 use App\Actions\User\BootstrapAdmin;
 use Illuminate\Console\Command;

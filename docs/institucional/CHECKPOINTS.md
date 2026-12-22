@@ -2659,3 +2659,232 @@ La consolidacion de este incremento no declara cerrado L02
 ni concluida la deuda arquitectonica global de SIGA.
 
 Fin del checkpoint P07-R03-A03.
+
+## CID-SIGA-CONSOLIDACION-001-P07-R03-A10
+
+- Fecha: 2026-12-22 14:05:55 America/Mexico_City
+- Contrato institucional: CID-SIGA v1.4.
+- Equipo rector: SIGA-C2.
+- Repositorio: Gardurom/Backend.
+- Rama de referencia: main.
+- Etapa: P07-R03-A10.
+- Lote principal: L02.
+- Subgrupo: C04.
+- Incremento: C04-01 BootstrapAdminCommand.
+- Estado: consolidacion documental local.
+
+### 1. Objeto y alcance
+
+Se consolida la implementacion aprobada en P07-R03-A08-R01
+y el retiro controlado autorizado en P07-R03-A09.
+
+El incremento comprende el traslado modular del comando
+BootstrapAdminCommand, su registro explicito y la reduccion
+individual de tres excepciones arquitectonicas.
+
+La presente etapa conserva las decisiones y autorizaciones
+del titular. Su alcance es exclusivamente documental.
+
+### 2. Referencias de integracion
+
+- Backend de referencia: 4a60cee1bf896c12afc7940b451e96e503d2a7a6
+- Frontend de referencia: 2fe0c9aa5cb785057a0dc269954150bccbf74223
+- CI Backend anterior conservado: 50991129433.
+- Publicacion del incremento C04-01: pendiente.
+- CI del incremento C04-01: pendiente de publicacion.
+
+Las referencias anteriores identifican los commits de partida.
+Los cambios de C04-01 permanecen locales durante A10.
+
+### 3. Evidencias de continuidad
+
+Las evidencias proceden de los dictamenes tecnicos previos.
+
+- P07-R03-A04: BBF6172A12C2CBD4AE6CE5D93842A3E2AA9B992609F4D06922B2889A5ADE3F7C
+- P07-R03-A05: 2EB7B829D646AD5C0802B57F900B9F9C53FCC1FA008E5C23951C45D3B282601F
+- P07-R03-A06: FCBFD2B0CA2BC3C884C0D622EB83C6316A3BACC81298892CC013A7E6DD46AE7C
+- Diseno P07-R03-A07: FD528359E8147FC5D975CF5BD7B7D43AC801CD114EED04092FBE8BDBFDFCBEC0
+- P07-R03-A07: 593AC5494D220A88DFC6F5EFE6ADBF167B360C0049D31DE74FB2B2C9F945AE5E
+- P07-R03-A09: 47175BB114FB3DFEA2F4F9461019E62554CF23F82A596876368A6E21C5940251
+
+- Comprobaciones conservadas de P06: 117.
+- Comprobaciones conservadas de A06: 39.
+- Comprobaciones conservadas de A07: 50.
+- Observaciones anteriores de A06 conservadas: 7.
+
+No se repitieron los diagnosticos generales ni las pruebas
+previamente aprobadas durante la consolidacion documental.
+
+### 4. Implementacion modular C04-01
+
+Origen retirado:
+
+- app/Console/Commands/BootstrapAdminCommand.php
+
+Destino institucional:
+
+- app/Modules/Acceso/Presentation/Console/BootstrapAdminCommand.php
+
+Composicion modificada:
+
+- bootstrap/app.php
+
+La clase modular se registra mediante withCommands en la
+composicion de Laravel.
+
+- Namespace: App\Modules\Acceso\Presentation\Console.
+- Comando: siga:bootstrap-admin.
+- Opciones conservadas: --name y --email.
+- Argumento publico de contrasena: ausente.
+- Accion conservada: App\Actions\User\BootstrapAdmin.
+- Firma y comportamiento de handle conservados.
+- Mensajes y captura oculta conservados.
+- Proveedores institucionales existentes conservados.
+- Descubrimiento de otros comandos sin modificacion deliberada.
+
+### 5. Validacion tecnica conservada
+
+P07-R03-A08-R01 completo la validacion pendiente del
+contrato de consola y de la composicion aislada.
+
+- Sintaxis del incremento aprobada.
+- Equivalencia de las fuentes candidatas aprobada.
+- Contrato de consola aprobado.
+- Registro Symfony mediante addCommand aprobado.
+- Registro explicito withCommands confirmado.
+- Kernel Laravel aislado aprobado.
+- Inspector arquitectonico institucional original.
+- Infracciones nuevas: 0.
+- Infracciones restantes de C04-01: 0.
+- Excepciones obsoletas acreditadas: 3.
+- Diferencias frente a la linea base reducida: 0.
+
+No se ejecuto el comando administrativo real ni su metodo
+handle. La validacion funcional integral permanece pendiente.
+
+### 6. Retiro individual de excepciones
+
+| Identificador | Lote | Regla | Destino | Ocurrencias | Estado |
+| --- | --- | --- | --- | ---: | --- |
+| DEU-0228 | L02 | ARQ-01 | CICLO:legacy-compartido->acceso | 1 | Retirada |
+| DEU-0878 | L10 | ARQ-01 | UBICACION_LEGACY | 1 | Retirada |
+| DEU-0910 | L10 | ARQ-02 | CONTRATO_PRIVADO:App\Actions\User\BootstrapAdmin | 2 | Retirada |
+
+Las tres excepciones correspondian exclusivamente al archivo
+legacy BootstrapAdminCommand.php.
+
+- Excepciones retiradas: 3.
+- Ocurrencias retiradas: 4.
+- Reduccion de excepciones en L02: 1.
+- Reduccion de excepciones en L10: 2.
+- Excepciones adicionales retiradas durante A10: 0.
+- Excepciones nuevas: 0.
+- Lineas retiradas de la linea base durante A09: 27.
+- Lineas agregadas a la linea base durante A09: 0.
+
+Se conservaron los metadatos historicos y source_files.
+No se regenero automaticamente la linea base.
+
+### 7. Conciliacion de deuda arquitectonica
+
+| Indicador | Antes | Despues | Reduccion |
+| --- | ---: | ---: | ---: |
+| Excepciones Backend | 761 | 758 | 3 |
+| Ocurrencias Backend | 1626 | 1622 | 4 |
+| Excepciones Frontend | 180 | 180 | 0 |
+| Excepciones globales | 941 | 938 | 3 |
+| Ocurrencias globales | 1806 | 1802 | 4 |
+
+Las cifras Frontend se conservan del dictamen anterior.
+El incremento actual corresponde exclusivamente al Backend.
+
+La deuda arquitectonica inicial documentada en P07 fue de
+946 excepciones y 1814 ocurrencias.
+
+- Reduccion acumulada de excepciones: 8.
+- Reduccion acumulada de ocurrencias: 12.
+- Excepciones locales restantes: 938.
+- Ocurrencias locales restantes: 1802.
+
+### 8. Huellas de los archivos implementados
+
+Huellas SHA-256 de los contenidos locales aprobados en A09.
+
+- Comando modular: 6376A5145708DC2CD9332E520EDFA2082133C55C96D6483EB4DC9AAB39D277D3
+- Composicion Laravel: 3F1A127FD7FB1A0FFD2545F0A695EB4777C36BB6A1750C46C48621EE9CB1CF0A
+- Linea base Backend: 3CB2F81213E70C195E6D9E8501B228BD444CBA61274B53D3B98E973F7FB92529
+- Linea base normalizada LF: 59F6BE72123C00B3F480A3079D2E7A778373B03026EFBEF1F03255567E6F46B3
+
+Referencias Git anteriores al incremento:
+
+- Comando original: 250f02c1b1fc873f7f2081a80f58f1c4a885d952
+- Composicion original: d52d3f4662e398f6a17452878185116089b5fcc7
+- Linea base original: 962515f974defe1a48d77a7bf5279d918b6818ed
+- Checkpoint anterior: d71c71525e295b8d19a8cd585dfda7ac3a241325
+
+### 9. Proteccion institucional
+
+Se conservan sin modificacion adicional:
+
+- Accion BootstrapAdmin.
+- Comando VerificarUsuariosPrueba.
+- Accion CatalogoUsuariosPrueba.
+- AccesoServiceProvider.
+- Contratos publicos institucionales.
+- PermissionResolver y controles de elegibilidad.
+- Rutas de consola.
+- Pruebas funcionales existentes.
+- Inspectores arquitectonicos y workflows.
+- Plan maestro y contrato CID-SIGA v1.4.
+- Linea base Frontend.
+- Modulos academicos.
+
+No se modificaron usuarios, roles, perfiles, permisos ni
+reglas DENY durante este incremento.
+
+### 10. Responsabilidades y coordinacion
+
+SIGA-C2 conserva la rector?a institucional, la composicion
+transversal y la autorizacion de modificaciones al contrato.
+
+SIGA-C2 debe preparar la publicacion controlada del incremento
+y confirmar el CI correspondiente antes de su distribucion.
+
+SIGA-C1 debe conservar sus avances locales y adecuarse a la
+estructura oficial publicada mediante GitHub.
+
+La presente consolidacion no interviene directamente SIGA-C1.
+
+### 11. Conservacion y recuperacion
+
+Ante una incidencia se deberan conciliar las huellas aprobadas
+antes de efectuar cualquier intervencion adicional.
+
+- Conservar los cambios locales aprobados.
+- Evitar restauraciones destructivas.
+- No regenerar ni ampliar las lineas base.
+- No modificar inspectores o workflows para ocultar diferencias.
+- No ejecutar BootstrapAdmin sobre cuentas reales.
+- No retirar excepciones adicionales sin acreditacion individual.
+- No modificar usuarios, permisos ni registros academicos.
+
+Una eventual reversion funcional requiere conciliacion de la
+composicion, ubicacion modular y excepciones correspondientes.
+
+### 12. Pendientes y continuidad
+
+- Publicacion controlada del incremento Backend.
+- Confirmacion del nuevo CI arquitectonico.
+- Descubrimiento integral de comandos Artisan.
+- Validacion funcional real bajo condiciones autorizadas.
+- Tratamiento independiente de C04-02 VerificarUsuariosPrueba.
+- Continuacion de la reduccion de deuda en L02 y L10.
+- Equivalencia funcional entre SIGA-C2 y SIGA-C1.
+- Proteccion de main diferida por decision del titular.
+- MIG-08 y EF06-P11-R02 reservadas para P12.
+
+C04-01 queda consolidado documentalmente en SIGA-C2.
+El cierre integral de L02 y de la deuda arquitectonica global
+permanece pendiente.
+
+Fin del checkpoint P07-R03-A10.

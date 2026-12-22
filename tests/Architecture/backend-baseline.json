@@ -812,24 +812,6 @@
         },
         {
             "rule": "ARQ-01",
-            "source": "app/Console/Commands/BootstrapAdminCommand.php",
-            "target": "CICLO:legacy-compartido->acceso",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-01",
-            "source": "app/Console/Commands/BootstrapAdminCommand.php",
-            "target": "UBICACION_LEGACY",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-01",
             "source": "app/Console/Commands/CheckSigaInstallation.php",
             "target": "UBICACION_LEGACY",
             "count": 1,
@@ -3605,15 +3587,6 @@
             "source": "app/Authorization/WorkforceMonitoringDeviceProof.php",
             "target": "CONTRATO_PRIVADO:App\\Authorization",
             "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Console/Commands/BootstrapAdminCommand.php",
-            "target": "CONTRATO_PRIVADO:App\\Actions\\User\\BootstrapAdmin",
-            "count": 2,
             "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
             "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
             "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
