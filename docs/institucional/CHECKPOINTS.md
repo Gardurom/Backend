@@ -2419,3 +2419,243 @@ concluidas las validaciones funcionales pendientes
 ni el cierre global de SIGA.
 
 Fin del checkpoint CID-SIGA-CONSOLIDACION-001-P06-R03.
+
+## CID-SIGA-CONSOLIDACION-001-P07-R03-A03
+
+### 1. Identificacion institucional
+
+- Fecha: 2026-12-22 00:03:25 America/Mexico_City
+- Contrato: CID-SIGA v1.4.
+- Equipo rector y responsable: SIGA-C2.
+- Etapa: P07-R03-A03.
+- Lote principal: L02.
+- Alcance complementario: L10.
+- Dependencia: P07-R03-A02 aprobado tecnicamente.
+- Operacion: consolidacion documental local.
+- Autorizacion de composicion y retiro recibida en el chat.
+
+### 2. Referencias y continuidad
+
+- Backend: Gardurom/Backend.
+- Rama Backend: main.
+- Commit Backend de referencia: 335bf3dec1d1383a812e67c81e05e85af02a4418
+- Frontend: SysNayarit/frontend.
+- Rama Frontend: main.
+- Commit Frontend de referencia: 2fe0c9aa5cb785057a0dc269954150bccbf74223
+- CI Backend previo: 50907337029.
+- CI Frontend previo: 50907379156.
+
+Las referencias CI corresponden a publicaciones anteriores.
+El incremento A02 permanece pendiente de publicacion y CI propio.
+
+### 3. Evidencia anterior conservada
+
+- P06: 117 comprobaciones aprobadas.
+- P07-R03: delimitacion del lote L02.
+- P07-R03-A01: revision de composicion institucional.
+- P07-R03-A02: implementacion y retiro controlado.
+
+Huella SHA256 de la evidencia R03:
+
+8A09D4FA31056BFFF51971A6F9FF422E30D2F5C09AD35EF5BEF22F436A989032
+
+Huella SHA256 de la evidencia A01:
+
+48A63F7C434D496ED9786923A1833566085715A46768661D1A4715D2C02AFDE7
+
+Huella SHA256 de la evidencia A02:
+
+A3A7BEE77B0350D2E8B342BD49E53B701ADE69B4435EA5D9093913F4AC5A9468
+
+Las evidencias proceden de los dictamenes aportados por el titular.
+Esta consolidacion conserva sus resultados sin repetir las pruebas.
+
+### 4. Composicion institucional implementada
+
+Se traslado el registro de la dependencia de importacion de Personas
+desde AppServiceProvider hacia PersonasServiceProvider.
+
+Interfaz institucional conservada:
+
+`App\Importing\Personas\PersonImportReferenceLookup`
+
+Adaptador institucional conservado:
+
+`App\Importing\Personas\DatabasePersonImportReferenceLookup`
+
+El proveedor de Personas conserva la responsabilidad de composicion
+para esta dependencia. El proveedor principal mantiene sus registros
+geograficos y la proteccion existente de configuracion de sesion.
+
+Se conservaron los siguientes elementos:
+
+- Vinculacion transitoria del adaptador.
+- PersonQueryContract y su implementacion institucional.
+- PersonImportReferenceResolver.
+- MexicoGeographyLoader.
+- Configuracion de session.secure.
+- Registro existente de proveedores en bootstrap/providers.php.
+- Contratos publicos y consumidores existentes.
+- PermissionResolver y elegibilidad de acceso.
+
+### 5. Archivos del incremento
+
+Proveedor principal:
+
+`app/Providers/AppServiceProvider.php`
+
+SHA256: FF0F1DEB381F4F07B1AFEB85F94499D75968B6BC5D116DED039760B981A3078C
+
+Proveedor institucional de Personas:
+
+`app/Modules/Personas/Infrastructure/PersonasServiceProvider.php`
+
+SHA256: 8A1D4A4F8EF2B28A1037B3227DEB30716EE9D6CF1014D76C9C6DE0D501E61AB4
+
+Linea base Backend reducida:
+
+`tests/Architecture/backend-baseline.json`
+
+SHA256 local: 67347E7CFCA3B4CDC16B8EFAEC51771740D63ADD6A6FDDABE1D5C9C8CC0FFBA5
+
+SHA256 canonico LF: BDA8833508A3404ECB2C2245D0E7ECD85149D2577292AB423205D956A60955DD
+
+Expediente de delimitacion R03 conservado:
+
+`docs/institucional/DELIMITACION_DOMINIO_CICLOS_P07_R03.md`
+
+SHA256: 3357E1A5C159CEEE34C2D704FE78B3075FE7EAF94ED3446AB7CECB372CC712B1
+
+### 6. Retiro controlado de excepciones
+
+| Identificador | Lote | Regla | Ocurrencias | Estado |
+| --- | --- | --- | ---: | --- |
+| DEU-0264 | L02 | ARQ-01 | 1 | Retirada en A02 |
+| DEU-0925 | L10 | ARQ-02 | 2 | Retirada en A02 |
+| DEU-0926 | L10 | ARQ-02 | 3 | Retirada en A02 |
+
+Origen comun de las tres excepciones retiradas:
+
+`app/Providers/AppServiceProvider.php`
+
+Detalle de las dependencias acreditadas:
+
+- DEU-0264: CICLO:legacy-compartido->personas.
+- DEU-0925: contrato privado DatabasePersonImportReferenceLookup.
+- DEU-0926: contrato privado PersonImportReferenceLookup.
+
+La excepcion DEU-0906 permanece registrada y protegida.
+Su tratamiento requiere una intervencion independiente.
+
+El retiro de la dependencia directa hacia Personas no acredita
+la eliminacion de todos los ciclos intermodulares.
+La dependencia indirecta mediante Acceso queda pendiente.
+
+### 7. Conciliacion cuantitativa
+
+| Indicador | Antes A02 | Despues A02 | Reduccion |
+| --- | ---: | ---: | ---: |
+| Excepciones Backend | 764 | 761 | 3 |
+| Excepciones Frontend | 180 | 180 | 0 |
+| Excepciones globales | 944 | 941 | 3 |
+| Ocurrencias Backend | 1632 | 1626 | 6 |
+| Ocurrencias Frontend | 180 | 180 | 0 |
+| Ocurrencias globales | 1812 | 1806 | 6 |
+| Excepciones L02 | 51 | 50 | 1 |
+| Ocurrencias L02 | 62 | 61 | 1 |
+
+Reduccion complementaria L10:
+
+- Excepciones retiradas: 2.
+- Ocurrencias retiradas: 5.
+
+Reduccion acumulada desde el inventario inicial de P07:
+
+- Excepciones iniciales: 946.
+- Excepciones actuales: 941.
+- Excepciones retiradas acumuladas: 5.
+- Ocurrencias iniciales: 1814.
+- Ocurrencias actuales: 1806.
+- Ocurrencias retiradas acumuladas: 8.
+
+La etapa A03 es documental y su reduccion adicional es cero.
+
+### 8. Validaciones tecnicas acreditadas en A02
+
+- Sintaxis de candidatos conservada desde A01.
+- Contenedor Laravel real aislado aprobado.
+- Proveedor principal candidato resuelto.
+- Proveedor de Personas candidato resuelto.
+- Adaptador institucional resuelto.
+- Consumidor de referencias resuelto.
+- Contrato publico de Personas resuelto.
+- Composicion geografica conservada.
+- Vinculacion transitoria conservada.
+- Conexion diferida confirmada.
+- Consultas SQL ejecutadas: 0.
+- Infracciones arquitectonicas nuevas: 0.
+- Diferencias restantes del candidato: 0.
+- Excepciones ajenas modificadas: 0.
+- Metadatos originales de la linea base conservados.
+- Regeneracion automatica de linea base: no.
+- Archivos protegidos intactos en A02: 262.
+- Guardian G02 final A02 aprobado.
+
+La validacion corresponde a composicion aislada y arquitectura.
+El arranque integral y la validacion funcional operativa siguen pendientes.
+
+### 9. Controles documentales de A03
+
+- Guardian G02 inicial y previo a escritura.
+- Comprobacion de huellas de los cuatro avances anteriores.
+- Conservacion del contenido historico de CHECKPOINTS.md.
+- Conciliacion aritmetica del retiro acreditado.
+- Proteccion de fuentes, contratos y lineas base.
+- Proteccion de indices Git.
+- Frontend en modo de solo lectura.
+- Sin nuevas ejecuciones del inspector arquitectonico.
+- Sin repeticion de pruebas aprobadas.
+
+El resultado del Guardian G02 posterior a la escritura se registra
+en el dictamen de ejecucion de A03.
+
+### 10. Responsabilidades institucionales
+
+SIGA-C2 conserva la rectoria de la estructura principal,
+la composicion transversal y las decisiones arquitectonicas.
+
+SIGA-C1 conserva sus avances y recibira los cambios oficiales
+mediante GitHub conforme a la coordinacion institucional.
+
+Esta etapa no modifica los modulos academicos ni autoriza
+intervenciones en los consumidores asignados a SIGA-C1.
+
+### 11. Restricciones y recuperacion
+
+- No regenerar ni ampliar las lineas base.
+- No alterar los inspectores ni los workflows institucionales.
+- No retirar excepciones adicionales sin acreditacion individual.
+- No modificar contratos publicos, permisos o usuarios.
+- No ejecutar migraciones ni intervenir PostgreSQL.
+- No efectuar restauraciones destructivas ni sincronizacion automatica.
+
+Ante una incidencia se conservaran los avances locales y se
+conciliaran las huellas del incremento antes de intervenir.
+Una eventual reversion funcional requiere revision y autorizacion.
+
+### 12. Pendientes y continuidad
+
+- Publicacion controlada del incremento Backend.
+- Confirmacion del CI correspondiente al nuevo commit.
+- Validacion funcional integral de importacion de Personas.
+- Tratamiento de las 50 excepciones restantes de L02.
+- Tratamiento posterior de las dependencias pendientes en L10.
+- Coordinacion previa de los componentes academicos compartidos.
+- Equivalencia funcional entre SIGA-C2 y SIGA-C1.
+- Proteccion de main diferida por decision del titular.
+- MIG-08 y EF06-P11-R02 reservadas para P12.
+
+La consolidacion de este incremento no declara cerrado L02
+ni concluida la deuda arquitectonica global de SIGA.
+
+Fin del checkpoint P07-R03-A03.

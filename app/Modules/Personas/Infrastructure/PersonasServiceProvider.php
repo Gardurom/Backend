@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Modules\Personas\Infrastructure;
 
 use App\Modules\Personas\Application\PublicApi\PersonQueryContract;
+use App\Importing\Personas\DatabasePersonImportReferenceLookup;
+use App\Importing\Personas\PersonImportReferenceLookup;
+use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 
 final class PersonasServiceProvider extends ServiceProvider
@@ -14,6 +17,15 @@ final class PersonasServiceProvider extends ServiceProvider
         $this->app->bind(
             PersonQueryContract::class,
             EloquentPersonQuery::class
+        );
+
+        $this->app->bind(
+            PersonImportReferenceLookup::class,
+            static function (Application $app): PersonImportReferenceLookup {
+                return new DatabasePersonImportReferenceLookup(
+                    $app->make('db')->connection()
+                );
+            }
         );
     }
 }
