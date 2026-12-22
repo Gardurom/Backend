@@ -17,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withCommands([
         \App\Modules\Acceso\Presentation\Console\BootstrapAdminCommand::class,
+        \App\Modules\Acceso\Presentation\Console\VerificarUsuariosPrueba::class,
     ])
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();

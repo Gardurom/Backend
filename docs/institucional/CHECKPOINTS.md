@@ -2888,3 +2888,274 @@ El cierre integral de L02 y de la deuda arquitectonica global
 permanece pendiente.
 
 Fin del checkpoint P07-R03-A10.
+
+---
+
+## CID-SIGA-CONSOLIDACION-001-P07-R03-A15
+
+### Consolidaci?n documental de C04-02
+
+- Fecha institucional del incremento 2026-12-22.
+- Contrato vigente CID-SIGA v1.4.
+- Equipo rector SIGA-C2.
+- Repositorio Gardurom/Backend.
+- Lote L02. Dominio y ciclos de dependencia.
+- Subgrupo C04. Comandos institucionales.
+- Unidad C04-02. VerificarUsuariosPrueba.
+- Estado t?cnico aprobado en A13-R01 y A14.
+- Alcance de A15 exclusivamente documental.
+
+### 1. Antecedentes y trazabilidad
+
+La presente entrada consolida las evidencias t?cnicas del traslado
+del verificador de usuarios de prueba al m?dulo Acceso y del retiro
+controlado de las excepciones arquitect?nicas acreditadas.
+
+| Etapa | Resoluci?n |
+| --- | --- |
+| P07-R03-A11 | Publicaci?n anterior y CI aprobados |
+| P07-R03-A12 | Delimitaci?n de C04-02 aprobada |
+| P07-R03-A13 | Implementaci?n autorizada |
+| P07-R03-A13-R01 | Equivalencia e implementaci?n aprobadas |
+| P07-R03-A14 | Tres excepciones retiradas |
+| P07-R03-A15 | Consolidaci?n documental local |
+
+Referencias Git anteriores a la publicaci?n de C04-02.
+
+```text
+BACKEND=4bf5ebbc7714296aad78ccde828c719b0fdb1d5a
+FRONTEND=2fe0c9aa5cb785057a0dc269954150bccbf74223
+RAMA=main
+CI_ANTERIOR=51159416295
+CI_INCREMENTO_C04_02=PENDIENTE_PUBLICACION
+```
+
+### 2. Evidencia aprobada conservada
+
+Las siguientes huellas proceden de los dict?menes anteriores.
+
+```text
+SHA256_EVIDENCIA_A12=B152A212A7925E4C7DD77D2A98C7F0700E68E3153D0E201F1D83BB2FECF1C565
+SHA256_EVIDENCIA_A13_R01=1EA04FF8E561981E983DF21321A95A0740CBBD9A60182326E1A3763BA418CAB2
+SHA256_EVIDENCIA_A14=BD55994E599F0EE1106251C1F5E880C87981D4C86A460F323183EC3182252F26
+COMPROBACIONES_P06=117
+COMPROBACIONES_A06=39
+COMPROBACIONES_A07=50
+REPETICION_PRUEBAS_APROBADAS=NO
+```
+
+### 3. Implementaci?n modular
+
+El comando institucional conserva la firma siga:usuarios-prueba
+y la opci?n --verificar. La presentaci?n delega la consulta
+mediante un puerto interno de aplicaci?n del m?dulo Acceso.
+
+La soluci?n conserva el cat?logo institucional existente,
+la conexi?n diferida y las restricciones originales de destino.
+
+| Elemento | Responsabilidad |
+| --- | --- |
+| TestUserReadinessQuery | Puerto interno de consulta |
+| TestUserReadiness | Resultado inmutable |
+| PostgresTestUserReadinessQuery | Adaptador de lectura PostgreSQL |
+| VerificarUsuariosPrueba | Presentaci?n y contrato de consola |
+| AccesoServiceProvider | Vinculaci?n del puerto y adaptador |
+| bootstrap/app.php | Composici?n expl?cita de consola |
+
+Se conservaron las cuatro vinculaciones previas del proveedor
+y se incorpor? una vinculaci?n interna adicional.
+
+La composici?n contiene los comandos de C04-01 y C04-02.
+El registro de BootstrapAdminCommand permanece conservado.
+
+El cambio conserva el m?todo boot, las reglas de autorizaci?n,
+los contratos p?blicos transversales y el cat?logo existente.
+
+### 4. Rutas funcionales controladas
+
+| Operaci?n | Ruta |
+| --- | --- |
+| Retiro de ubicaci?n anterior | app/Console/Commands/VerificarUsuariosPrueba.php |
+| Puerto nuevo | app/Modules/Acceso/Application/Ports/TestUserReadinessQuery.php |
+| DTO nuevo | app/Modules/Acceso/Application/Data/TestUserReadiness.php |
+| Adaptador nuevo | app/Modules/Acceso/Infrastructure/PostgresTestUserReadinessQuery.php |
+| Comando modular nuevo | app/Modules/Acceso/Presentation/Console/VerificarUsuariosPrueba.php |
+| Composici?n de proveedor | app/Modules/Acceso/Infrastructure/AccesoServiceProvider.php |
+| Composici?n Laravel | bootstrap/app.php |
+| Reducci?n de l?nea base | tests/Architecture/backend-baseline.json |
+
+El incremento t?cnico comprende siete rutas funcionales
+y una ruta de l?nea base. A15 incorpora ?nicamente este checkpoint.
+
+### 5. Equivalencia y validaci?n t?cnica
+
+Evidencia acreditada en A13-R01.
+
+- Doce mensajes originales conservados.
+- Dos estados de cuenta conservados.
+- Firma, descripci?n y precondiciones conservadas.
+- Sintaxis de las seis fuentes candidatas aprobada.
+- Puerto interno y DTO inmutable aprobados.
+- Adaptador y resoluci?n de dependencias aprobados.
+- Registro Symfony y kernel aislado aprobados.
+- Composici?n conjunta de los dos comandos aprobada.
+- Registro ?nico del verificador confirmado.
+- Cero conexiones anticipadas al adaptador.
+- Cero infracciones arquitect?nicas nuevas.
+- Cero infracciones restantes en C04-02.
+- Cero diferencias frente a la l?nea base reducida.
+
+La cobertura corresponde a validaci?n est?tica y aislada.
+La ejecuci?n integral de Artisan y la consulta funcional real
+del adaptador permanecen pendientes de validaci?n espec?fica.
+
+### 6. Retiro de excepciones arquitect?nicas
+
+Retiro autorizado y ejecutado exclusivamente en A14.
+
+| Identificador | Lote | Regla | Ocurrencias | Resoluci?n |
+| --- | --- | --- | ---: | --- |
+| DEU-0229 | L02 | ARQ-01 | 1 | Retirada |
+| DEU-0882 | L10 | ARQ-01 | 1 | Retirada |
+| DEU-0911 | L10 | ARQ-02 | 3 | Retirada |
+
+Destinos originales de las excepciones retiradas.
+
+```text
+DEU-0229=CICLO:legacy-compartido->acceso
+DEU-0882=UBICACION_LEGACY
+DEU-0911=CONTRATO_PRIVADO:App\Actions\User\CatalogoUsuariosPrueba
+```
+
+- Reducci?n L02 de una excepci?n.
+- Reducci?n L10 de dos excepciones.
+- Tres excepciones retiradas en total.
+- Cinco ocurrencias retiradas en total.
+- Veintisiete l?neas retiradas de la l?nea base.
+- Ninguna excepci?n nueva incorporada.
+- Metadatos originales y source_files hist?ricos conservados.
+- L?nea base institucional reducida sin regeneraci?n.
+- Inspectores, pruebas y workflows conservados.
+
+A15 registra los retiros anteriores sin volver a ejecutarlos.
+
+### 7. Conciliaci?n de deuda arquitect?nica
+
+| Indicador | Antes | Despu?s | Reducci?n |
+| --- | ---: | ---: | ---: |
+| Excepciones Backend | 758 | 755 | 3 |
+| Ocurrencias Backend | 1622 | 1617 | 5 |
+| Excepciones Frontend | 180 | 180 | 0 |
+| Excepciones globales | 938 | 935 | 3 |
+| Ocurrencias globales | 1802 | 1797 | 5 |
+
+Conciliaci?n acumulada desde el inventario de referencia.
+
+| Indicador | Inicial | Vigente | Reducci?n acumulada |
+| --- | ---: | ---: | ---: |
+| Excepciones globales | 946 | 935 | 11 |
+| Ocurrencias globales | 1814 | 1797 | 17 |
+
+Las m?tricas Frontend proceden del dictamen previo conservado.
+C04-01 y C04-02 registran cero excepciones restantes.
+El cierre integral del lote L02 permanece pendiente.
+
+### 8. Huellas de integridad del incremento
+
+Huellas SHA-256 de los archivos locales acreditados en A14.
+
+```text
+ARCHIVO=app/Modules/Acceso/Application/Ports/TestUserReadinessQuery.php
+SHA256=BA2A2CBC986306FEE8B681CB257E3DE655796C8680FB43146FC216E4FC91A2B4
+ARCHIVO=app/Modules/Acceso/Application/Data/TestUserReadiness.php
+SHA256=A2B9699C9B09260617B24FCB5C10FC73964AD7A849EA20B844544D9DD3CA0566
+ARCHIVO=app/Modules/Acceso/Infrastructure/PostgresTestUserReadinessQuery.php
+SHA256=6FA42DDB9C044106B18ECD77DB641B94DE67E224731538B11B65484CC8B88BE9
+ARCHIVO=app/Modules/Acceso/Presentation/Console/VerificarUsuariosPrueba.php
+SHA256=F3CBEEF8DD5BFDEFF42C7150D0DB80488BAD42AD9B2304E2022B6ECA07FA56B0
+ARCHIVO=app/Modules/Acceso/Infrastructure/AccesoServiceProvider.php
+SHA256=962842F984B90F6E7341C790B74DDDD039CA80BC635EAE0E1472168F8A5DB0D4
+ARCHIVO=bootstrap/app.php
+SHA256=D6D2E4F7AD0E454629F6579AFB08F947AF0616DDE258CC66C6912377E50FCD7B
+ARCHIVO=tests/Architecture/backend-baseline.json
+SHA256=F6427A5379C2F0EDBC92489D431BB50263BE1C62CD7236A3ACB62C2B434E9DF4
+SHA256_BASE_ANTERIOR=3CB2F81213E70C195E6D9E8501B228BD444CBA61274B53D3B98E973F7FB92529
+SHA256_BASE_CANONICA_LF=5BB81E484C1720BBEBA9BF3B9856DA80B398FBCBAC1B0D0EA4DA655BF26C7D8F
+```
+
+Las huellas de los archivos locales permiten comprobar el
+incremento antes de una publicaci?n posterior. La huella
+can?nica identifica la l?nea base normalizada a LF.
+
+### 9. Protecciones institucionales conservadas
+
+- Acci?n BootstrapAdmin y comando C04-01.
+- Cat?logo institucional de usuarios de prueba.
+- Contratos p?blicos y proveedores ajenos al incremento.
+- PermissionResolver y precedencia DENY.
+- Modelos, m?dulos acad?micos y migraciones.
+- Plan maestro y contrato CID-SIGA v1.4.
+- Pruebas existentes, inspectores y workflows.
+- Repositorio Frontend y avances de SIGA-C1.
+
+El alcance documental excluye cambios de usuarios, perfiles,
+roles, permisos, credenciales y registros acad?micos.
+
+### 10. Responsabilidades institucionales
+
+SIGA-C2 conserva la rector?a de la estructura principal,
+la composici?n institucional y la reducci?n arquitect?nica.
+
+SIGA-C1 conserva sus avances y recibir? el incremento mediante
+GitHub despu?s de la publicaci?n y confirmaci?n del CI.
+
+La equivalencia funcional de ambos equipos sigue pendiente
+de acreditaci?n posterior.
+
+### 11. Procedimiento de continuidad y recuperaci?n
+
+Ante una diferencia de integridad se debe detener la operaci?n,
+conservar los cambios locales y conciliar las rutas autorizadas
+con las huellas institucionales de este checkpoint.
+
+La reversi?n del incremento requiere revisi?n expresa de la
+composici?n de consola, el proveedor, el comando anterior y las
+excepciones correspondientes. Se conserva el historial Git.
+
+No se autoriza regenerar l?neas base ni restaurar excepciones
+autom?ticamente mediante esta entrada documental.
+
+### 12. Pendientes y alcance de cierre
+
+- Publicaci?n controlada de las nueve rutas Backend.
+- Confirmaci?n del CI correspondiente al nuevo commit.
+- Descubrimiento integral de Artisan.
+- Validaci?n funcional real del verificador.
+- Revisi?n del control adicional del puerto PostgreSQL.
+- Conciliaci?n de los ciclos restantes de L02.
+- Equivalencia institucional entre SIGA-C2 y SIGA-C1.
+- MIG-08 y EF-06-P11-R02 reservados para P12.
+
+La protecci?n de main contin?a diferida por decisi?n del titular.
+
+### 13. Dictamen documental
+
+```text
+C04_01=CONSERVADO
+C04_02=IMPLEMENTADO_Y_CONCILIADO
+P07_R03_A13_R01=APROBADO_TECNICAMENTE
+P07_R03_A14=APROBADO_TECNICAMENTE
+EXCEPCIONES_RETIRADAS_A14=3
+OCURRENCIAS_RETIRADAS_A14=5
+EXCEPCIONES_RETIRADAS_A15=0
+EXCEPCIONES_BACKEND=755
+EXCEPCIONES_FRONTEND=180
+EXCEPCIONES_GLOBALES=935
+OCURRENCIAS_GLOBALES=1797
+PUBLICACION=PENDIENTE
+CI_INCREMENTO=PENDIENTE
+VALIDACION_FUNCIONAL_REAL=PENDIENTE
+CIERRE_TOTAL_L02=PENDIENTE
+EQUIVALENCIA_C1_C2=PENDIENTE
+CIERRE_GLOBAL_SIGA=PENDIENTE
+```

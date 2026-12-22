@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Acceso\Infrastructure;
 
 use App\Models\User;
+use App\Modules\Acceso\Application\Ports\TestUserReadinessQuery;
 use App\Modules\Acceso\Application\PublicApi\IdentityContract;
 use App\Modules\Acceso\Application\PublicApi\AuthenticationContract;
 use App\Modules\Acceso\Application\PublicApi\UserQueryContract;
@@ -35,6 +36,11 @@ final class AccesoServiceProvider extends ServiceProvider
         $this->app->bind(
             UserAccountQueryContract::class,
             EloquentUserAccountQuery::class
+        );
+
+        $this->app->bind(
+            TestUserReadinessQuery::class,
+            PostgresTestUserReadinessQuery::class
         );
     }
 
