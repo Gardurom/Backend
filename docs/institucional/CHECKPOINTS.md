@@ -3159,3 +3159,376 @@ CIERRE_TOTAL_L02=PENDIENTE
 EQUIVALENCIA_C1_C2=PENDIENTE
 CIERRE_GLOBAL_SIGA=PENDIENTE
 ```
+
+## CID-SIGA-CONSOLIDACION-001-P07-R03-A24
+
+### 1. Identificacion institucional
+
+- Fecha de formalizacion: 2026-12-22 22:51:35 America/Mexico_City.
+- Contrato vigente: CID-SIGA v1.4.
+- Equipo rector: SIGA-C2.
+- Repositorio: Gardurom/Backend.
+- Rama de referencia: main.
+- Etapa: P07, reduccion de deuda arquitectonica.
+- Alcance: discriminacion de declaraciones de namespace.
+- Estado: implementacion y conciliacion local.
+
+### 2. Antecedentes y finalidad
+
+La revision de C01 identifico declaraciones de namespace
+que el inspector contabilizaba como dependencias arquitectonicas.
+La delimitacion posterior acredito el impacto transversal
+en 95 archivos y nueve lotes del plan institucional.
+
+El incremento corrige la clasificacion de esas declaraciones
+y conserva las referencias funcionales existentes.
+La reduccion corresponde a falsos positivos acreditados.
+
+### 3. Referencias de origen
+
+```text
+BACKEND_HEAD=e28ab561370c8aa2532aa7b05a75e6f642e670af
+FRONTEND_HEAD=2fe0c9aa5cb785057a0dc269954150bccbf74223
+INSPECTOR_BLOB_ANTERIOR=bae9b1c292d90c40fb7bd1cf7e78f7211e7019a1
+BASELINE_BLOB_ANTERIOR=fd7474b7e1d97943030201f6a956e3bcaf21b4b8
+PLAN_HISTORICO_BLOB=6649a68b5464d38366e7d3ee81dc95b38820b9ca
+DELIMITACION_BLOB=3d8840f7a4b9b3eb3fa5ea9cb01ce8cce79bcfb6
+CHECKPOINT_BLOB_ANTERIOR=b3ccf1f3b0f86bba4e68329c030ba8322f297286
+CI_ANTERIOR=51183606374
+CI_INCREMENTO=PENDIENTE_PUBLICACION
+```
+
+### 4. Secuencia de evidencia
+
+| Etapa | Alcance | Estado |
+|---|---|---|
+| A19 | Discriminacion AST de C01-01 | Aprobada |
+| A20 | Impacto transversal del namespace | Aprobada |
+| A21 | Validacion aislada del inspector | Aprobada |
+| A22 | Implementacion local del inspector | Aprobada |
+| A23 | Retiro controlado de 102 excepciones | Implementado |
+| A23-R01 | Conciliacion de diferencias Git | Aprobada |
+| A24 | Consolidacion documental | Local |
+
+### 5. Correccion del inspector
+
+Archivo intervenido:
+
+`tests/Architecture/BackendArchitectureInspector.php`
+
+El metodo inspect identifica los nodos que representan
+el nombre de una declaracion Namespace_ despues de NameResolver.
+La exclusion se realiza mediante la identidad de cada nodo
+con spl_object_id y mantiene las referencias homonimas reales.
+
+Se conserva la deteccion institucional de:
+
+- Ubicaciones heredadas.
+- Namespaces incompatibles.
+- Dependencias entre modulos.
+- Referencias de clases e importaciones agrupadas.
+- Contratos privados y publicos.
+- Dependencias prohibidas entre capas.
+- Dependencias de framework en dominio.
+- Persistencia directa en presentacion.
+- Ciclos directos y transitivos reales.
+- Multiplicidad de referencias funcionales.
+
+### 6. Validacion aislada conservada
+
+```text
+COMPROBACIONES_A19=60
+COMPROBACIONES_A20=27
+CONTROLES_SINTETICOS_A21=26
+CONTROLES_ADICIONALES_A21=37
+TOTAL_COMPROBACIONES_A21=63
+FUENTES_PHP_CUBIERTAS_A21=235
+ARCHIVOS_CON_IMPACTO=95
+EXCEPCIONES_COMPLETAS_ACREDITADAS=102
+EXCEPCIONES_PARCIALES=0
+INFRACCIONES_NUEVAS_A21=0
+RETIROS_AJENOS_A21=0
+DIFERENCIAS_BASE_VIRTUAL_A21=0
+```
+
+### 7. Conciliacion de la linea base
+
+Archivo intervenido:
+
+`tests/Architecture/backend-baseline.json`
+
+Se retiraron exclusivamente los bloques acreditados.
+Se conservaron el orden, los metadatos, las cantidades
+restantes y el inventario historico source_files.
+La regeneracion automatica permanece desactivada.
+
+| Indicador | Antes | Despues | Reduccion |
+|---|---:|---:|---:|
+| Excepciones Backend | 755 | 653 | 102 |
+| Ocurrencias Backend | 1617 | 1515 | 102 |
+| Excepciones Frontend | 180 | 180 | 0 |
+| Ocurrencias Frontend | 180 | 180 | 0 |
+| Excepciones globales | 935 | 833 | 102 |
+| Ocurrencias globales | 1797 | 1695 | 102 |
+
+### 8. Distribucion de retiros por regla
+
+| Regla | Excepciones retiradas | Ocurrencias |
+|---|---:|---:|
+| ARQ-01 | 7 | 7 |
+| ARQ-02 | 95 | 95 |
+| ARQ-03 | 0 | 0 |
+| ARQ-04 | 0 | 0 |
+| Total | 102 | 102 |
+
+### 9. Distribucion de retiros por lote
+
+| Lote | Excepciones | Ocurrencias |
+|---|---:|---:|
+| L01 | 17 | 17 |
+| L02 | 7 | 7 |
+| L04 | 9 | 9 |
+| L05 | 24 | 24 |
+| L06 | 3 | 3 |
+| L07 | 23 | 23 |
+| L08 | 9 | 9 |
+| L09 | 5 | 5 |
+| L10 | 5 | 5 |
+| Total | 102 | 102 |
+
+### 10. Relacion individual de excepciones retiradas
+
+Los identificadores conservan la numeracion del plan P07.
+
+| ID | Lote | Regla | Fuente | Destino | Cantidad |
+|---|---|---|---|---|---:|
+| DEU-0046 | L01 | ARQ-02 | `app/Access/ChangeUserAccess.php` | `CONTRATO_PRIVADO:App\Access` | 1 |
+| DEU-0059 | L01 | ARQ-02 | `app/Actions/User/IssueInitialCadetPassword.php` | `CONTRATO_PRIVADO:App\Actions\User` | 1 |
+| DEU-0084 | L01 | ARQ-02 | `app/Http/Controllers/Api/AdminUserProfileController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0089 | L01 | ARQ-02 | `app/Http/Controllers/Api/BulkUserRoleController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0093 | L01 | ARQ-02 | `app/Http/Controllers/Api/BulkUserRoleRemovalController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0096 | L01 | ARQ-02 | `app/Http/Controllers/Api/RolePermissionBatchController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0098 | L01 | ARQ-02 | `app/Http/Controllers/Api/RolePermissionEffectController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0100 | L01 | ARQ-02 | `app/Http/Controllers/Api/UserAccessController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0104 | L01 | ARQ-02 | `app/Http/Controllers/Api/UserAccessRestrictionsController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0109 | L01 | ARQ-02 | `app/Http/Controllers/Api/UserController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0113 | L01 | ARQ-02 | `app/Http/Controllers/Api/UserProfileController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0117 | L01 | ARQ-02 | `app/Http/Controllers/Api/UserQrController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0121 | L01 | ARQ-02 | `app/Http/Controllers/Api/UserRoleController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0126 | L01 | ARQ-02 | `app/Http/Middleware/EnsurePermission.php` | `CONTRATO_PRIVADO:App\Http\Middleware` | 1 |
+| DEU-0127 | L01 | ARQ-02 | `app/Http/Middleware/EnsureRecentReauthentication.php` | `CONTRATO_PRIVADO:App\Http\Middleware` | 1 |
+| DEU-0128 | L01 | ARQ-02 | `app/Models/Permission.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0130 | L01 | ARQ-02 | `app/Models/User.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0250 | L02 | ARQ-01 | `app/Http/Middleware/EnsurePermission.php` | `CICLO:acceso->legacy-compartido` | 1 |
+| DEU-0251 | L02 | ARQ-01 | `app/Http/Middleware/EnsureRecentReauthentication.php` | `CICLO:acceso->legacy-compartido` | 1 |
+| DEU-0255 | L02 | ARQ-01 | `app/Models/ImportBatch.php` | `CICLO:importacion->legacy-compartido` | 1 |
+| DEU-0256 | L02 | ARQ-01 | `app/Models/ImportRow.php` | `CICLO:importacion->legacy-compartido` | 1 |
+| DEU-0257 | L02 | ARQ-01 | `app/Models/Permission.php` | `CICLO:acceso->legacy-compartido` | 1 |
+| DEU-0259 | L02 | ARQ-01 | `app/Models/Person.php` | `CICLO:personas->legacy-compartido` | 1 |
+| DEU-0261 | L02 | ARQ-01 | `app/Models/Role.php` | `CICLO:acceso->legacy-compartido` | 1 |
+| DEU-0305 | L04 | ARQ-02 | `app/Http/Controllers/Api/TeacherEvaluationQuestionnaireController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0307 | L04 | ARQ-02 | `app/Models/AcademicCohort.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0308 | L04 | ARQ-02 | `app/Models/AcademicCohortSiteHistory.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0309 | L04 | ARQ-02 | `app/Models/AcademicGroup.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0310 | L04 | ARQ-02 | `app/Models/AcademicGroupSiteHistory.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0311 | L04 | ARQ-02 | `app/Models/AcademicParticipant.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0313 | L04 | ARQ-02 | `app/Models/AcademicProgram.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0314 | L04 | ARQ-02 | `app/Models/AcademicSite.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0315 | L04 | ARQ-02 | `app/Models/AcademicTrainer.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0384 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicBulkCatalogPreviewController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0388 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicCadetContextController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0392 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicCadetDirectoryController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0397 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicCadetLifecycleController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0400 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicCadetTeacherEvaluationSubmissionController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0402 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicCadetTeacherEvaluationsController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0404 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicClassScheduleAuthorizationController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0405 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicClassScheduleController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0407 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicClassScheduleExportController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0408 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicIncorporationPrecheckController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0419 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicIndividualCadetController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0423 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicOrganizationController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0425 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicOrganizationRegistrationController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0427 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicRegistryController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0434 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicRosterValidationController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0438 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicScheduleSubjectCodeController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0440 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicSiteAssignmentController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0442 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicSitesGroupsRegistrationController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0445 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicTeacherEvaluationAdministrationController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0447 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicTeacherEvaluationAuthorizationController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0449 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicTeacherEvaluationCancellationController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0451 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicTeacherEvaluationCompletionController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0453 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicTeacherEvaluationEditController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0455 | L05 | ARQ-02 | `app/Http/Controllers/Api/AcademicTeacherEvaluationReadinessController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0604 | L06 | ARQ-02 | `app/Http/Controllers/Api/PersonController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0608 | L06 | ARQ-02 | `app/Http/Controllers/Api/PersonImportController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0619 | L06 | ARQ-02 | `app/Models/Person.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0666 | L07 | ARQ-02 | `app/Authorization/WorkforceMonitoringDeviceIdentityService.php` | `CONTRATO_PRIVADO:App\Authorization` | 1 |
+| DEU-0667 | L07 | ARQ-02 | `app/Authorization/WorkforceMonitoringDeviceProof.php` | `CONTRATO_PRIVADO:App\Authorization` | 1 |
+| DEU-0669 | L07 | ARQ-02 | `app/Http/Controllers/Api/WorkforceAssignmentController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0673 | L07 | ARQ-02 | `app/Http/Controllers/Api/WorkforceGeofenceController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0677 | L07 | ARQ-02 | `app/Http/Controllers/Api/WorkforceMemberController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0681 | L07 | ARQ-02 | `app/Http/Controllers/Api/WorkforceMonitoringController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0685 | L07 | ARQ-02 | `app/Http/Controllers/Api/WorkforceRouteCheckpointController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0689 | L07 | ARQ-02 | `app/Http/Controllers/Api/WorkforceRouteController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0692 | L07 | ARQ-02 | `app/Models/WorkforceAssignment.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0693 | L07 | ARQ-02 | `app/Models/WorkforceGeofence.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0694 | L07 | ARQ-02 | `app/Models/WorkforceGeofenceVersion.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0695 | L07 | ARQ-02 | `app/Models/WorkforceMember.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0698 | L07 | ARQ-02 | `app/Models/WorkforceMonitoringAccessGrant.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0699 | L07 | ARQ-02 | `app/Models/WorkforceMonitoringAccessRevocation.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0700 | L07 | ARQ-02 | `app/Models/WorkforceMonitoringAsset.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0701 | L07 | ARQ-02 | `app/Models/WorkforceMonitoringAuthorization.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0702 | L07 | ARQ-02 | `app/Models/WorkforceMonitoringDevice.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0703 | L07 | ARQ-02 | `app/Models/WorkforceMonitoringObservation.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0704 | L07 | ARQ-02 | `app/Models/WorkforceMonitoringRevocation.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0705 | L07 | ARQ-02 | `app/Models/WorkforceRoute.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0706 | L07 | ARQ-02 | `app/Models/WorkforceRouteCheckpointPlan.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0707 | L07 | ARQ-02 | `app/Models/WorkforceRouteVersion.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0708 | L07 | ARQ-02 | `app/Models/WorkforceUnit.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0800 | L08 | ARQ-02 | `app/Http/Controllers/Api/EventManagementController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0802 | L08 | ARQ-02 | `app/Http/Controllers/Api/EventRegistrationController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0804 | L08 | ARQ-02 | `app/Http/Controllers/Api/EventRegistrationQrController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0806 | L08 | ARQ-02 | `app/Http/Controllers/Api/InitialCadetCredentialController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0810 | L08 | ARQ-02 | `app/Http/Controllers/Api/InstitutionalCredentialManagementController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0814 | L08 | ARQ-02 | `app/Http/Controllers/Api/InstitutionalCredentialQrValidationController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0819 | L08 | ARQ-02 | `app/Http/Controllers/Api/PersonCredentialQrController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0822 | L08 | ARQ-02 | `app/Models/InstitutionalCredential.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0824 | L08 | ARQ-02 | `app/Models/InstitutionalCredentialEvent.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0850 | L09 | ARQ-02 | `app/Actions/InstitutionalAssistantConversation.php` | `CONTRATO_PRIVADO:App\Actions` | 1 |
+| DEU-0851 | L09 | ARQ-02 | `app/Actions/InstitutionalAssistantInterpreter.php` | `CONTRATO_PRIVADO:App\Actions` | 1 |
+| DEU-0852 | L09 | ARQ-02 | `app/Actions/InstitutionalAssistantLocalClassifier.php` | `CONTRATO_PRIVADO:App\Actions` | 1 |
+| DEU-0857 | L09 | ARQ-02 | `app/Actions/InstitutionalAssistantTasks.php` | `CONTRATO_PRIVADO:App\Actions` | 1 |
+| DEU-0865 | L09 | ARQ-02 | `app/Http/Controllers/Api/InstitutionalAssistantController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0912 | L10 | ARQ-02 | `app/Http/Controllers/Api/CreateRoleController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0914 | L10 | ARQ-02 | `app/Http/Controllers/Api/RoleController.php` | `CONTRATO_PRIVADO:App\Http\Controllers\Api` | 1 |
+| DEU-0921 | L10 | ARQ-02 | `app/Models/ImportBatch.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0923 | L10 | ARQ-02 | `app/Models/ImportRow.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+| DEU-0924 | L10 | ARQ-02 | `app/Models/Role.php` | `CONTRATO_PRIVADO:App\Models` | 1 |
+
+### 11. Dependencias funcionales preservadas
+
+Las siguientes referencias permanecen vigentes
+conforme a la discriminacion y validacion aprobadas.
+
+- DEU-0254, relacion funcional ImportBatch.
+- DEU-0258, relacion funcional Person.
+- DEU-0260, relacion funcional Profile.
+- DEU-0262, dependencia funcional residual de User.
+- DEU-0263, relacion funcional User.
+
+Las relaciones Eloquent y los contratos existentes
+permanecen sin modificaciones funcionales.
+
+### 12. Conciliacion tecnica de Git
+
+La comprobacion inicial de numstat requirio revision
+por la alineacion de bloques JSON con contenido repetido.
+La conciliacion utilizo el algoritmo minimal de Git
+y la comparacion de huellas canonicas del contenido.
+
+```text
+BLOQUES_RETIRADOS=102
+LINEAS_POR_BLOQUE=9
+DIFF_MINIMAL_AGREGADAS=0
+DIFF_MINIMAL_ELIMINADAS=918
+RETIRO_REEJECUTADO=NO
+REGENERACION_LINEA_BASE=NO
+AMPLIACION_EXCEPCIONES=NO
+METADATOS_HISTORICOS=CONSERVADOS
+```
+
+### 13. Huellas de continuidad
+
+```text
+SHA256_EVIDENCIA_A19=E386B5F1679BD8073511672DD631DEB716C38C96AB57EA95AB3E0F2125E31CE8
+SHA256_EVIDENCIA_A20=CA04FA63507C1FC74BE91909B8CEC5034AA20EBB6B355315B7579DCECE7D50E9
+SHA256_EVIDENCIA_A21=7218E45AB006379EF672A7F2894B34887A1F31465BF6D7233B7D817F66E7A0FD
+SHA256_EVIDENCIA_A22=24DE3ECBB2D942D8C628B12118B7F48D1E9E5F24CC99F35AC64DE32282C40A5E
+SHA256_EVIDENCIA_A23_R01=7D4CB974C97B13D499A2F775DCCD7D00E376077834D6C89F187114D1DAF1B8E3
+SHA256_INSPECTOR_ORIGINAL=84545F497DC0A8FBDE6B35A0B9F77D343C4B5DE3287ACF3D26A51F72F93526BB
+SHA256_INSPECTOR_IMPLEMENTADO=C341F12C5402207E91494F42A6B1F3AEBF79272FC84A7F0E945232342ADCBBE4
+SHA256_BASE_ORIGINAL=F6427A5379C2F0EDBC92489D431BB50263BE1C62CD7236A3ACB62C2B434E9DF4
+SHA256_BASE_ORIGINAL_LF=5BB81E484C1720BBEBA9BF3B9856DA80B398FBCBAC1B0D0EA4DA655BF26C7D8F
+SHA256_BASE_REDUCIDA=506312E02D2C7F74B40CC8ABB1991AB3308799A8165CFBA1625CAC70C5AA2B84
+SHA256_BASE_REDUCIDA_LF=B3D7047CBB7FC4599A2284B861FD25136CE954B2951D9073AC270AD2E067AA4B
+SHA256_BASE_FRONTEND=26E4E048F3E5AAD5AE38B960B26BE7891C1129E71CB9F8012930744FF5960A00
+SHA256_LISTA_EXCLUSIVA_102=A643BEEA3CD72120C39AE0DE05E7935BD428E89D48E5B6A250B8BCD9A076002E
+SHA256_RESULTADO_APROBADO_A21=CF93F97DFA408E7788DA855D3459A8D6EDB87AB2F15A6FE2D26235ED01E1EC56
+SHA256_SOURCE_FILES_HISTORICO=05D84C429E760D766B97F9AAAFA7D0776B16F0F382CD489514B1B24147CA9E47
+SHA256_METADATOS_HISTORICOS=46DFD0CC4E45B17FE79DA4B0F1E0DB13A36994BDEE2EB2757C6AA9EA330D7FD8
+SHA256_CHECKPOINT_ANTERIOR=0FA10BAA32AEDDC540444385DE693C2971380610FAE8BE8119D3F715422B122A
+```
+
+### 14. Reduccion arquitectonica acumulada
+
+| Indicador | Inicial | Local actual | Reduccion |
+|---|---:|---:|---:|
+| Excepciones | 946 | 833 | 113 |
+| Ocurrencias | 1814 | 1695 | 119 |
+
+Reduccion acumulada de excepciones: 11.95 %.
+Reduccion acumulada de ocurrencias: 6.56 %.
+
+Estas cifras corresponden a la deuda registrada.
+El avance funcional global requiere una medicion separada.
+
+### 15. Protecciones institucionales
+
+- Contrato CID-SIGA v1.4 conservado.
+- Plan maestro y plan historico conservados.
+- Inspectores ajenos y workflows conservados.
+- Pruebas existentes conservadas.
+- Contratos publicos y proveedores conservados.
+- Modelos y relaciones existentes conservados.
+- Permisos, roles y precedencia DENY conservados.
+- Base de datos y migraciones sin intervencion.
+- Frontend sin cambios.
+- SIGA-C1 sin intervencion directa.
+
+### 16. Responsabilidades de coordinacion
+
+SIGA-C2 conserva la rector?a del desarrollo, la arquitectura,
+los acuerdos institucionales y la publicacion controlada.
+
+SIGA-C1 mantiene sus avances y recibe los cambios oficiales
+mediante GitHub conforme al contrato vigente.
+La equivalencia funcional entre equipos permanece pendiente.
+
+### 17. Recuperacion y continuidad
+
+Ante una discrepancia se conservaran los cambios locales
+y se conciliaran las huellas de origen y destino.
+Cualquier reversion del incremento debera considerar
+conjuntamente el inspector y su linea base correspondiente.
+Se requiere autorizacion antes de una reversion permanente.
+
+### 18. Pendientes
+
+- Publicacion controlada del incremento Backend.
+- Confirmacion del CI correspondiente al nuevo commit.
+- Continuidad de las dependencias funcionales de C01.
+- Cierre de los ciclos restantes de L02.
+- Validacion funcional integral.
+- Equivalencia institucional SIGA-C1 y SIGA-C2.
+- MIG-08 y EF-06 reservados para P12.
+- Proteccion de main diferida por decision del titular.
+
+### 19. Dictamen documental
+
+```text
+P07_R03_A21=APROBADO_EN_AISLAMIENTO
+P07_R03_A22=IMPLEMENTADO_LOCALMENTE
+P07_R03_A23_R01=RETIRO_CONCILIADO
+EXCEPCIONES_RETIRADAS=102
+OCURRENCIAS_RETIRADAS=102
+EXCEPCIONES_BACKEND=653
+EXCEPCIONES_FRONTEND=180
+EXCEPCIONES_GLOBALES_LOCALES=833
+OCURRENCIAS_GLOBALES_LOCALES=1695
+PUBLICACION=PENDIENTE
+CI_INCREMENTO=PENDIENTE
+CIERRE_TOTAL_C01=PENDIENTE
+CIERRE_TOTAL_L02=PENDIENTE
+EQUIVALENCIA_C1_C2=PENDIENTE
+CIERRE_GLOBAL_SIGA=PENDIENTE
+```

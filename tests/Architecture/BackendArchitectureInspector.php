@@ -326,11 +326,27 @@ final class BackendArchitectureInspector
             }
 
             $names = [];
+            $namespaceDeclarations = [];
+
+            foreach ($finder->findInstanceOf(
+                $nodes,
+                Node\Stmt\Namespace_::class
+            ) as $declaration) {
+                if ($declaration->name !== null) {
+                    $namespaceDeclarations[
+                        spl_object_id($declaration->name)
+                    ] = true;
+                }
+            }
 
             foreach ($finder->findInstanceOf(
                 $nodes,
                 Node\Name::class
             ) as $name) {
+                if (isset($namespaceDeclarations[spl_object_id($name)])) {
+                    continue;
+                }
+
                 $names[] = ltrim($name->toString(), '\\');
             }
 
