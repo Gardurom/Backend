@@ -19,6 +19,11 @@ final class AccesoServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(
+            \App\Modules\Acceso\Application\Ports\UserDirectoryQuery::class,
+            EloquentUserDirectoryQuery::class
+        );
+
+        $this->app->bind(
             \App\Modules\AltaCuenta\Application\PublicApi\AccountCreationAuthorization::class,
             AccountCreationAccessPolicy::class
         );
