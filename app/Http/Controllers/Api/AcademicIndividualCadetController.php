@@ -9,6 +9,7 @@ use App\Actions\Academic\ResolveCadetIncorporationIdentities;
 use App\Actions\Persona\RegisterPerson;
 use App\Actions\Persona\UpdatePerson;
 use App\Actions\User\CreateUser;
+use App\Modules\AltaCuenta\Application\PublicApi\AcademicAccountCreationScope;
 use App\Actions\User\ManageUserProfiles;
 use App\Authorization\PermissionResolver;
 use App\Http\Controllers\Controller;
@@ -470,13 +471,25 @@ final class AcademicIndividualCadetController extends Controller
             $userCreated = false;
 
             if ($userId === null) {
-                $newUser = app(CreateUser::class)
-                    ->execute(
-                        (string) $personId,
-                        (string) $resolved['email'],
-                        bin2hex(random_bytes(32)),
-                        (int) $actor->getKey()
-                    );
+                $accountScope = AcademicAccountCreationScope::fromConfirmation(
+                    request(),
+                    'INDIVIDUAL',
+                    (int) $actor->getKey(),
+                    (string) $cohortId,
+                    $incorporations
+                );
+
+                $newUser = $accountScope->run(
+                    (string) $personId,
+                    (string) $groupId,
+                    static fn () => app(CreateUser::class)
+                        ->execute(
+                            (string) $personId,
+                            (string) $resolved['email'],
+                            bin2hex(random_bytes(32)),
+                            (int) $actor->getKey()
+                        )
+                );
 
                 if ($newUser->access_status !== 'PENDIENTE') {
                     throw new \RuntimeException(

@@ -3532,3 +3532,153 @@ CIERRE_TOTAL_L02=PENDIENTE
 EQUIVALENCIA_C1_C2=PENDIENTE
 CIERRE_GLOBAL_SIGA=PENDIENTE
 ```
+
+
+## CID-SIGA-CONSOLIDACION-001-P07-R03-A39
+
+- Fecha local 2026-12-23 01:31:25 -06:00
+- Equipo rector SIGA-C2.
+- Contrato CID-SIGA v1.4.
+- Referencia Backend f33eb0514730a4aeb18ae1cf17001724224d3b8f
+- Referencia Frontend 2fe0c9aa5cb785057a0dc269954150bccbf74223
+- Alternativa ALT-05-01 CreateUser.
+- Politica de composicion POL-04.
+- Seis resoluciones autorizadas por el titular en el chat.
+
+### Implementacion
+
+Se establece el limite transversal AltaCuenta.
+Personas proporciona una lectura especializada de cinco campos.
+Acceso resuelve la autorizacion en cada invocacion.
+CreateUser conserva su firma publica, transaccion, retorno y auditoria.
+Se exige correspondencia del operador y de la sesion institucional.
+Se conserva la precedencia de DENY sobre personas.ver.
+El actor nulo carece de autoridad productiva por defecto.
+Las previsualizaciones no autorizan altas.
+La activacion individual conserva los permisos adicionales.
+
+### Compatibilidad
+
+Se adaptan cinco construcciones del archivo CreateUserActionTest.
+Se conservan las siete invocaciones y las aserciones existentes.
+La composicion de prueba queda restringida al entorno aislado.
+FunctionalExecutionGuard permanece protegido.
+
+### Evidencia del incremento
+
+Composicion de dependencias verificada mediante Laravel Container.
+Denegacion comprobada ante actor nulo, invalido y sin sesion.
+Inspector institucional aplicado al candidato nuevo.
+Diferencias respecto a la base reducida 0.
+
+### Retiro acreditado
+
+| Identificador | Regla | Ocurrencias |
+| --- | --- | ---: |
+| DEU-0224 | ARQ-01 | 1 |
+| DEU-0055 | ARQ-02 | 2 |
+| DEU-0057 | ARQ-02 | 2 |
+
+Excepciones Backend de 653 a 650.
+Ocurrencias Backend de 1515 a 1510.
+Frontend conserva 180 excepciones y 180 ocurrencias segun evidencia previa.
+Excepciones globales locales de 833 a 830.
+Ocurrencias globales locales de 1695 a 1690.
+Se conservan las excepciones restantes de CreateUser.
+DEU-0244 y DEU-0263 permanecen fuera del incremento.
+
+### Trazabilidad
+
+Evidencia previa A38
+439AE4F6B01F0B055E1CB8039D636CB4EFBA15DF03B8089EACAA5FFE5EC8EBEA
+
+SHA256 del manifiesto del incremento
+BF926FF894B73F8E1FC96414C3672E92C3BA49BAB1C3BF9D0FAFD70398E79D12
+
+- `app/Actions/User/CreateUser.php` SHA256 `474BCF988D5157589AAD6973B03229B578E413620A8988A9F8515A542112222E`
+- `app/Modules/Acceso/Infrastructure/AccesoServiceProvider.php` SHA256 `6F087325393635F505C546C7B8FE29A74A871285AB3EDB6B5320B08FF5941E9E`
+- `app/Modules/Acceso/Infrastructure/AccountCreationAccessPolicy.php` SHA256 `7F4B0327D4C60DEC54EBD0A02BFB74DB89655FBCC191CECD2857E3CE41A8BAC2`
+- `app/Modules/AltaCuenta/Application/PublicApi/AccountCreationAuthorization.php` SHA256 `5B3E8F3A1341561BBD365BC3C82909323F8EE21C4C10E53CE8ED081B7E4A68DD`
+- `app/Modules/AltaCuenta/Application/PublicApi/AccountCreationPerson.php` SHA256 `EA16F258A5195EC8A16E028D8D1897A80C460085F43F9D39A8724AEFC3AD8FC8`
+- `app/Modules/AltaCuenta/Application/PublicApi/AccountCreationPersonReader.php` SHA256 `12754EB6D97CF3E5D51C6DCE49B78B0D7B63896B385978D04650A511C282F3A3`
+- `app/Modules/Personas/Infrastructure/EloquentAccountCreationPersonReader.php` SHA256 `DAB0DD3FB1081C00B90BC48CEF477E4E7F6465860A1FD53EB9814E9BF880A7D1`
+- `app/Modules/Personas/Infrastructure/PersonasServiceProvider.php` SHA256 `68EE344AE3300475C56102EAE7D19758DA4766DC9358707E65F07B2FCF7C2030`
+- `tests/Architecture/backend-baseline.json` SHA256 `5E6960370B2375A6553E697AC694A0279F01CD8EF3853AEBE8B15F665189C620`
+- `tests/Functional/Auth/CreateUserActionTest.php` SHA256 `70AA7B8D732AA8F06D7CE3A0BB302173461C3C6A6A40DD17957FA65707B13738`
+
+### Alcance pendiente
+
+La validacion funcional positiva y transaccional requiere una base aislada.
+Permanece pendiente acreditar el alcance por persona en altas academicas multiples.
+El origen automatico productivo requiere acreditacion institucional previa.
+No se ha ejecutado una creacion real de usuarios.
+La publicacion y la confirmacion de CI permanecen pendientes.
+SIGA-C1 conserva sus avances hasta la publicacion institucional.
+MIG-08 continua reservada para P12.
+
+### Recuperacion
+
+Conservar los commits de referencia y las huellas del incremento.
+Cualquier reversion posterior requiere conciliacion de las rutas afectadas.
+No regenerar la linea base ni modificar los inspectores.
+
+
+## CID-SIGA-CONSOLIDACION-001-P07-R03-A48
+
+### Consolidación de CreateUser
+
+- Contrato CID-SIGA v1.4.
+- Equipo rector SIGA-C2.
+- Incremento ALT-05-01, lote L02.
+- Backend de referencia: f33eb0514730a4aeb18ae1cf17001724224d3b8f.
+- Frontend de referencia: 2fe0c9aa5cb785057a0dc269954150bccbf74223.
+
+Se consolidan la separación de responsabilidades de CreateUser,
+los contratos de AltaCuenta, la política de autorización de Acceso,
+la lectura institucional de Personas y la acreditación académica
+por persona, operador, cohorte y grupo.
+
+Se corrigieron los dos hallazgos de alcance individual y masivo
+identificados en A40 mediante la implementación A41.
+
+| Resultado | Estado |
+| --- | --- |
+| Alta administrativa PostgreSQL | Aprobada con rollback |
+| Alta académica individual PostgreSQL | Aprobada con rollback |
+| Controles PostgreSQL conservados | 161 |
+| Registros XLSX conciliados | 71 |
+| Identidades coincidentes | 71 |
+| Cuentas existentes | 71 |
+| Errores de validación XLSX | 0 |
+| Confirmación efectiva del lote | Pendiente |
+| Creación masiva de cuentas nuevas | Pendiente |
+
+A47-R09 se omite por decisión institucional. Se preservan las
+validaciones anteriores sin reprocesar el padrón existente.
+
+La confirmación del lote, reutilización efectiva de cuentas,
+autorización por fila, creación masiva, auditoría y rollback
+de escritura masiva quedan pendientes de cobertura pertinente.
+
+La deuda arquitectónica del incremento se redujo en tres
+excepciones y cinco ocurrencias mediante el retiro previo
+de DEU-0224, DEU-0055 y DEU-0057.
+
+Saldo global local: 830 excepciones y 1690 ocurrencias.
+
+Se conserva SIGA-ACA-CORREO-001 y queda previsto el desarrollo
+posterior del módulo de avisos a administradores.
+La resolución permanente del correo continúa pendiente.
+
+Evidencias de continuidad:
+
+- A47-R07: AC03E0887C2B05C517483AB2C12F391485EC3DEC5593B3DAEA55333A08E8F89E
+- A47-R08: 00C1286A7C600DF13D990840DED582AEB93DE004A2D57124DE2F23E707B0D396
+
+El Excel institucional permanece fuera del repositorio.
+Se excluyen identidades personales y credenciales.
+
+La consolidación comprende 14 rutas Backend.
+La publicación y su CI se acreditarán mediante el dictamen A49.
+
+---

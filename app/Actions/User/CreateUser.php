@@ -2,12 +2,16 @@
 
 namespace App\Actions\User;
 
-use App\Models\Person;
+use App\Modules\AltaCuenta\Application\PublicApi\AccountCreationPersonReader;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
 class CreateUser
 {
+    public function __construct(
+        private readonly AccountCreationPersonReader $people
+    ) {}
+
     public function execute(
         string $personId,
         string $email,
@@ -21,19 +25,18 @@ class CreateUser
                 $password,
                 $actorId
             ): User {
-                $person = Person::query()
-                    ->findOrFail($personId);
+                $person = $this->people->findForAccountCreation($personId, $actorId);
 
-                if ($person->estatus !== 'ACTIVO') {
+                if ($person->status !== 'ACTIVO') {
                     throw \Illuminate\Validation\ValidationException::withMessages([
                         'id_persona' => 'La Persona debe estar ACTIVA para crear una cuenta.',
                     ]);
                 }
 
                 $name = collect([
-                    $person->nombres,
-                    $person->apellido_paterno,
-                    $person->apellido_materno,
+                    $person->firstNames,
+                    $person->paternalSurname,
+                    $person->maternalSurname,
                 ])
                     ->filter(
                         fn ($value) => $value !== null
@@ -45,7 +48,7 @@ class CreateUser
                     ->implode(' ');
 
                 $user = User::query()->create([
-                    'id_persona' => $person->id_persona,
+                    'id_persona' => $person->personId,
                     'name' => $name,
                     'email' => mb_strtolower(
                         trim($email)

@@ -15,6 +15,11 @@ final class PersonasServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(
+            \App\Modules\AltaCuenta\Application\PublicApi\AccountCreationPersonReader::class,
+            EloquentAccountCreationPersonReader::class
+        );
+
+        $this->app->bind(
             PersonQueryContract::class,
             EloquentPersonQuery::class
         );

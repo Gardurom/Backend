@@ -7,6 +7,7 @@ namespace App\Actions\Academic;
 use App\Actions\Persona\RegisterPerson;
 use App\Actions\Persona\UpdatePerson;
 use App\Actions\User\CreateUser;
+use App\Modules\AltaCuenta\Application\PublicApi\AcademicAccountCreationScope;
 use App\Actions\User\ManageUserProfiles;
 use App\Models\User;
 use Illuminate\Database\Connection;
@@ -110,6 +111,14 @@ final class ConfirmCadetIncorporation
                 $confirmation
             );
 
+        $accountScope = AcademicAccountCreationScope::fromConfirmation(
+            request(),
+            'EXCEL',
+            (int) $actor->getKey(),
+            $cohortId,
+            $incorporations
+        );
+
         // El perfil identifica el contexto de trabajo.
         // No constituye un rol ni concede permisos.
         $cadetProfileId = $db->table('system.profiles as p')
@@ -175,11 +184,15 @@ final class ConfirmCadetIncorporation
                 // Contraseña aleatoria no entregada ni registrada
                 // en respuesta, archivo, bitacora o consola.
                 // El modelo User almacena su hash.
-                $newUser = $createUser->execute(
+                $newUser = $accountScope->run(
                     (string) $confirmation[$index]['id_persona'],
-                    (string) $item['email'],
-                    bin2hex(random_bytes(32)),
-                    (int) $actor->getKey()
+                    (string) $confirmation[$index]['id_grupo'],
+                    static fn () => $createUser->execute(
+                        (string) $confirmation[$index]['id_persona'],
+                        (string) $item['email'],
+                        bin2hex(random_bytes(32)),
+                        (int) $actor->getKey()
+                    )
                 );
 
                 if ($newUser->access_status !== 'PENDIENTE') {

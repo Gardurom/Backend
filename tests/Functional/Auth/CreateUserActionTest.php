@@ -23,7 +23,7 @@ class CreateUserActionTest extends FunctionalTestCase
                 'id_persona'
             );
 
-        $user = (new CreateUser)->execute(
+        $user = ($this->createUserForFixture($personId))->execute(
             $personId,
             ' Maria.Login@SIGA.TEST ',
             'ClaveSegura123!'
@@ -63,7 +63,7 @@ class CreateUserActionTest extends FunctionalTestCase
             ModelNotFoundException::class
         );
 
-        (new CreateUser)->execute(
+        ($this->createUserForFixture('01900000-0000-7000-8000-000000000001'))->execute(
             '01900000-0000-7000-8000-000000000001',
             'missing.person@siga.test',
             'ClaveSegura123!'
@@ -82,7 +82,7 @@ class CreateUserActionTest extends FunctionalTestCase
                 'id_persona'
             );
 
-        $action = new CreateUser;
+        $action = $this->createUserForFixture($personId);
 
         $action->execute(
             $personId,
@@ -132,7 +132,7 @@ class CreateUserActionTest extends FunctionalTestCase
                 'id_persona'
             );
 
-        $action = new CreateUser;
+        $action = $this->createUserForFixture($firstPersonId, $secondPersonId);
 
         $action->execute(
             $firstPersonId,
@@ -172,7 +172,7 @@ class CreateUserActionTest extends FunctionalTestCase
                 'id_persona'
             );
 
-        $user = (new CreateUser)->execute(
+        $user = ($this->createUserForFixture($personId))->execute(
             $personId,
             'login.creado@siga.test',
             'ClaveSegura123!'
@@ -188,6 +188,65 @@ class CreateUserActionTest extends FunctionalTestCase
         self::assertSame(
             $user->id,
             auth()->id()
+        );
+    }
+
+    private function createUserForFixture(string ...$personIds): CreateUser
+    {
+        \Tests\Functional\FunctionalExecutionGuard::assertSafeToRun();
+
+        if (
+            PHP_SAPI !== 'cli'
+            || !$this->app->environment('installation')
+            || $this->db->transactionLevel() < 1
+            || $this->db->getDriverName() !== 'pgsql'
+            || $this->db !== \Illuminate\Support\Facades\DB::connection()
+        ) {
+            throw new \LogicException('ALTA_PRUEBA_CONTEXTO_INVALIDO');
+        }
+
+        $database = $this->db
+            ->selectOne('select current_database() as nombre')
+            ->nombre;
+
+        if (
+            !is_string($database)
+            || $database === ''
+            || strtolower($database) === 'siga'
+        ) {
+            throw new \LogicException('ALTA_PRUEBA_BASE_NO_AISLADA');
+        }
+
+        $authorization = new class($personIds) implements
+            \App\Modules\AltaCuenta\Application\PublicApi\AccountCreationAuthorization
+        {
+            public function __construct(
+                private readonly array $personIds
+            ) {}
+
+            public function authorize(
+                string $personId,
+                ?int $actorId
+            ): void {
+                \Tests\Functional\FunctionalExecutionGuard::assertSafeToRun();
+
+                if (
+                    $actorId !== null
+                    || !in_array($personId, $this->personIds, true)
+                ) {
+                    throw new \Illuminate\Auth\Access\AuthorizationException();
+                }
+            }
+        };
+
+        $reader = $this->app->makeWith(
+            \App\Modules\Personas\Infrastructure\EloquentAccountCreationPersonReader::class,
+            ['authorization' => $authorization]
+        );
+
+        return $this->app->makeWith(
+            CreateUser::class,
+            ['people' => $reader]
         );
     }
 }
