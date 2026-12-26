@@ -34,12 +34,26 @@
         }
     },
     "scripts": {
+        "siga:plataforma": [
+            "@php -r \"if (PHP_VERSION_ID < 80401 || PHP_VERSION_ID >= 80600) { fwrite(STDERR, 'SIGA requiere PHP >=8.4.1 y <8.6.0 para las dependencias actuales.'.PHP_EOL); exit(1); } if (!extension_loaded('pdo_pgsql')) { fwrite(STDERR, 'SIGA requiere pdo_pgsql.'.PHP_EOL); exit(1); } if (!is_file('composer.lock')) { fwrite(STDERR, 'composer.lock requerido.'.PHP_EOL); exit(1); }\"",
+            "@composer check-platform-reqs --lock"
+        ],
+        "siga:inicializar-local": [
+            "@php -r \"if (file_exists('.env') || is_link('.env') || getenv('APP_KEY') !== false || (getenv('APP_ENV') !== false && getenv('APP_ENV') !== 'local')) { fwrite(STDERR, 'Entorno existente o administrado. Se protege APP_KEY. Utilice siga:actualizar cuando corresponda.'.PHP_EOL); exit(1); } if (!is_file('.env.example')) { exit(1); }\"",
+            "@siga:plataforma",
+            "@composer install --no-interaction",
+            "@php -r \"if (file_exists('.env') || is_link('.env') || getenv('APP_KEY') !== false) { exit(1); } if (!copy('.env.example', '.env')) { exit(1); }\"",
+            "@php artisan key:generate --no-interaction"
+        ],
         "setup": [
-            "composer install",
-            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
-            "@php artisan key:generate",
+            "@siga:inicializar-local",
             "npm install --ignore-scripts",
             "npm run build"
+        ],
+        "siga:actualizar": [
+            "@php -r \"if (!is_file('.env') && (getenv('APP_KEY') === false || getenv('APP_KEY') === '')) { fwrite(STDERR, 'Configuracion existente requerida.'.PHP_EOL); exit(1); }\"",
+            "@siga:plataforma",
+            "@composer install --no-interaction"
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
@@ -73,7 +87,7 @@
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
         ],
         "post-create-project-cmd": [
-            "@php artisan key:generate --ansi"
+            "@php -r \"fwrite(STDOUT, 'SIGA conserva las claves existentes. Para una instalacion nueva, configure una clave exclusiva antes de habilitar el servicio.'.PHP_EOL);\""
         ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
