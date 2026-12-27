@@ -1,4 +1,4 @@
-# CID-SIGA v1.4
+# CID-SIGA v1.5
 ## Contrato Institucional de Desarrollo SIGA
 
 **Aprobación:** 2026-12-08
@@ -8,8 +8,12 @@
 **Checkpoint inicial:** CID-SIGA-20261208-001
 **Checkpoint histórico de v1.3:** CID-SIGA-ARQ-20261217-001
 **Actualización v1.4:** 2026-12-19
-**Checkpoint vigente:** CID-SIGA-COORDINACION-001
+**Checkpoint histórico de v1.4:** CID-SIGA-COORDINACION-001
 **Vigencia v1.4:** al publicarse en main de ambos repositorios.
+**Actualización v1.5:** 2026-12-26
+**Checkpoint vigente:** CID-SIGA-COORDINACION-002
+**Vigencia v1.5:** publicación coincidente en main de ambos repositorios.
+**Participación de SIGA-B:** conforme al artículo 14.
 
 ### Artículo 1. Fuente oficial
 Los repositorios oficiales son Gardurom/Backend y
@@ -91,6 +95,50 @@ funcionalidad y registrar su checkpoint.
 No sobrescribir cambios ni ejecutar migraciones
 automáticamente.
 
+**12.1. Prevención de divergencias y pérdida de avances**
+
+SIGA-C1 y SIGA-C2 deberán publicar sus avances de desarrollo
+de manera frecuente, incremental, autorizada y verificable,
+incluso cuando la actividad asignada todavía no haya concluido.
+
+No deberán permanecer avances exclusivamente locales pendientes
+de publicación al cierre de una jornada de desarrollo, salvo
+contingencia técnica debidamente documentada.
+
+Los incrementos parciales deberán preservar la estabilidad,
+seguridad y funcionalidad de la versión oficial.
+
+La publicación de un avance parcial no acreditará la conclusión
+de una funcionalidad ni autorizará su liberación productiva.
+
+Se conservarán las siguientes disposiciones:
+
+- Cero commits de atraso para iniciar una nueva actividad,
+  salvo excepción expresamente aprobada.
+- Un commit de atraso obliga a conciliar antes de iniciar
+  otra actividad.
+- Dos o más commits de atraso suspenden el inicio de nuevas
+  actividades hasta regularizar la versión.
+- Los avances parciales deberán publicarse mediante incrementos
+  autorizados, coherentes y verificados, documentando su estado.
+- Los desarrollos concluidos deberán publicarse, confirmarse
+  y consolidarse conforme al procedimiento institucional.
+- Los avances exclusivamente locales deberán regularizarse
+  antes del cierre, salvo contingencia técnica documentada.
+- Los conflictos internos entre SIGA-C1 y SIGA-C2 serán
+  coordinados mediante SIGA-C2.
+- Los conflictos entre desarrollos de SIGA-B y la versión
+  oficial de main serán conciliados exclusivamente entre
+  SIGA-B y SIGA-C2.
+
+La protección del trabajo en curso no autoriza sobrescribir
+avances ajenos, omitir controles de seguridad, publicar
+credenciales ni intervenir componentes fuera del alcance
+autorizado.
+
+Se mantienen las obligaciones de los artículos 5, 8, 10 y 11,
+incluida la autorización correspondiente para commit y push.
+
 ### Artículo 13. Exclusividad de tareas
 Cada tarea activa tendrá un único responsable de
 integración, equipo, identificador, módulo y alcance.
@@ -113,44 +161,134 @@ PowerShell completos cuando corresponda.
 Cualquier cambio requiere acuerdo institucional,
 nueva versión y checkpoint publicado.
 
-### Artículo 14. Colaboración con Manuel
+### Artículo 14. Participación y autonomía de SIGA-B
 
-Este contrato y el Guardián institucional se aplican
-directamente a SIGA-C1 y SIGA-C2.
+**14.1. Identificación institucional**
 
-Manuel conserva sus ramas de desarrollo existentes,
-su historial, sus avances y su autonomía de trabajo.
+Se reconoce la denominación SIGA-B como identificador del
+entorno de desarrollo de Manuel, quien participa como
+desarrollador independiente del proyecto SIGA.
 
-No se eliminarán, renombrarán, fusionarán ni
-modificarán sus ramas sin autorización expresa.
+Esta identificación no le confiere autoridad jerárquica,
+administrativa, normativa ni de supervisión sobre SIGA-C1
+o SIGA-C2.
 
-No se le impondrá automáticamente el Guardián,
-la regla local de un commit ni el procedimiento
-de actualización de SIGA-C1/C2.
+**14.2. Autonomía de desarrollo**
 
-Se le comunicarán las versiones del contrato,
-las asignaciones, los contratos técnicos aplicables
-y las indicaciones necesarias para una integración.
+Manuel conserva sus ramas, historial, avances, procedimientos,
+herramientas, infraestructura y autonomía de desarrollo.
 
-Antes de incorporar sus modificaciones a main:
+SIGA-B administrará independientemente su entorno de trabajo,
+mecanismos de respaldo, recuperación, validación y organización
+interna.
+
+Las disposiciones operativas exclusivas de SIGA-C1 y SIGA-C2
+no se impondrán automáticamente a SIGA-B.
+
+Se respetará su autonomía sobre procedimientos internos,
+asistentes de inteligencia artificial, metodologías, recursos
+y versiones de desarrollo.
+
+El Guardián G02, el límite de atraso de commits y los
+procedimientos internos de actualización de SIGA-C1 y SIGA-C2
+no se extenderán automáticamente a SIGA-B.
+
+**14.3. Incorporación de la versión oficial**
+
+SIGA-B será responsable de incorporar por cuenta propia
+los avances publicados en las ramas oficiales main de
+Backend y Frontend, conciliándolos con los desarrollos que
+mantenga en sus propias ramas y entornos.
+
+La incorporación y compatibilización de dichos avances será
+responsabilidad de SIGA-B dentro de su ámbito de desarrollo.
+
+La versión resultante de sus trabajos conservará su carácter
+independiente mientras no sea incorporada oficialmente a las
+ramas main de GitHub mediante el procedimiento autorizado.
+
+GitHub continuará siendo la fuente oficial compartida de las
+versiones institucionales de SIGA.
+
+**14.4. Independencia operativa entre equipos**
+
+SIGA-B no podrá intervenir unilateralmente en los trabajos,
+procedimientos, asignaciones, decisiones técnicas,
+configuraciones, infraestructura, metodologías ni mecanismos
+de coordinación establecidos entre SIGA-C1 y SIGA-C2.
+
+Las actividades de SIGA-C1 y SIGA-C2 no estarán condicionadas
+a la revisión, autorización, disponibilidad o aprobación de
+SIGA-B.
+
+Recíprocamente, SIGA-C1 y SIGA-C2 respetarán la autonomía,
+autoría, historial y desarrollos independientes de Manuel.
+
+Ninguna intervención sobre sus recursos, archivos, ramas o
+avances se realizará sin su autorización expresa.
+
+**14.5. Conciliación de conflictos con la versión oficial**
+
+Cuando exista un conflicto entre los desarrollos de SIGA-B
+y las versiones oficiales publicadas en main, su análisis,
+comunicación, coordinación y resolución corresponderán
+exclusivamente a SIGA-B y SIGA-C2.
+
+Ambas partes deberán:
+
+- Identificar el origen técnico del conflicto.
+- Proteger los avances y la autoría de los desarrolladores.
+- Determinar los componentes afectados.
+- Conciliar las incompatibilidades.
+- Aplicar únicamente las correcciones autorizadas.
+- Ejecutar comprobaciones focalizadas en los procesos afectados.
+- Documentar la resolución correspondiente.
+
+SIGA-C1 canalizará mediante SIGA-C2 cualquier situación
+relacionada con los desarrollos de SIGA-B.
+
+La existencia de un conflicto no autoriza la eliminación
+unilateral de funcionalidades ni la suspensión de actividades
+independientes que no resulten afectadas.
+
+**14.6. Incorporación de contribuciones**
+
+Las contribuciones de SIGA-B destinadas a las ramas oficiales
+deberán respetar los contratos técnicos institucionales
+aplicables, la seguridad, la compatibilidad funcional,
+la arquitectura vigente y los procedimientos autorizados
+de publicación.
+
+Antes de incorporar sus modificaciones a main se deberá:
+
 - Identificar la rama y los commits de origen.
 - Respetar el trabajo y la autoría existentes.
-- Revisar tareas y módulos afectados.
-- Verificar compatibilidad con nombres oficiales,
-  roles, permisos, funciones y contratos.
-- Revisar conflictos con tareas activas de C1/C2.
-- Ejecutar validaciones focalizadas.
-- Registrar un checkpoint de integración.
-- Solicitar autorización para la integración.
+- Revisar las tareas y los módulos afectados.
+- Verificar compatibilidad con los nombres oficiales, roles,
+  permisos, funciones y contratos técnicos.
+- Revisar conflictos con tareas activas de SIGA-C1 y SIGA-C2.
+- Ejecutar validaciones focalizadas en los procesos afectados.
+- Registrar el checkpoint de integración correspondiente.
+- Solicitar la autorización aplicable para la incorporación.
 
-Ninguna diferencia de versiones justificará
-descartar automáticamente trabajo de Manuel.
+La autonomía de SIGA-B sobre sus desarrollos no implica
+autorización para modificar unilateralmente la versión oficial,
+los acuerdos institucionales o las actividades asignadas
+a otros equipos.
 
-La integración será revisada y controlada.
-No se exige que Manuel abandone sus ramas.
+**14.7. Protección de los desarrollos independientes**
 
-El Guardián de C1/C2 no modifica ni bloquea
-las ramas de Manuel.
+Ninguna diferencia entre versiones justificará descartar,
+eliminar, renombrar, fusionar o modificar automáticamente
+las ramas, el historial o los avances de Manuel.
+
+No se exige que Manuel abandone sus ramas de desarrollo.
+
+Los mecanismos de protección de SIGA-C1 y SIGA-C2 no
+modificarán ni bloquearán las ramas independientes de Manuel.
+
+Se respetarán los mecanismos de protección establecidos
+en el presente contrato.
 
 ### Artículo 15. Funcionalidad real, completa y verificable
 
@@ -541,3 +679,79 @@ en la rama main de ambos repositorios oficiales.
 
 La publicación documental y la comprobación de equivalencia
 funcional constituyen etapas independientes.
+
+**17.7. Unidad institucional de desarrollo SIGA-C1 y SIGA-C2**
+
+SIGA-C1 y SIGA-C2 constituyen una sola unidad institucional
+de desarrollo, con responsabilidades y actividades específicas
+asignadas a cada equipo.
+
+SIGA-C2 conserva la rectoría exclusiva de dicha unidad,
+la coordinación técnica, la administración normativa y
+la responsabilidad de mantener la estructura institucional
+completa, estable, portable, segura y funcional.
+
+SIGA-C1 deberá mantener la equivalencia funcional, estructural
+y visual con SIGA-C2, conforme a las versiones oficiales
+publicadas en GitHub, conservando sus respectivas actividades
+de desarrollo.
+
+Los avances aprobados de cualquiera de ambos equipos deberán
+incorporarse recíprocamente mediante GitHub.
+
+Cada equipo conservará sus actividades asignadas y deberá
+respetar la exclusividad de las responsabilidades del otro.
+
+La participación de desarrolladores independientes no
+modificará las atribuciones, responsabilidades ni
+procedimientos establecidos entre SIGA-C1 y SIGA-C2.
+
+GitHub, mediante las ramas main de Gardurom/Backend y
+SysNayarit/frontend, constituye la referencia oficial
+compartida de las versiones institucionales de SIGA.
+
+Las diferencias de hardware, sistema operativo compatible,
+infraestructura, comunicaciones, direcciones, puertos y rutas
+físicas no justifican mantener versiones institucionales
+incompatibles ni reducir las protecciones de seguridad.
+
+Se conserva la configuración independiente por ambiente,
+sin transferencia de credenciales privadas, APP_KEY,
+sesiones, directorios PostgreSQL o datos personales.
+
+El titular del proyecto conserva la autoridad final.
+
+### Vigencia y trazabilidad de CID-SIGA v1.5
+
+**Checkpoint:** CID-SIGA-COORDINACION-002
+**Fecha:** 2026-12-26
+**Antecedente:** CID-SIGA v1.4
+**Equipo responsable:** SIGA-C2
+**Autorización:** titular del proyecto.
+**Alcance:** actualización de los artículos 12, 14 y 17.
+**Repositorios:** Gardurom/Backend y SysNayarit/frontend.
+**Rama oficial:** main.
+
+La versión 1.5 conserva las disposiciones anteriores que no
+hayan sido modificadas expresamente por esta actualización.
+
+Se mantienen las obligaciones de funcionalidad real,
+arquitectura modular, control automatizado, seguridad,
+protección de información, portabilidad, asignación de
+actividades y equivalencia institucional.
+
+Las disposiciones operativas de SIGA-C1 y SIGA-C2 mantienen
+su ámbito de aplicación. La participación de SIGA-B se rige
+por el artículo 14 y por los contratos técnicos aplicables
+a sus contribuciones destinadas a la versión oficial.
+
+CID-SIGA v1.5 adquirirá vigencia documental al publicarse
+con contenido coincidente en las ramas main de ambos
+repositorios oficiales.
+
+Los commits de publicación de ambos repositorios constituirán
+la evidencia de formalización del presente checkpoint.
+
+La publicación contractual es independiente de la ejecución
+de sincronizaciones, instalaciones, migraciones o cambios
+de infraestructura.
