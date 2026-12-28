@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Acceso\Application\Ports;
+
+interface AccessCatalogReader
+{
+    public function permissions(): iterable;
+
+    public function roleExists(int $role): bool;
+
+    public function rolePermissions(int $role): iterable;
+
+    public function profileGroups(): iterable;
+}

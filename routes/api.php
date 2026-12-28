@@ -318,7 +318,7 @@ Route::put(
  */
 Route::get(
     '/permisos',
-    [\App\Http\Controllers\Api\AccessCatalogController::class, 'permissions']
+    [\App\Modules\Acceso\Presentation\AccessCatalogController::class, 'permissions']
 )->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -328,7 +328,7 @@ Route::get(
 
 Route::get(
     '/roles/{role}/permisos',
-    [\App\Http\Controllers\Api\AccessCatalogController::class, 'rolePermissions']
+    [\App\Modules\Acceso\Presentation\AccessCatalogController::class, 'rolePermissions']
 )->whereNumber('role')->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -338,7 +338,7 @@ Route::get(
 
 Route::get(
     '/perfiles/grupos',
-    [\App\Http\Controllers\Api\AccessCatalogController::class, 'profileGroups']
+    [\App\Modules\Acceso\Presentation\AccessCatalogController::class, 'profileGroups']
 )->middleware([
     'auth:sanctum',
     'siga.session.absolute',
