@@ -6,7 +6,7 @@ use App\Http\Controllers\Api\BulkUserRoleRemovalController;
 use App\Http\Controllers\Api\PersonController;
 use App\Http\Controllers\Api\PersonImportController;
 use App\Http\Controllers\Api\ProfileController;
-use App\Http\Controllers\Api\RoleController;
+use App\Modules\Acceso\Presentation\RoleController;
 use App\Modules\Acceso\Presentation\SessionController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\UserProfileController;

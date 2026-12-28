@@ -6,6 +6,8 @@ namespace App\Modules\Acceso\Application\Ports;
 
 interface AccessCatalogReader
 {
+    public function roles(): iterable;
+
     public function permissions(): iterable;
 
     public function roleExists(int $role): bool;

@@ -9,6 +9,18 @@ use Illuminate\Support\Facades\DB;
 
 final class DatabaseAccessCatalogReader implements AccessCatalogReader
 {
+    public function roles(): iterable
+    {
+        return DB::table('system.roles')
+            ->select([
+                'id',
+                'code',
+                'name',
+            ])
+            ->orderBy('code')
+            ->get();
+    }
+
     public function permissions(): iterable
     {
         return DB::table('system.permissions')
