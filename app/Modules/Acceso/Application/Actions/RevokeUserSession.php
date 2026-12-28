@@ -1,21 +1,22 @@
 <?php
 
-namespace App\Actions\Auth;
+namespace App\Modules\Acceso\Application\Actions;
 
-use Illuminate\Support\Facades\DB;
+use App\Modules\Acceso\Application\Ports\SessionRevocationStore;
 
 class RevokeUserSession
 {
+    public function __construct(
+        private readonly SessionRevocationStore $store
+    ) {
+    }
+
     public function execute(
         int $userId,
         string $currentSessionId,
         string $publicSessionId
     ): bool {
-        $sessions = DB::table('system.sessions')
-            ->select('id')
-            ->where('user_id', $userId)
-            ->where('id', '<>', $currentSessionId)
-            ->get();
+        $sessions = $this->store->otherSessions($userId, $currentSessionId);
 
         foreach ($sessions as $session) {
             $sessionId = (string) $session->id;
@@ -27,11 +28,7 @@ class RevokeUserSession
                 continue;
             }
 
-            return DB::table('system.sessions')
-                ->where('user_id', $userId)
-                ->where('id', $sessionId)
-                ->where('id', '<>', $currentSessionId)
-                ->delete() === 1;
+            return $this->store->revokeOne($userId, $currentSessionId, $sessionId);
         }
 
         return false;

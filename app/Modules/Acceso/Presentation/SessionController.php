@@ -3,8 +3,8 @@
 namespace App\Modules\Acceso\Presentation;
 
 use App\Modules\Acceso\Application\Actions\ListUserSessions;
-use App\Actions\Auth\RevokeOtherUserSessions;
-use App\Actions\Auth\RevokeUserSession;
+use App\Modules\Acceso\Application\Actions\RevokeOtherUserSessions;
+use App\Modules\Acceso\Application\Actions\RevokeUserSession;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
