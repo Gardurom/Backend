@@ -387,7 +387,7 @@ Route::delete(
 // Esta ruta no crea permisos ni concede privilegios por sí misma.
 Route::patch(
     '/roles/{role}/permisos/{permission}',
-    [\App\Http\Controllers\Api\RolePermissionEffectController::class, 'update']
+    [\App\Modules\Acceso\Presentation\RolePermissionEffectController::class, 'update']
 )->whereNumber('role')->whereNumber('permission')->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -398,7 +398,7 @@ Route::patch(
 // Cambio conjunto de efectos de un rol en una sola transacción.
 Route::patch(
     '/roles/{role}/permisos/lote',
-    [\App\Http\Controllers\Api\RolePermissionBatchController::class, 'update']
+    [\App\Modules\Acceso\Presentation\RolePermissionBatchController::class, 'update']
 )->whereNumber('role')->middleware([
     'auth:sanctum',
     'siga.session.absolute',
