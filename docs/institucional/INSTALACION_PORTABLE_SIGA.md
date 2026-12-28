@@ -94,6 +94,93 @@ reauthenticacion, auditoria y precedencia de reglas DENY.
 
 No habilitar comodines de origen con solicitudes autenticadas.
 
+### 3.1. PostgreSQL · Rol técnico de consulta `siga_reader`
+
+**Referencia:** SIGA-C2 · 2026-12-27 · CID-SIGA v1.5, artículos 3 y 17.
+**Alcance:** especificación de diseño para SIGA-C1 y SIGA-C2. El artículo 3
+fija el nombre oficial. Los atributos siguientes son el perfil objetivo
+propuesto para instalaciones y revisiones. Este apartado no certifica el
+estado de una instancia ni autoriza cambios de privilegios.
+
+#### Finalidad y atributos
+
+El rol agrupa la lectura de información institucional que tenga una finalidad
+aprobada, por ejemplo, un informe agregado. Cada acceso debe poder atribuirse
+a una identidad individual o de servicio autorizada. El rol no necesita
+contraseña propia ni aparece en el catálogo de roles asignables de SIGA.
+
+| Propiedad | Especificación para el desarrollo |
+| --- | --- |
+| Motor y ámbito | PostgreSQL, base `siga`. Los roles existen en el clúster. Delimitar el acceso efectivo a la base y los objetos autorizados. |
+| Conexión | `NOLOGIN`. La identidad autorizada que abre la conexión necesita su propio `LOGIN` y acceso `CONNECT` a la base. No compartir credenciales entre equipos. |
+| Administración | `NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS`. Sin propiedad de bases, esquemas, tablas, vistas, funciones ni secuencias. |
+| Membresías | `NOINHERIT` como valor por defecto del grupo. Sin pertenencia a roles que amplíen su alcance, incluidos `pg_read_all_data`, `siga_owner`, `siga_migrator`, `siga_app` y `siga_geoserver`. |
+| Activación | Para una identidad de consulta aprobada, la membresía en `siga_reader` se diseña con `INHERIT FALSE`, `SET TRUE` y `ADMIN FALSE`. Activar con `SET LOCAL ROLE siga_reader` dentro de una transacción de solo lectura. No delegar membresías. |
+| Sesión | La identidad de conexión debe carecer de vías alternativas de escritura. Usar `READ ONLY`, cerrar con `ROLLBACK` y liberar la conexión. La transacción complementa los permisos efectivos. |
+
+#### Acciones y límites
+
+| Acción | Regla de implementación |
+| --- | --- |
+| Acceder a un esquema | Conceder únicamente `USAGE` en los esquemas necesarios para los objetos aprobados. Referenciar los objetos por esquema y nombre. |
+| Consultar, filtrar, ordenar, agrupar, contar y paginar | Permitir `SELECT` sobre vistas aprobadas que expongan solamente las filas y columnas previstas. Una tabla o columna directa requiere autorización específica. |
+| Consultar datos sujetos a políticas por fila | Conservar RLS. Comprobar con qué identidad se aplican los permisos y políticas de cada vista. Cuando corresponda, usar `security_invoker` con los permisos subyacentes mínimos. |
+| Crear, editar, eliminar o bloquear registros | Excluir `INSERT`, `UPDATE`, `DELETE`, `MERGE`, `TRUNCATE`, bloqueos de escritura y lecturas con `FOR UPDATE` o `FOR SHARE`. |
+| Emitir folios o alterar secuencias | Excluir `nextval`, `setval` y concesiones sobre secuencias. |
+| Cambiar estructura o seguridad | Excluir creación de objetos, incluidos temporales, alteraciones, migraciones, concesiones, revocaciones, gestión de cuentas y cambios en políticas. |
+| Ejecutar rutinas | Sin autorización general de ejecución de rutinas de negocio. Revisar los efectos de funciones invocadas desde consultas y vistas, especialmente `SECURITY DEFINER`. |
+| Consultar información protegida | Excluir credenciales, hashes de contraseñas, tokens, sesiones, secretos, datos personales sin finalidad aprobada y tablas internas de identidad de dispositivos de monitoreo. |
+| Exportar o distribuir resultados | Requiere autorización de la aplicación y controles de salida. Quien puede leer filas puede copiarlas desde su cliente. El permiso SQL por sí solo no controla su distribución. |
+
+**Lista de acceso.** Esta sección no incorpora objetos nuevos a la lista de
+lectura. Para cada incorporación documentar finalidad, responsable, identidad
+consumidora, base, esquema, objeto, columnas, alcance de filas, operación,
+vigencia y autorización. Sin esa definición no se concede acceso adicional.
+Evitar concesiones masivas sobre esquemas completos y objetos futuros.
+
+#### Aplicación en los roles funcionales de SIGA-C1
+
+1. Separar el rol técnico PostgreSQL de los roles de usuario definidos en
+   Laravel. Mantener la conexión normal de la aplicación con `siga_app`.
+   No cambiar `DB_USERNAME` a `siga_reader` ni exponer conexión SQL a Angular.
+2. Para cada rol de usuario definir módulo, acción, permiso existente,
+   alcance de registros y restricciones. Resolverlos en el servidor con
+   `AccessEligibility` y `PermissionResolver`, respetando la precedencia
+   de `DENY`. El menú refleja la autorización del servidor.
+3. Por ejemplo, la consulta de Estado de Fuerza requiere el permiso efectivo
+   `estado_fuerza.ver` y el alcance correspondiente. La membresía técnica
+   no otorga ese permiso. El permiso web tampoco crea membresía PostgreSQL
+   ni habilita por sí solo altas, cambios, bajas o exportaciones.
+4. Para una consulta técnica autorizada, registrar la identidad de conexión
+   y el rol efectivo sin incluir contraseñas, resultados personales ni tokens.
+   En conexiones compartidas, finalizar siempre la transacción antes de
+   devolver la conexión al grupo.
+
+#### Instalación, actualización y equivalencia
+
+- Si existe `siga_readonly`, registrarlo como identidad histórica distinta.
+  Comparar atributos, propietarios, dependencias, membresías y accesos
+  efectivos con esta especificación. No renombrar, duplicar, eliminar,
+  sustituir ni transferir privilegios automáticamente.
+- Revisar concesiones directas, heredadas, por `PUBLIC`, privilegios por
+  defecto, propiedad y rutas de cambio de rol. En particular, comprobar
+  `TEMPORARY` de la base y `EXECUTE` de las rutinas. Quitar una concesión
+  directa no elimina las obtenidas por otras vías. Cualquier cambio que
+  afecte a otros consumidores requiere evaluación y autorización separadas.
+- C1 y C2 deben aplicar el mismo criterio de acceso. Las credenciales,
+  identidades de conexión, hosts y puertos se gestionan por ambiente.
+  Registrar diferencias en la coordinación con C2 antes de modificar roles.
+- Criterio de aceptación para una futura implantación autorizada: la identidad
+  aprobada puede leer la proyección permitida y carece de acceso efectivo
+  a objetos protegidos, escritura y administración. Documentar por separado
+  la autorización web. Una consulta vacía no acredita el alcance por fila.
+
+Referencias técnicas de PostgreSQL 18:
+[atributos](https://www.postgresql.org/docs/18/sql-createrole.html),
+[membresías](https://www.postgresql.org/docs/18/role-membership.html),
+[privilegios](https://www.postgresql.org/docs/18/ddl-priv.html) y
+[políticas por fila](https://www.postgresql.org/docs/18/ddl-rowsecurity.html).
+
 ## 4. Primera instalacion local
 
 Partir de los repositorios institucionales y de archivos de bloqueo
