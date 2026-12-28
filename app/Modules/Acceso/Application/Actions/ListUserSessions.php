@@ -1,11 +1,16 @@
 <?php
 
-namespace App\Actions\Auth;
+namespace App\Modules\Acceso\Application\Actions;
 
-use Illuminate\Support\Facades\DB;
+use App\Modules\Acceso\Application\Ports\ActiveSessionReader;
 
 class ListUserSessions
 {
+    public function __construct(
+        private readonly ActiveSessionReader $reader
+    ) {
+    }
+
     /**
      * @return array<int, array{
      *     id: string,
@@ -22,17 +27,10 @@ class ListUserSessions
         $idleExpirationThreshold = now()->timestamp
             - ((int) config('session.lifetime') * 60);
 
-        $sessions = DB::table('system.sessions')
-            ->select([
-                'id',
-                'ip_address',
-                'user_agent',
-                'last_activity',
-            ])
-            ->where('user_id', $userId)
-            ->where('last_activity', '>', $idleExpirationThreshold)
-            ->orderByDesc('last_activity')
-            ->get();
+        $sessions = $this->reader->read(
+            $userId,
+            $idleExpirationThreshold
+        );
 
         return $sessions
             ->map(function (object $session) use ($currentSessionId): array {

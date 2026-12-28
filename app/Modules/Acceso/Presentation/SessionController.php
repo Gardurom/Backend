@@ -2,7 +2,7 @@
 
 namespace App\Modules\Acceso\Presentation;
 
-use App\Actions\Auth\ListUserSessions;
+use App\Modules\Acceso\Application\Actions\ListUserSessions;
 use App\Actions\Auth\RevokeOtherUserSessions;
 use App\Actions\Auth\RevokeUserSession;
 use Illuminate\Http\JsonResponse;

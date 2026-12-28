@@ -18,6 +18,11 @@ final class AccesoServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->bind(
+            \App\Modules\Acceso\Application\Ports\ActiveSessionReader::class,
+            DatabaseActiveSessionReader::class
+        );
+
         $this->app->singleton(
             \App\Modules\Identidad\Application\PublicApi\AccountModelType::class,
             static fn () => new \App\Modules\Identidad\Application\PublicApi\AccountModelType(
