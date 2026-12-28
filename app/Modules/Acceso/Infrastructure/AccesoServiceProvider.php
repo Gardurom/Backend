@@ -24,6 +24,11 @@ final class AccesoServiceProvider extends ServiceProvider
         );
 
         $this->app->bind(
+            \App\Modules\Acceso\Application\Ports\RoleCreationStore::class,
+            DatabaseRoleCreationStore::class
+        );
+
+        $this->app->bind(
             \App\Modules\Acceso\Application\Ports\SessionRevocationStore::class,
             DatabaseSessionRevocationStore::class
         );

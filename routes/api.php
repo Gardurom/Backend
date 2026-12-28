@@ -62,7 +62,7 @@ Route::get('/perfiles', [ProfileController::class, 'index'])
         'siga.permission:perfiles.ver',
     ]);
 
-Route::post('/roles', [\App\Http\Controllers\Api\CreateRoleController::class, 'store'])
+Route::post('/roles', [\App\Modules\Acceso\Presentation\CreateRoleController::class, 'store'])
     ->middleware([
         'auth:sanctum',
         'siga.session.absolute',

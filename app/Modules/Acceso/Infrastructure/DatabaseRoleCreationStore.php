@@ -2,51 +2,19 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers\Api;
+namespace App\Modules\Acceso\Infrastructure;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
+use App\Modules\Acceso\Application\Ports\RoleCreationStore;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-final class CreateRoleController extends Controller
+final class DatabaseRoleCreationStore implements RoleCreationStore
 {
-    public function store(Request $request): JsonResponse
-    {
-        $data = $request->validate([
-            'code' => [
-                'required',
-                'string',
-                'max:100',
-                'regex:/\AROL_[A-Z0-9_]{3,90}\z/',
-            ],
-            'name' => [
-                'required',
-                'string',
-                'max:120',
-            ],
-        ]);
-
-        $code = trim($data['code']);
-        $name = trim($data['name']);
-
-        if ($name === '') {
-            throw ValidationException::withMessages([
-                'name' => ['El nombre del rol es obligatorio.'],
-            ]);
-        }
-
-        if ($code === 'ROL_ADMIN_SISTEMA') {
-            throw ValidationException::withMessages([
-                'code' => [
-                    'El rol Administrador del Sistema requiere un procedimiento especial.',
-                ],
-            ]);
-        }
-
-        $actorId = (int) $request->user()->getAuthIdentifier();
-
+    public function create(
+        string $code,
+        string $name,
+        int $actorId
+    ): int {
         $connection = DB::connection();
 
         if (
@@ -101,12 +69,6 @@ final class CreateRoleController extends Controller
             }
         );
 
-        return response()->json([
-            'data' => [
-                'id' => $roleId,
-                'code' => $code,
-                'name' => $name,
-            ],
-        ], 201);
+        return $roleId;
     }
 }
