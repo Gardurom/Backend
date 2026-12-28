@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use App\Modules\Identidad\Application\PublicApi\AccessSubject;
+use App\Modules\Identidad\Application\PublicApi\PersonModelType;
+
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -14,7 +17,7 @@ use Illuminate\Notifications\Notifiable;
 
 #[Fillable(['id_persona', 'name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable
+class User extends Authenticatable implements AccessSubject
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
@@ -39,10 +42,32 @@ class User extends Authenticatable
         ];
     }
 
+    public function accessSubjectId(): int|string
+    {
+        return $this->getKey();
+    }
+
+    public function enabledWithActivePerson(): bool
+    {
+        return $this->access_status === 'HABILITADO'
+            && $this->id_persona !== null
+            && $this->person()->where('estatus', 'ACTIVO')->exists();
+    }
+
+    public function refreshedAccessSubject(): ?AccessSubject
+    {
+        return $this->fresh();
+    }
+
+    public function institutionalAccessVersion(): string
+    {
+        return (string) $this->access_version;
+    }
+
     public function person(): BelongsTo
     {
         return $this->belongsTo(
-            Person::class,
+            app(PersonModelType::class)->model,
             'id_persona',
             'id_persona'
         );

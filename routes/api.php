@@ -7,7 +7,7 @@ use App\Http\Controllers\Api\PersonController;
 use App\Http\Controllers\Api\PersonImportController;
 use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\RoleController;
-use App\Http\Controllers\Api\SessionController;
+use App\Modules\Acceso\Presentation\SessionController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\UserProfileController;
 use App\Http\Controllers\Api\UserRoleController;

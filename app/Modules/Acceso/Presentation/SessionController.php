@@ -1,16 +1,15 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Modules\Acceso\Presentation;
 
 use App\Actions\Auth\ListUserSessions;
 use App\Actions\Auth\RevokeOtherUserSessions;
 use App\Actions\Auth\RevokeUserSession;
-use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class SessionController extends Controller
+class SessionController
 {
     public function index(
         Request $request,

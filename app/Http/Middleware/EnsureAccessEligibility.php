@@ -3,7 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Access\AccessEligibility;
-use App\Models\User;
+use App\Modules\Identidad\Application\PublicApi\AccessSubject;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -14,11 +14,11 @@ final class EnsureAccessEligibility
     public function handle(Request $request, Closure $next): Response
     {
         $user = $request->user();
-        $fresh = $user instanceof User ? $user->fresh() : null;
+        $fresh = $user instanceof AccessSubject ? $user->refreshedAccessSubject() : null;
         $valid = $fresh !== null && $request->hasSession()
             && app(AccessEligibility::class)->allows($fresh)
             && (string) $request->session()->get('siga_access_version', '')
-                === (string) $fresh->access_version;
+                === $fresh->institutionalAccessVersion();
         if (!$valid) {
             Auth::guard('web')->logout();
             if ($request->hasSession()) {

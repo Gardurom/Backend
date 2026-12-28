@@ -18,6 +18,13 @@ final class AccesoServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->singleton(
+            \App\Modules\Identidad\Application\PublicApi\AccountModelType::class,
+            static fn () => new \App\Modules\Identidad\Application\PublicApi\AccountModelType(
+                User::class
+            )
+        );
+
         $this->app->bind(
             \App\Modules\Acceso\Application\Ports\UserDirectoryQuery::class,
             EloquentUserDirectoryQuery::class

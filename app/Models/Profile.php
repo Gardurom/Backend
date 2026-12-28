@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
+
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -27,7 +29,7 @@ class Profile extends Model
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(
-            User::class,
+            app(AccountModelType::class)->model,
             'system.user_profiles',
             'profile_id',
             'user_id'

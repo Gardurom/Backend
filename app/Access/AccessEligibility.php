@@ -2,22 +2,20 @@
 
 namespace App\Access;
 
-use App\Models\User;
+use App\Modules\Identidad\Application\PublicApi\AccessSubject;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 
 final class AccessEligibility
 {
-    public function allows(User $user): bool
+    public function allows(AccessSubject $user): bool
     {
-        if ($user->access_status !== 'HABILITADO'
-            || $user->id_persona === null
-            || !$user->person()->where('estatus', 'ACTIVO')->exists()) {
+        if (!$user->enabledWithActivePerson()) {
             return false;
         }
 
         $restriction = DB::table('system.users')
-            ->where('id', $user->getKey())
+            ->where('id', $user->accessSubjectId())
             ->first([
                 'access_security_blocked',
                 'access_suspended_until',

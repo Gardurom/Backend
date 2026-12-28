@@ -14,6 +14,13 @@ final class PersonasServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->singleton(
+            \App\Modules\Identidad\Application\PublicApi\PersonModelType::class,
+            static fn () => new \App\Modules\Identidad\Application\PublicApi\PersonModelType(
+                \App\Models\Person::class
+            )
+        );
+
         $this->app->bind(
             \App\Modules\AltaCuenta\Application\PublicApi\AvailableAccountPersons::class,
             EloquentAvailableAccountPersons::class
