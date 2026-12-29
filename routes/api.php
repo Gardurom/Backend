@@ -1,8 +1,8 @@
 <?php
 
 use App\Authorization\PermissionResolver;
-use App\Http\Controllers\Api\BulkUserRoleController;
-use App\Http\Controllers\Api\BulkUserRoleRemovalController;
+use App\Modules\Acceso\Presentation\BulkUserRoleController;
+use App\Modules\Acceso\Presentation\BulkUserRoleRemovalController;
 use App\Http\Controllers\Api\PersonController;
 use App\Http\Controllers\Api\PersonImportController;
 use App\Http\Controllers\Api\ProfileController;
