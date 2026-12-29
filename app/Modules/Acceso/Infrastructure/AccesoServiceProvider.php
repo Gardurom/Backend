@@ -19,6 +19,11 @@ final class AccesoServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(
+            \App\Modules\Acceso\Application\Ports\UserRoleAssignmentStore::class,
+            DatabaseUserRoleAssignmentStore::class
+        );
+
+        $this->app->bind(
             \App\Modules\Acceso\Application\Ports\UserRoleRemovalStore::class,
             DatabaseUserRoleRemovalStore::class
         );

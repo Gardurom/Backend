@@ -2729,24 +2729,6 @@
         },
         {
             "rule": "ARQ-02",
-            "source": "app/Actions/User/AssignRole.php",
-            "target": "CAPA_PROHIBIDA:App\\Models\\Role",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Actions/User/AssignRole.php",
-            "target": "CAPA_PROHIBIDA:App\\Models\\User",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
             "source": "app/Actions/User/BootstrapAdmin.php",
             "target": "CAPA_PROHIBIDA:App\\Models\\Role",
             "count": 3,

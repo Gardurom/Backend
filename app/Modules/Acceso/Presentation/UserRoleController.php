@@ -2,7 +2,7 @@
 
 namespace App\Modules\Acceso\Presentation;
 
-use App\Actions\User\AssignRole;
+use App\Modules\Acceso\Application\Actions\AssignRole;
 use App\Modules\Acceso\Application\Actions\RemoveRole;
 use App\Modules\Acceso\Application\Actions\ListUserRoles;
 use App\Modules\Acceso\Application\Actions\ResolveUserRoleTarget;
