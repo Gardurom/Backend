@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Authorization;
 
-use App\Actions\User\RecordUserRoleActivity;
+use App\Modules\Acceso\Infrastructure\RecordUserRoleActivity;
 use Illuminate\Container\Container;
 use Illuminate\Support\Facades\Facade;
 use Mockery;
@@ -171,8 +171,8 @@ final class RoleActivityAuditTest extends TestCase
 
     public function test_individual_actions_audit_only_effective_changes(): void
     {
-        $assign = $this->source('app/Actions/User/AssignRole.php');
-        $remove = $this->source('app/Actions/User/RemoveRole.php');
+        $assign = $this->source('app/Modules/Acceso/Infrastructure/DatabaseUserRoleAssignmentStore.php');
+        $remove = $this->source('app/Modules/Acceso/Infrastructure/DatabaseUserRoleRemovalStore.php');
 
         self::assertStringContainsString(
             'if ($inserted === 1)', $assign
@@ -190,13 +190,10 @@ final class RoleActivityAuditTest extends TestCase
 
     public function test_bulk_operations_share_one_recorder(): void
     {
-        $assign = $this->source(
-            'app/Http/Controllers/Api/BulkUserRoleController.php'
-        );
-
-        $remove = $this->source(
-            'app/Http/Controllers/Api/BulkUserRoleRemovalController.php'
-        );
+        $bulk = $this->source('app/Modules/Acceso/Infrastructure/DatabaseBulkUserRoleStore.php');
+        $parts = explode('public function remove(', $bulk);
+        self::assertCount(2, $parts);
+        [$assign, $remove] = $parts;
 
         self::assertStringContainsString(
             'if ($inserted === 1)', $assign
@@ -218,7 +215,7 @@ final class RoleActivityAuditTest extends TestCase
     public function test_controller_passes_actor_to_both_actions(): void
     {
         $source = $this->source(
-            'app/Http/Controllers/Api/UserRoleController.php'
+            'app/Modules/Acceso/Presentation/UserRoleController.php'
         );
 
         self::assertSame(
@@ -233,7 +230,7 @@ final class RoleActivityAuditTest extends TestCase
     public function test_recorder_does_not_use_motivo_field(): void
     {
         $source = $this->source(
-            'app/Actions/User/RecordUserRoleActivity.php'
+            'app/Modules/Acceso/Infrastructure/RecordUserRoleActivity.php'
         );
 
         self::assertStringNotContainsString(

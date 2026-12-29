@@ -67,7 +67,7 @@ final class DatabaseBulkUserRoleStore implements BulkUserRoleStore
                         ]);
 
                     if ($inserted === 1) {
-                        app(\App\Actions\User\RecordUserRoleActivity::class)->record(
+                        app(RecordUserRoleActivity::class)->record(
                             $actorId,
                             (int) $userId,
                             (int) $role->id,
@@ -147,7 +147,7 @@ final class DatabaseBulkUserRoleStore implements BulkUserRoleStore
                     ->delete();
 
                 if ($deleted > 0) {
-                    app(\App\Actions\User\RecordUserRoleActivity::class)->record(
+                    app(RecordUserRoleActivity::class)->record(
                         $actorId,
                         (int) $userId,
                         (int) $role->id,

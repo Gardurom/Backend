@@ -2,7 +2,6 @@
 
 namespace App\Modules\Acceso\Infrastructure;
 
-use App\Actions\User\RecordUserRoleActivity;
 use App\Modules\Acceso\Application\Ports\UserRoleAssignmentStore;
 
 use App\Models\Role;

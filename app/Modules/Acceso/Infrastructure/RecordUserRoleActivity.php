@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Actions\User;
+namespace App\Modules\Acceso\Infrastructure;
 
 use Illuminate\Support\Facades\DB;
 
