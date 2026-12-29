@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Acceso\Infrastructure;
 
-use App\Actions\User\ListUserProfiles;
+use App\Modules\Acceso\Application\Actions\ListUserProfiles;
 use App\Models\User;
 use App\Modules\Acceso\Application\PublicApi\AuthenticationContract;
 use App\Modules\Acceso\Application\PublicApi\UserAccountQueryContract;
@@ -73,29 +73,17 @@ final readonly class EloquentUserAccountQuery implements UserAccountQueryContrac
         $profiles = null;
 
         if ($this->auth->allows('perfiles.ver')) {
-            $profiles = $this->listProfiles
-                ->execute($user)
-                ->map(static fn ($profile): array => [
-                    'id' => (int) $profile->id,
-                    'code' => (string) $profile->code,
-                    'name' => (string) $profile->name,
-                    'is_default' => (bool) $profile
-                        ->pivot
-                        ->is_default,
-                    'group' => [
-                        'id' => (int) $profile
-                            ->profileGroup
-                            ->id,
-                        'code' => (string) $profile
-                            ->profileGroup
-                            ->code,
-                        'name' => (string) $profile
-                            ->profileGroup
-                            ->name,
-                    ],
-                ])
-                ->values()
-                ->all();
+            $profiles = array_map(static fn (array $profile): array => [
+                'id' => (int) $profile['id'],
+                'code' => (string) $profile['code'],
+                'name' => (string) $profile['name'],
+                'is_default' => (bool) $profile['is_default'],
+                'group' => [
+                    'id' => (int) $profile['group']['id'],
+                    'code' => (string) $profile['group']['code'],
+                    'name' => (string) $profile['group']['name'],
+                ],
+            ], $this->listProfiles->execute((int) $user->getKey()));
         }
 
         return new UserAccountReference(

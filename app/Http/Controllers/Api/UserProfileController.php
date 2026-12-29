@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Actions\User\ListUserProfiles;
+use App\Modules\Acceso\Application\Actions\ListUserProfiles;
 use App\Actions\User\SetDefaultProfile;
 use App\Http\Controllers\Controller;
 use App\Models\Profile;
@@ -11,21 +11,10 @@ use Illuminate\Http\Request;
 
 class UserProfileController extends Controller
 {
-    public function index(
-        Request $request,
-        ListUserProfiles $listUserProfiles
-    ): JsonResponse {
-        $profiles = $listUserProfiles
-            ->execute($request->user())
-            ->map(
-                fn (Profile $profile): array => $this->profileData(
-                    $profile
-                )
-            )
-            ->values();
-
+    public function index(Request $request, ListUserProfiles $action): JsonResponse
+    {
         return response()->json([
-            'data' => $profiles,
+            'data' => $action->execute((int) $request->user()->getAuthIdentifier()),
         ]);
     }
 

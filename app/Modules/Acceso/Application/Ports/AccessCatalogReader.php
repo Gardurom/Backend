@@ -6,6 +6,10 @@ namespace App\Modules\Acceso\Application\Ports;
 
 interface AccessCatalogReader
 {
+    public function profiles(): iterable;
+
+    public function userProfiles(int $userId): array;
+
     public function roles(): iterable;
 
     public function permissions(): iterable;
