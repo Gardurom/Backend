@@ -2,10 +2,12 @@
 
 namespace App\Modules\Acceso\Presentation;
 
-use App\Actions\Authorization\ChangeRolePermissionEffect;
+use App\Modules\Acceso\Application\Actions\ChangeRolePermissionEffect;
+use App\Modules\Acceso\Application\RolePermissionResponseException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 final class RolePermissionEffectController
 {
@@ -26,13 +28,17 @@ final class RolePermissionEffectController
             ],
         ]);
 
-        $result = $action->execute(
-            $role,
-            $permission,
-            (int) $request->user()->getAuthIdentifier(),
-            $data['expected_effect'],
-            $data['effect']
-        );
+        try {
+            $result = $action->execute(
+                $role,
+                $permission,
+                (int) $request->user()->getAuthIdentifier(),
+                $data['expected_effect'],
+                $data['effect']
+            );
+        } catch (RolePermissionResponseException $exception) {
+            throw ValidationException::withMessages($exception->errors);
+        }
 
         return response()->json(['data' => $result]);
     }

@@ -2,10 +2,12 @@
 
 namespace App\Modules\Acceso\Presentation;
 
-use App\Actions\Authorization\ChangeRolePermissionEffectsBatch;
+use App\Modules\Acceso\Application\Actions\ChangeRolePermissionEffectsBatch;
+use App\Modules\Acceso\Application\RolePermissionResponseException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 final class RolePermissionBatchController
 {
@@ -27,11 +29,15 @@ final class RolePermissionBatchController
             ],
         ]);
 
-        $result = $action->execute(
-            $role,
-            (int) $request->user()->getAuthIdentifier(),
-            $data['changes']
-        );
+        try {
+            $result = $action->execute(
+                $role,
+                (int) $request->user()->getAuthIdentifier(),
+                $data['changes']
+            );
+        } catch (RolePermissionResponseException $exception) {
+            throw ValidationException::withMessages($exception->errors);
+        }
 
         return response()->json($result);
     }

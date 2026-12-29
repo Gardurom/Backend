@@ -1,8 +1,10 @@
 <?php
 
-namespace App\Actions\Authorization;
+declare(strict_types=1);
 
-use Illuminate\Validation\ValidationException;
+namespace App\Modules\Acceso\Application\Actions;
+
+use App\Modules\Acceso\Application\RolePermissionResponseException;
 
 final class ChangeRolePermissionEffect
 {
@@ -32,7 +34,7 @@ final class ChangeRolePermissionEffect
         $item = $result['data'][0] ?? null;
 
         if (!is_array($item)) {
-            throw ValidationException::withMessages([
+            throw new RolePermissionResponseException([
                 'effect' => [
                     'La operación no devolvió una regla válida.',
                 ],
@@ -46,7 +48,7 @@ final class ChangeRolePermissionEffect
             (string) $returnedId !== (string) $permissionId
             || $returnedEffect !== $newEffect
         ) {
-            throw ValidationException::withMessages([
+            throw new RolePermissionResponseException([
                 'effect' => [
                     'La respuesta administrativa no coincide con el cambio solicitado.',
                 ],

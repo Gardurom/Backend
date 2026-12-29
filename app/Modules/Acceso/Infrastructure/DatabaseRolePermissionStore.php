@@ -1,13 +1,16 @@
 <?php
 
-namespace App\Actions\Authorization;
+declare(strict_types=1);
 
+namespace App\Modules\Acceso\Infrastructure;
+
+use App\Modules\Acceso\Application\Ports\RolePermissionStore;
+use App\Modules\Acceso\Application\RolePermissionResponseException;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\ValidationException;
 
-final class ChangeRolePermissionEffectsBatch
+final class DatabaseRolePermissionStore implements RolePermissionStore
 {
-    public function execute(
+    public function apply(
         int $roleId,
         int $actorId,
         array $changes
@@ -49,7 +52,7 @@ final class ChangeRolePermissionEffectsBatch
         );
 
         if (!$result || !isset($result->result)) {
-            throw ValidationException::withMessages([
+            throw new RolePermissionResponseException([
                 'changes' => ['No se recibió una confirmación válida.'],
             ]);
         }
@@ -66,7 +69,7 @@ final class ChangeRolePermissionEffectsBatch
             ($decoded['updated'] ?? null) !== count($changes) ||
             !isset($decoded['data']) ||
             !is_array($decoded['data'])) {
-            throw ValidationException::withMessages([
+            throw new RolePermissionResponseException([
                 'changes' => ['Respuesta administrativa inválida.'],
             ]);
         }
