@@ -1,14 +1,17 @@
 <?php
 
-namespace App\Actions\User;
+namespace App\Modules\Acceso\Infrastructure;
+
+use App\Actions\User\RecordUserRoleActivity;
+use App\Modules\Acceso\Application\Ports\UserRoleRemovalStore;
 
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
-class RemoveRole
+final class DatabaseUserRoleRemovalStore implements UserRoleRemovalStore
 {
-    public function execute(int $userId, int $roleId, ?int $actorId = null): bool
+    public function remove(int $userId, int $roleId, ?int $actorId = null): bool
     {
         return DB::transaction(function () use (
             $userId,

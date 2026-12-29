@@ -3,7 +3,7 @@
 namespace App\Modules\Acceso\Presentation;
 
 use App\Actions\User\AssignRole;
-use App\Actions\User\RemoveRole;
+use App\Modules\Acceso\Application\Actions\RemoveRole;
 use App\Modules\Acceso\Application\Actions\ListUserRoles;
 use App\Modules\Acceso\Application\Actions\ResolveUserRoleTarget;
 use Illuminate\Http\JsonResponse;
