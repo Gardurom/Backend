@@ -10,7 +10,7 @@ use App\Modules\Acceso\Presentation\RoleController;
 use App\Modules\Acceso\Presentation\SessionController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\UserProfileController;
-use App\Http\Controllers\Api\UserRoleController;
+use App\Modules\Acceso\Presentation\UserRoleController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
