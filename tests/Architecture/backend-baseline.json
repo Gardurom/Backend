@@ -605,24 +605,6 @@
         },
         {
             "rule": "ARQ-01",
-            "source": "app/Authorization/PermissionDecision.php",
-            "target": "UBICACION_LEGACY",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-01",
-            "source": "app/Authorization/PermissionResolver.php",
-            "target": "UBICACION_LEGACY",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-01",
             "source": "app/Authorization/WorkforceMonitoringDeviceIdentityService.php",
             "target": "UBICACION_LEGACY",
             "count": 1,
@@ -2705,15 +2687,6 @@
             "source": "app/Actions/User/UnassignProfile.php",
             "target": "CAPA_PROHIBIDA:App\\Models\\User",
             "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Authorization/PermissionResolver.php",
-            "target": "CAPA_PROHIBIDA:App\\Models\\User",
-            "count": 4,
             "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
             "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
             "retirement": "Retirar mediante adecuacion modular autorizada y revisada"

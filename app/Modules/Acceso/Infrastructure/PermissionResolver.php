@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Authorization;
+namespace App\Modules\Acceso\Infrastructure;
+
+use App\Modules\Acceso\Domain\PermissionDecision;
 
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
