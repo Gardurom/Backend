@@ -1,9 +1,8 @@
 <?php
 
-namespace App\Http\Middleware;
+namespace App\Modules\Acceso\Presentation\Middleware;
 
-use App\Authorization\PermissionResolver;
-use App\Models\User;
+use App\Modules\Acceso\Application\Ports\MiddlewareAccessPolicy;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -11,7 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsurePermission
 {
     public function __construct(
-        private PermissionResolver $resolver
+        private MiddlewareAccessPolicy $policy
     ) {}
 
     public function handle(
@@ -22,8 +21,7 @@ class EnsurePermission
         $user = $request->user();
 
         if (
-            ! $user instanceof User
-            || ! $this->resolver->allows($user, $permission)
+            ! $this->policy->allows($user, $permission)
         ) {
             abort(403);
         }

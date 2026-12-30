@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Access;
 
-use App\Http\Middleware\EnsureAccessEligibility;
+use App\Modules\Acceso\Presentation\Middleware\EnsureAccessEligibility;
 use App\Models\User;
 use Illuminate\Container\Container;
 use Illuminate\Http\Request;
@@ -26,6 +26,14 @@ final class EnsureAccessEligibilityTest extends TestCase
         $this->previousContainer = Container::getInstance();
 
         $container = new Container();
+        $container->bind(
+            \App\Modules\Identidad\Application\PublicApi\AccessEligibilityContract::class,
+            \App\Access\AccessEligibility::class
+        );
+        $container->bind(
+            \App\Modules\Acceso\Application\Ports\MiddlewareAccessPolicy::class,
+            \App\Modules\Acceso\Infrastructure\DatabaseMiddlewareAccessPolicy::class
+        );
         Container::setInstance($container);
         Facade::setFacadeApplication($container);
         Facade::clearResolvedInstances();

@@ -1,7 +1,7 @@
 <?php
 
 use App\Modules\Acceso\Presentation\Middleware\EnforceAbsoluteSessionTimeout;
-use App\Http\Middleware\EnsurePermission;
+use App\Modules\Acceso\Presentation\Middleware\EnsurePermission;
 use App\Modules\Acceso\Presentation\Middleware\EnsureRecentReauthentication;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -14,6 +14,14 @@ if (!class_exists('App\Http\Middleware\EnforceAbsoluteSessionTimeout', false)) {
 
 if (!class_exists('App\Http\Middleware\EnsureRecentReauthentication', false)) {
     class_alias(\App\Modules\Acceso\Presentation\Middleware\EnsureRecentReauthentication::class, 'App\Http\Middleware\EnsureRecentReauthentication');
+}
+
+if (!class_exists('App\Http\Middleware\EnsureAccessEligibility', false)) {
+    class_alias(\App\Modules\Acceso\Presentation\Middleware\EnsureAccessEligibility::class, 'App\Http\Middleware\EnsureAccessEligibility');
+}
+
+if (!class_exists('App\Http\Middleware\EnsurePermission', false)) {
+    class_alias(\App\Modules\Acceso\Presentation\Middleware\EnsurePermission::class, 'App\Http\Middleware\EnsurePermission');
 }
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -31,7 +39,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->statefulApi();
 
         $middleware->alias([
-            'siga.access' => \App\Http\Middleware\EnsureAccessEligibility::class,
+            'siga.access' => \App\Modules\Acceso\Presentation\Middleware\EnsureAccessEligibility::class,
             'siga.permission' => EnsurePermission::class,
             'siga.reauthenticated' => EnsureRecentReauthentication::class,
             'siga.session.absolute' => EnforceAbsoluteSessionTimeout::class,

@@ -1,8 +1,9 @@
 <?php
 
-namespace App\Http\Middleware;
+namespace App\Modules\Acceso\Presentation\Middleware;
 
-use App\Access\AccessEligibility;
+use App\Modules\Identidad\Application\PublicApi\AccessEligibilityContract;
+use App\Modules\Acceso\Application\Ports\MiddlewareAccessPolicy;
 use App\Modules\Identidad\Application\PublicApi\AccessSubject;
 use Closure;
 use Illuminate\Http\Request;
@@ -16,7 +17,7 @@ final class EnsureAccessEligibility
         $user = $request->user();
         $fresh = $user instanceof AccessSubject ? $user->refreshedAccessSubject() : null;
         $valid = $fresh !== null && $request->hasSession()
-            && app(AccessEligibility::class)->allows($fresh)
+            && app(AccessEligibilityContract::class)->allows($fresh)
             && (string) $request->session()->get('siga_access_version', '')
                 === $fresh->institutionalAccessVersion();
         if (!$valid) {
@@ -33,9 +34,8 @@ final class EnsureAccessEligibility
         $request->setUserResolver(fn () => $fresh);
         try {
             return $next($request);
-        } catch (\Illuminate\Database\QueryException $error) {
-            if (($error->errorInfo[0] ?? '') === '23514'
-                && str_contains($error->getMessage(), 'SIGA_LAST_ADMIN')) {
+        } catch (\Throwable $error) {
+            if (app(MiddlewareAccessPolicy::class)->isLastAdminViolation($error)) {
                 return response()->json([
                     'message' => 'La operación dejaría SIGA sin administrador habilitado.',
                     'code' => 'LAST_ENABLED_ADMIN',
