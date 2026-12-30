@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Access;
 
-use App\Http\Middleware\EnsureRecentReauthentication;
+use App\Modules\Acceso\Presentation\Middleware\EnsureRecentReauthentication;
 use Illuminate\Config\Repository;
 use Illuminate\Container\Container;
 use Illuminate\Contracts\Routing\ResponseFactory;

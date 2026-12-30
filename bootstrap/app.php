@@ -1,12 +1,20 @@
 <?php
 
-use App\Http\Middleware\EnforceAbsoluteSessionTimeout;
+use App\Modules\Acceso\Presentation\Middleware\EnforceAbsoluteSessionTimeout;
 use App\Http\Middleware\EnsurePermission;
-use App\Http\Middleware\EnsureRecentReauthentication;
+use App\Modules\Acceso\Presentation\Middleware\EnsureRecentReauthentication;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+
+if (!class_exists('App\Http\Middleware\EnforceAbsoluteSessionTimeout', false)) {
+    class_alias(\App\Modules\Acceso\Presentation\Middleware\EnforceAbsoluteSessionTimeout::class, 'App\Http\Middleware\EnforceAbsoluteSessionTimeout');
+}
+
+if (!class_exists('App\Http\Middleware\EnsureRecentReauthentication', false)) {
+    class_alias(\App\Modules\Acceso\Presentation\Middleware\EnsureRecentReauthentication::class, 'App\Http\Middleware\EnsureRecentReauthentication');
+}
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(

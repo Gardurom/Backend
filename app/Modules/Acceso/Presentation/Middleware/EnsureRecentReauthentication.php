@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Middleware;
+namespace App\Modules\Acceso\Presentation\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
