@@ -16,6 +16,11 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(
+            \App\Modules\Identidad\Application\PublicApi\AccessEligibilityContract::class,
+            \App\Access\AccessEligibility::class
+        );
+
+        $this->app->bind(
             MexicoGeographyLoader::class,
             static function (Application $app): MexicoGeographyLoader {
                 return new SeedMexicoGeography(

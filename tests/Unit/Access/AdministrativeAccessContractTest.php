@@ -88,7 +88,7 @@ final class AdministrativeAccessContractTest extends TestCase
 
     public function test_enable_controller_requires_explicit_roles_review(): void
     {
-        $source = self::source('app/Http/Controllers/Api/UserAccessController.php');
+        $source = self::source('app/Modules/Acceso/Presentation/UserAccessController.php');
 
         self::assertStringContainsString(
             "'roles_revisados' => ['required', 'accepted']",
@@ -103,7 +103,7 @@ final class AdministrativeAccessContractTest extends TestCase
 
     public function test_disable_controller_uses_disable_operation(): void
     {
-        $source = self::source('app/Http/Controllers/Api/UserAccessController.php');
+        $source = self::source('app/Modules/Acceso/Presentation/UserAccessController.php');
 
         self::assertStringContainsString(
             'execute($request->user(), $user, false, false)',
@@ -113,7 +113,7 @@ final class AdministrativeAccessContractTest extends TestCase
 
     public function test_response_exposes_only_expected_access_fields(): void
     {
-        $source = self::source('app/Http/Controllers/Api/UserAccessController.php');
+        $source = self::source('app/Modules/Acceso/Presentation/UserAccessController.php');
 
         self::assertSame(
             2,

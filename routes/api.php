@@ -267,10 +267,10 @@ Route::post('/personas/{id_persona}/reingreso', [PersonController::class, 'reins
     ]);
 
 
-Route::post('/usuarios/{user}/habilitar', [\App\Http\Controllers\Api\UserAccessController::class, 'enable'])
+Route::post('/usuarios/{user}/habilitar', [\App\Modules\Acceso\Presentation\UserAccessController::class, 'enable'])
     ->whereNumber('user')
     ->middleware(['auth:sanctum', 'siga.session.absolute', 'siga.access', 'siga.permission:usuarios.habilitar', 'siga.reauthenticated']);
-Route::post('/usuarios/{user}/deshabilitar', [\App\Http\Controllers\Api\UserAccessController::class, 'disable'])
+Route::post('/usuarios/{user}/deshabilitar', [\App\Modules\Acceso\Presentation\UserAccessController::class, 'disable'])
     ->whereNumber('user')
     ->middleware(['auth:sanctum', 'siga.session.absolute', 'siga.access', 'siga.permission:usuarios.deshabilitar', 'siga.reauthenticated']);
 
@@ -292,7 +292,7 @@ Route::post(
 // SIGA_F2_RESTRICCIONES_ACCESO
 Route::get(
     '/usuarios/{user}/restricciones',
-    [\App\Http\Controllers\Api\UserAccessRestrictionsController::class, 'show']
+    [\App\Modules\Acceso\Presentation\UserAccessRestrictionsController::class, 'show']
 )->whereNumber('user')->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -302,7 +302,7 @@ Route::get(
 
 Route::put(
     '/usuarios/{user}/restricciones',
-    [\App\Http\Controllers\Api\UserAccessRestrictionsController::class, 'update']
+    [\App\Modules\Acceso\Presentation\UserAccessRestrictionsController::class, 'update']
 )->whereNumber('user')->middleware([
     'auth:sanctum',
     'siga.session.absolute',

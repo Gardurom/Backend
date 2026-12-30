@@ -6,7 +6,7 @@ use App\Modules\Identidad\Application\PublicApi\AccessSubject;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 
-final class AccessEligibility
+final class AccessEligibility implements \App\Modules\Identidad\Application\PublicApi\AccessEligibilityContract
 {
     public function allows(AccessSubject $user): bool
     {
