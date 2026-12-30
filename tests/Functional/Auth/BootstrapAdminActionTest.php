@@ -3,7 +3,7 @@
 namespace Tests\Functional\Auth;
 
 use App\Actions\User\BootstrapAdmin;
-use App\Models\Role;
+use App\Modules\Acceso\Infrastructure\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;

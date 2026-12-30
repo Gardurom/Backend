@@ -24,6 +24,14 @@ if (!class_exists('App\Http\Middleware\EnsurePermission', false)) {
     class_alias(\App\Modules\Acceso\Presentation\Middleware\EnsurePermission::class, 'App\Http\Middleware\EnsurePermission');
 }
 
+if (!class_exists('App\Models\Role', false)) {
+    class_alias(\App\Modules\Acceso\Infrastructure\Models\Role::class, 'App\Models\Role');
+}
+
+if (!class_exists('App\Models\Permission', false)) {
+    class_alias(\App\Modules\Acceso\Infrastructure\Models\Permission::class, 'App\Models\Permission');
+}
+
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',

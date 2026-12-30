@@ -4,7 +4,7 @@ namespace Tests\Functional\Auth;
 
 use App\Actions\User\CatalogoUsuariosPrueba;
 use App\Actions\User\PrepararUsuariosPrueba;
-use App\Models\Role;
+use App\Modules\Acceso\Infrastructure\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;

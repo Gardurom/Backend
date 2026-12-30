@@ -2,8 +2,8 @@
 
 namespace Tests\Functional\Auth;
 
-use App\Models\Permission;
-use App\Models\Role;
+use App\Modules\Acceso\Infrastructure\Models\Permission;
+use App\Modules\Acceso\Infrastructure\Models\Role;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Tests\Functional\FunctionalTestCase;
 
