@@ -2,9 +2,8 @@
 
 namespace App\Actions\User;
 
-use App\Models\Profile;
 use App\Models\User;
-use Illuminate\Support\Facades\DB;
+use App\Modules\Acceso\Application\Actions\UnassignProfile as ModularUnassignProfile;
 
 class UnassignProfile
 {
@@ -12,12 +11,9 @@ class UnassignProfile
         User $user,
         int $profileId
     ): void {
-        Profile::query()
-            ->findOrFail($profileId);
-
-        DB::table('system.user_profiles')
-            ->where('user_id', $user->getKey())
-            ->where('profile_id', $profileId)
-            ->delete();
+        app(ModularUnassignProfile::class)->execute(
+            (int) $user->getKey(),
+            $profileId
+        );
     }
 }
