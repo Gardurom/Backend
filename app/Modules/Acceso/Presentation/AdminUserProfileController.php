@@ -1,12 +1,11 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Modules\Acceso\Presentation;
 
-use App\Http\Controllers\Controller;
 use App\Modules\Acceso\Application\Actions\ListUserProfiles;
 use Illuminate\Http\JsonResponse;
 
-final class AdminUserProfileController extends Controller
+final class AdminUserProfileController
 {
     public function index(int $user, ListUserProfiles $action): JsonResponse
     {
@@ -31,7 +30,7 @@ final class AdminUserProfileController extends Controller
     public function store(
         \Illuminate\Http\Request $request,
         int $user,
-        \App\Actions\User\ManageUserProfiles $manager
+        \App\Modules\Acceso\Application\Actions\ManageUserProfiles $manager
     ): JsonResponse {
         $validated = $request->validate([
             'profile_id' => ['required', 'integer', 'min:1'],
@@ -56,7 +55,7 @@ final class AdminUserProfileController extends Controller
         \Illuminate\Http\Request $request,
         int $user,
         int $profile,
-        \App\Actions\User\ManageUserProfiles $manager
+        \App\Modules\Acceso\Application\Actions\ManageUserProfiles $manager
     ): JsonResponse {
         $removed = $manager->remove(
             $user,

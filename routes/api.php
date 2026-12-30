@@ -9,7 +9,7 @@ use App\Modules\Acceso\Presentation\ProfileController;
 use App\Modules\Acceso\Presentation\RoleController;
 use App\Modules\Acceso\Presentation\SessionController;
 use App\Http\Controllers\Api\UserController;
-use App\Http\Controllers\Api\UserProfileController;
+use App\Modules\Acceso\Presentation\UserProfileController;
 use App\Modules\Acceso\Presentation\UserRoleController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -352,7 +352,7 @@ Route::get(
  */
 Route::get(
     '/usuarios/{user}/perfiles',
-    [\App\Http\Controllers\Api\AdminUserProfileController::class, 'index']
+    [\App\Modules\Acceso\Presentation\AdminUserProfileController::class, 'index']
 )->whereNumber('user')->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -364,7 +364,7 @@ Route::get(
 // Administración de perfiles: autorización independiente de roles.
 Route::post(
     '/usuarios/{user}/perfiles',
-    [\App\Http\Controllers\Api\AdminUserProfileController::class, 'store']
+    [\App\Modules\Acceso\Presentation\AdminUserProfileController::class, 'store']
 )->whereNumber('user')->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -375,7 +375,7 @@ Route::post(
 
 Route::delete(
     '/usuarios/{user}/perfiles/{profile}',
-    [\App\Http\Controllers\Api\AdminUserProfileController::class, 'destroy']
+    [\App\Modules\Acceso\Presentation\AdminUserProfileController::class, 'destroy']
 )->whereNumber('user')->whereNumber('profile')->middleware([
     'auth:sanctum',
     'siga.session.absolute',

@@ -4,7 +4,7 @@ namespace App\Actions\User;
 
 use App\Models\Profile;
 use App\Models\User;
-use Illuminate\Support\Facades\DB;
+use App\Modules\Acceso\Application\Actions\SetDefaultProfile as ModularDefaultProfile;
 
 class SetDefaultProfile
 {
@@ -12,36 +12,9 @@ class SetDefaultProfile
         User $user,
         int $profileId
     ): Profile {
-        $profile = $user
-            ->profiles()
-            ->whereKey($profileId)
-            ->firstOrFail();
-
-        if ((bool) $profile->pivot->is_default) {
-            return $profile;
-        }
-
-        DB::connection()->transaction(
-            function () use (
-                $user,
-                $profileId
-            ): void {
-                DB::table('system.user_profiles')
-                    ->where('user_id', $user->getKey())
-                    ->where('is_default', true)
-                    ->update([
-                        'is_default' => false,
-                        'updated_at' => now(),
-                    ]);
-
-                DB::table('system.user_profiles')
-                    ->where('user_id', $user->getKey())
-                    ->where('profile_id', $profileId)
-                    ->update([
-                        'is_default' => true,
-                        'updated_at' => now(),
-                    ]);
-            }
+        app(ModularDefaultProfile::class)->execute(
+            (int) $user->getKey(),
+            $profileId
         );
 
         return $user
