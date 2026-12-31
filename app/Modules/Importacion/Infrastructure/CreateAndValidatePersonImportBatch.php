@@ -1,14 +1,10 @@
 <?php
 
-namespace App\Actions\Importing\Personas;
+namespace App\Modules\Importacion\Infrastructure;
 
-use App\Actions\Importing\CreateImportBatch;
-use App\Actions\Importing\StageImportRows;
-use App\Importing\InvalidXlsxImportSource;
-use App\Importing\Personas\InvalidPersonImportTemplate;
-use App\Importing\Personas\PersonImportTemplateV2;
-use App\Importing\Readers\XlsxImportSourceReader;
-use App\Models\ImportBatch;
+use App\Modules\Importacion\Domain\InvalidXlsxImportSource;
+use App\Modules\Importacion\Domain\Personas\InvalidPersonImportTemplate;
+use App\Modules\Importacion\Domain\Personas\PersonImportTemplateV2;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -136,7 +132,7 @@ $this->preflight(
                         $field = $aliases[$key];
 
                         if (in_array($field, $mapping, true)) {
-                            throw new \App\Importing\Personas\InvalidPersonImportTemplate(
+                            throw new \App\Modules\Importacion\Domain\Personas\InvalidPersonImportTemplate(
                                 'Encabezados ambiguos para Persona: '.$field.'.'
                             );
                         }
@@ -157,7 +153,7 @@ $this->preflight(
                             && !in_array('curp', $recognized, true)
                         )
                     ) {
-                        throw new \App\Importing\Personas\InvalidPersonImportTemplate(
+                        throw new \App\Modules\Importacion\Domain\Personas\InvalidPersonImportTemplate(
                             'Para importar Personas se necesitan nombres, apellidos y RFC o CURP.'
                         );
                     }
@@ -172,7 +168,7 @@ $this->preflight(
                     $row->rawData[$source] ?? null;
             }
 
-            yield new \App\Importing\ImportSourceRow(
+            yield new \App\Modules\Importacion\Domain\ImportSourceRow(
                 $row->rowNumber,
                 $person
             );

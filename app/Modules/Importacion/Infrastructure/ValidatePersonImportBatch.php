@@ -1,16 +1,11 @@
 <?php
 
-namespace App\Actions\Importing\Personas;
+namespace App\Modules\Importacion\Infrastructure;
 
-use App\Actions\Importing\TransitionImportBatch;
-use App\Importing\ImportBatchStatus;
-use App\Importing\ImportRowStatus;
-use App\Importing\InvalidImportBatchValidation;
-use App\Importing\Personas\PersonImportBatchUniquenessValidator;
-use App\Importing\Personas\PersonImportRowValidationPipeline;
-use App\Importing\Personas\PersonImportTemplateV2;
-use App\Models\ImportBatch;
-use App\Models\ImportRow;
+use App\Modules\Importacion\Domain\ImportBatchStatus;
+use App\Modules\Importacion\Domain\ImportRowStatus;
+use App\Modules\Importacion\Domain\InvalidImportBatchValidation;
+use App\Modules\Importacion\Domain\Personas\PersonImportTemplateV2;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Throwable;

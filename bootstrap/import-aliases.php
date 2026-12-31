@@ -199,3 +199,17 @@ if (!class_exists(\App\Actions\Importing\TransitionImportBatch::class, false)) {
         \App\Actions\Importing\TransitionImportBatch::class
     );
 }
+
+if (!class_exists(\App\Actions\Importing\Personas\CreateAndValidatePersonImportBatch::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Infrastructure\CreateAndValidatePersonImportBatch::class,
+        \App\Actions\Importing\Personas\CreateAndValidatePersonImportBatch::class
+    );
+}
+
+if (!class_exists(\App\Actions\Importing\Personas\ValidatePersonImportBatch::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Infrastructure\ValidatePersonImportBatch::class,
+        \App\Actions\Importing\Personas\ValidatePersonImportBatch::class
+    );
+}
