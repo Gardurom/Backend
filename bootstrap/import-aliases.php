@@ -164,3 +164,17 @@ if (!class_exists(\App\Importing\Personas\PersonImportBatchUniquenessValidator::
         \App\Importing\Personas\PersonImportBatchUniquenessValidator::class
     );
 }
+
+if (!class_exists(\App\Importing\InvalidXlsxImportSource::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Domain\InvalidXlsxImportSource::class,
+        \App\Importing\InvalidXlsxImportSource::class
+    );
+}
+
+if (!class_exists(\App\Importing\Readers\XlsxImportSourceReader::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Infrastructure\XlsxImportSourceReader::class,
+        \App\Importing\Readers\XlsxImportSourceReader::class
+    );
+}

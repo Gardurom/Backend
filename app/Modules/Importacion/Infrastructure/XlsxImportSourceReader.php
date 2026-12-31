@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Importing\Readers;
+namespace App\Modules\Importacion\Infrastructure;
 
-use App\Importing\ImportSourceRow;
-use App\Importing\InvalidXlsxImportSource;
+use App\Modules\Importacion\Domain\ImportSourceRow;
+use App\Modules\Importacion\Domain\InvalidXlsxImportSource;
 use DateInterval;
 use DateTimeInterface;
 use Generator;
