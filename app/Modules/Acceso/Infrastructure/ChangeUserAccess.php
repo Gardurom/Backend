@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Access;
+namespace App\Modules\Acceso\Infrastructure;
 
 use App\Authorization\PermissionResolver;
 use App\Models\User;

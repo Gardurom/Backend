@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Access;
+namespace App\Modules\Acceso\Infrastructure;
 
 use App\Modules\Identidad\Application\PublicApi\AccessSubject;
 use Carbon\CarbonImmutable;

@@ -17,3 +17,17 @@ if (!class_exists(\App\Authorization\PermissionResolver::class, false)) {
         \App\Authorization\PermissionResolver::class
     );
 }
+
+if (!class_exists(\App\Access\AccessEligibility::class, false)) {
+    class_alias(
+        \App\Modules\Acceso\Infrastructure\AccessEligibility::class,
+        \App\Access\AccessEligibility::class
+    );
+}
+
+if (!class_exists(\App\Access\ChangeUserAccess::class, false)) {
+    class_alias(
+        \App\Modules\Acceso\Infrastructure\ChangeUserAccess::class,
+        \App\Access\ChangeUserAccess::class
+    );
+}

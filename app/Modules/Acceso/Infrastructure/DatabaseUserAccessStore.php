@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Modules\Acceso\Infrastructure;
 
-use App\Access\ChangeUserAccess;
 use App\Authorization\PermissionResolver;
 use App\Models\User;
 use App\Modules\Acceso\Application\Ports\UserAccessStore;

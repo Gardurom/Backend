@@ -22,7 +22,7 @@ final class AdministrativeAccessContractTest extends TestCase
 
     public function test_administrative_operation_uses_a_transaction(): void
     {
-        $source = self::source('app/Access/ChangeUserAccess.php');
+        $source = self::source('app/Modules/Acceso/Infrastructure/ChangeUserAccess.php');
 
         self::assertStringContainsString('DB::transaction(', $source);
         self::assertStringContainsString('pg_advisory_xact_lock(73421, 101)', $source);
@@ -31,7 +31,7 @@ final class AdministrativeAccessContractTest extends TestCase
 
     public function test_actor_eligibility_precedes_permission_and_target_lookup(): void
     {
-        $source = self::source('app/Access/ChangeUserAccess.php');
+        $source = self::source('app/Modules/Acceso/Infrastructure/ChangeUserAccess.php');
 
         $eligibility = strpos($source, 'app(AccessEligibility::class)->allows($actor)');
         $permission = strpos($source, 'app(PermissionResolver::class)->allows($actor, $permission)');
@@ -47,7 +47,7 @@ final class AdministrativeAccessContractTest extends TestCase
 
     public function test_enable_and_disable_have_distinct_permissions(): void
     {
-        $source = self::source('app/Access/ChangeUserAccess.php');
+        $source = self::source('app/Modules/Acceso/Infrastructure/ChangeUserAccess.php');
 
         self::assertStringContainsString(
             "'usuarios.habilitar' : 'usuarios.deshabilitar'",
@@ -57,7 +57,7 @@ final class AdministrativeAccessContractTest extends TestCase
 
     public function test_enable_requires_roles_review_and_active_person(): void
     {
-        $source = self::source('app/Access/ChangeUserAccess.php');
+        $source = self::source('app/Modules/Acceso/Infrastructure/ChangeUserAccess.php');
 
         self::assertStringContainsString(
             '$enable && (!$reviewed || !$target->person()->where(\'estatus\', \'ACTIVO\')->exists())',
@@ -72,7 +72,7 @@ final class AdministrativeAccessContractTest extends TestCase
 
     public function test_unchanged_status_returns_before_save(): void
     {
-        $source = self::source('app/Access/ChangeUserAccess.php');
+        $source = self::source('app/Modules/Acceso/Infrastructure/ChangeUserAccess.php');
 
         $noChange = strpos($source, 'if ($target->access_status === $next)');
         $actorContext = strpos($source, "set_config('siga.actor_id'");
