@@ -19,7 +19,7 @@ final class UserProfileManagementContractTest extends TestCase
 
     public function test_profile_management_uses_a_transaction_and_audit(): void
     {
-        $source = $this->source('app/Actions/User/ManageUserProfiles.php');
+        $source = $this->source('app/Modules/Acceso/Infrastructure/Compatibility/ManageUserProfiles.php');
 
         self::assertStringContainsString('DB::transaction(', $source);
         self::assertStringContainsString('lockForUpdate()', $source);
@@ -30,7 +30,7 @@ final class UserProfileManagementContractTest extends TestCase
 
     public function test_default_profile_cannot_be_removed_directly(): void
     {
-        $source = $this->source('app/Actions/User/ManageUserProfiles.php');
+        $source = $this->source('app/Modules/Acceso/Infrastructure/Compatibility/ManageUserProfiles.php');
 
         self::assertStringContainsString(
             'if ((bool) $assignment->is_default)',

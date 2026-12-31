@@ -31,3 +31,45 @@ if (!class_exists(\App\Access\ChangeUserAccess::class, false)) {
         \App\Access\ChangeUserAccess::class
     );
 }
+
+if (!class_exists(\App\Models\Profile::class, false)) {
+    class_alias(
+        \App\Modules\Acceso\Infrastructure\Models\Profile::class,
+        \App\Models\Profile::class
+    );
+}
+
+if (!class_exists(\App\Models\ProfileGroup::class, false)) {
+    class_alias(
+        \App\Modules\Acceso\Infrastructure\Models\ProfileGroup::class,
+        \App\Models\ProfileGroup::class
+    );
+}
+
+if (!class_exists(\App\Actions\User\AssignProfile::class, false)) {
+    class_alias(
+        \App\Modules\Acceso\Infrastructure\Compatibility\AssignProfile::class,
+        \App\Actions\User\AssignProfile::class
+    );
+}
+
+if (!class_exists(\App\Actions\User\UnassignProfile::class, false)) {
+    class_alias(
+        \App\Modules\Acceso\Infrastructure\Compatibility\UnassignProfile::class,
+        \App\Actions\User\UnassignProfile::class
+    );
+}
+
+if (!class_exists(\App\Actions\User\SetDefaultProfile::class, false)) {
+    class_alias(
+        \App\Modules\Acceso\Infrastructure\Compatibility\SetDefaultProfile::class,
+        \App\Actions\User\SetDefaultProfile::class
+    );
+}
+
+if (!class_exists(\App\Actions\User\ManageUserProfiles::class, false)) {
+    class_alias(
+        \App\Modules\Acceso\Infrastructure\Compatibility\ManageUserProfiles::class,
+        \App\Actions\User\ManageUserProfiles::class
+    );
+}

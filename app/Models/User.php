@@ -86,7 +86,7 @@ class User extends Authenticatable implements AccessSubject
     public function profiles(): BelongsToMany
     {
         return $this->belongsToMany(
-            Profile::class,
+            \App\Modules\Acceso\Infrastructure\Models\Profile::class,
             'system.user_profiles',
             'user_id',
             'profile_id'

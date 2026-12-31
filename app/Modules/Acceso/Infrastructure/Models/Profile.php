@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App\Modules\Acceso\Infrastructure\Models;
 
 use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 

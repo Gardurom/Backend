@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Actions\User;
+namespace App\Modules\Acceso\Infrastructure\Compatibility;
 
-use App\Models\Profile;
+use App\Modules\Acceso\Infrastructure\Models\Profile;
 use App\Models\User;
 use App\Modules\Acceso\Application\Actions\AssignProfile as ModularAssignProfile;
 

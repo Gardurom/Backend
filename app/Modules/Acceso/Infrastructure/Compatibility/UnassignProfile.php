@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Actions\User;
+namespace App\Modules\Acceso\Infrastructure\Compatibility;
 
 use App\Models\User;
 use App\Modules\Acceso\Application\Actions\UnassignProfile as ModularUnassignProfile;
