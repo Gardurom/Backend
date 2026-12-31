@@ -14,6 +14,11 @@ final class PersonasServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->bind(
+            \App\Modules\Personas\Application\Ports\PersonDirectoryReader::class,
+            EloquentPersonDirectoryReader::class
+        );
+
         $this->app->singleton(
             \App\Modules\Identidad\Application\PublicApi\PersonModelType::class,
             static fn () => new \App\Modules\Identidad\Application\PublicApi\PersonModelType(

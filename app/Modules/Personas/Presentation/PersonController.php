@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Modules\Personas\Presentation;
 
 use App\Actions\Persona\FindPerson;
 use App\Actions\Persona\FindPersonRegistrationOrigin;
@@ -8,38 +8,19 @@ use App\Actions\Persona\RegisterPerson;
 use App\Actions\Persona\ReinstatePerson;
 use App\Actions\Persona\UpdatePerson;
 use App\Actions\Persona\WithdrawPerson;
-use App\Http\Controllers\Controller;
-use App\Models\Person;
+use App\Modules\Personas\Application\Actions\ListPersons;
 use App\Persona\PersonInputRules;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
-class PersonController extends Controller
+class PersonController
 {
-    public function index(): JsonResponse
+    public function index(?ListPersons $listPersons = null): JsonResponse
     {
-        $persons = Person::query()
-            ->select([
-                'id_persona',
-                'num_expediente',
-                'nombres',
-                'apellido_paterno',
-                'apellido_materno',
-                'estatus',
-            ])
-            ->orderBy('num_expediente')
-            ->paginate(20);
+        $listPersons ??= app(ListPersons::class);
 
-        return response()->json([
-            'data' => $persons->items(),
-            'meta' => [
-                'current_page' => $persons->currentPage(),
-                'per_page' => $persons->perPage(),
-                'last_page' => $persons->lastPage(),
-                'total' => $persons->total(),
-            ],
-        ]);
+        return new JsonResponse($listPersons->execute());
     }
 
     public function store(
@@ -82,8 +63,7 @@ class PersonController extends Controller
         string $idPersona,
         UpdatePerson $updatePerson
     ): JsonResponse {
-        $currentPerson = Person::query()
-            ->findOrFail($idPersona);
+        $currentPerson = app(FindPerson::class)->execute($idPersona);
 
         $validated = $request->validate(
             PersonInputRules::forUpdate()

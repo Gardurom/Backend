@@ -3,7 +3,7 @@
 use App\Authorization\PermissionResolver;
 use App\Modules\Acceso\Presentation\BulkUserRoleController;
 use App\Modules\Acceso\Presentation\BulkUserRoleRemovalController;
-use App\Http\Controllers\Api\PersonController;
+use App\Modules\Personas\Presentation\PersonController;
 use App\Http\Controllers\Api\PersonImportController;
 use App\Modules\Acceso\Presentation\ProfileController;
 use App\Modules\Acceso\Presentation\RoleController;

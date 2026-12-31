@@ -45,3 +45,10 @@ if (!class_exists(\App\Actions\Persona\ReinstatePerson::class, false)) {
         \App\Actions\Persona\ReinstatePerson::class
     );
 }
+
+if (!class_exists(\App\Http\Controllers\Api\PersonController::class, false)) {
+    class_alias(
+        \App\Modules\Personas\Presentation\PersonController::class,
+        \App\Http\Controllers\Api\PersonController::class
+    );
+}
