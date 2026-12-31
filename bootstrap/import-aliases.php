@@ -143,3 +143,24 @@ if (!class_exists(\App\Importing\Personas\PersonImportRowValidationPipeline::cla
         \App\Importing\Personas\PersonImportRowValidationPipeline::class
     );
 }
+
+if (!class_exists(\App\Models\ImportBatch::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Infrastructure\ImportBatch::class,
+        \App\Models\ImportBatch::class
+    );
+}
+
+if (!class_exists(\App\Models\ImportRow::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Infrastructure\ImportRow::class,
+        \App\Models\ImportRow::class
+    );
+}
+
+if (!class_exists(\App\Importing\Personas\PersonImportBatchUniquenessValidator::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Infrastructure\PersonImportBatchUniquenessValidator::class,
+        \App\Importing\Personas\PersonImportBatchUniquenessValidator::class
+    );
+}

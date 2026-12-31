@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Importing\Personas;
+namespace App\Modules\Importacion\Infrastructure;
 
-use App\Importing\ImportRowStatus;
+use App\Modules\Importacion\Domain\ImportRowStatus;
 use Illuminate\Support\Facades\DB;
 
 final class PersonImportBatchUniquenessValidator

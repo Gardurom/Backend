@@ -1,8 +1,9 @@
 <?php
 
-namespace App\Models;
+namespace App\Modules\Importacion\Infrastructure;
 
-use App\Importing\ImportBatchStatus;
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
+use App\Modules\Importacion\Domain\ImportBatchStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -63,7 +64,7 @@ class ImportBatch extends Model
     public function createdBy(): BelongsTo
     {
         return $this->belongsTo(
-            User::class,
+            app(AccountModelType::class)->model,
             'created_by',
             'id'
         );
