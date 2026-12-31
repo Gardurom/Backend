@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Importing;
+namespace App\Modules\Importacion\Domain;
 
 enum ImportRowStatus: string
 {

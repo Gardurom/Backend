@@ -108,3 +108,5 @@ if (!class_exists(\App\Actions\User\PrepararUsuariosPrueba::class, false)) {
         \App\Actions\User\PrepararUsuariosPrueba::class
     );
 }
+
+require_once __DIR__.'/import-aliases.php';
