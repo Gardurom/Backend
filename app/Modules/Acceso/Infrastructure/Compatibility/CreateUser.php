@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Actions\User;
+namespace App\Modules\Acceso\Infrastructure\Compatibility;
 
 use App\Modules\AltaCuenta\Application\PublicApi\AccountCreationPersonReader;
 use App\Models\User;

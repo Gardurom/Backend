@@ -73,3 +73,38 @@ if (!class_exists(\App\Actions\User\ManageUserProfiles::class, false)) {
         \App\Actions\User\ManageUserProfiles::class
     );
 }
+
+if (!class_exists(\App\Actions\User\AssignRole::class, false)) {
+    class_alias(
+        \App\Modules\Acceso\Infrastructure\Compatibility\AssignRole::class,
+        \App\Actions\User\AssignRole::class
+    );
+}
+
+if (!class_exists(\App\Actions\User\BootstrapAdmin::class, false)) {
+    class_alias(
+        \App\Modules\Acceso\Infrastructure\Compatibility\BootstrapAdmin::class,
+        \App\Actions\User\BootstrapAdmin::class
+    );
+}
+
+if (!class_exists(\App\Actions\User\CatalogoUsuariosPrueba::class, false)) {
+    class_alias(
+        \App\Modules\Acceso\Infrastructure\Compatibility\CatalogoUsuariosPrueba::class,
+        \App\Actions\User\CatalogoUsuariosPrueba::class
+    );
+}
+
+if (!class_exists(\App\Actions\User\CreateUser::class, false)) {
+    class_alias(
+        \App\Modules\Acceso\Infrastructure\Compatibility\CreateUser::class,
+        \App\Actions\User\CreateUser::class
+    );
+}
+
+if (!class_exists(\App\Actions\User\PrepararUsuariosPrueba::class, false)) {
+    class_alias(
+        \App\Modules\Acceso\Infrastructure\Compatibility\PrepararUsuariosPrueba::class,
+        \App\Actions\User\PrepararUsuariosPrueba::class
+    );
+}

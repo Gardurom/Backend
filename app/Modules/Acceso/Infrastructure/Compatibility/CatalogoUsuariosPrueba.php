@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Actions\User;
+namespace App\Modules\Acceso\Infrastructure\Compatibility;
 
 final class CatalogoUsuariosPrueba
 {
