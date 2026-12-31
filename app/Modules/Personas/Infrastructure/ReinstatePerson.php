@@ -1,15 +1,15 @@
 <?php
 
-namespace App\Actions\Persona;
+namespace App\Modules\Personas\Infrastructure;
 
 use App\Models\Person;
 use Illuminate\Support\Facades\DB;
 
-class WithdrawPerson
+class ReinstatePerson
 {
     /**
-     * Da de baja a una Persona y registra la auditoría
-     * dentro de la misma transacción.
+     * Reingresa a una Persona dada de baja y registra
+     * la auditoría dentro de la misma transacción.
      */
     public function execute(
         int $userId,
@@ -19,9 +19,11 @@ class WithdrawPerson
             function () use ($userId, $personId): Person {
                 DB::select('SELECT pg_advisory_xact_lock(73421, 101)');
                 DB::select("SELECT set_config('siga.actor_id', ?, true)", [(string) $userId]);
-                $person = Person::query()->lockForUpdate()->findOrFail($personId);
+                $person = Person::query()
+                    ->lockForUpdate()
+                    ->findOrFail($personId);
 
-                if ($person->estatus === 'BAJA') {
+                if ($person->estatus !== 'BAJA') {
                     return $person;
                 }
 
@@ -30,22 +32,22 @@ class WithdrawPerson
                     'fecha_baja' => $person->fecha_baja?->toISOString(),
                 ];
 
-                $person->estatus = 'BAJA';
-                $person->fecha_baja = now();
+                $person->estatus = 'ACTIVO';
+                $person->fecha_baja = null;
 
                 $person->save();
                 $person->refresh();
 
                 $new = [
                     'estatus' => $person->estatus,
-                    'fecha_baja' => $person->fecha_baja?->toISOString(),
+                    'fecha_baja' => null,
                 ];
 
                 DB::table('system.activities')->insert([
                     'id_usuario' => $userId,
                     'entidad' => 'PERSONA',
                     'id_entidad' => (string) $person->getKey(),
-                    'accion' => 'BAJA',
+                    'accion' => 'REINGRESO',
                     'datos_anteriores' => json_encode(
                         $previous,
                         JSON_THROW_ON_ERROR

@@ -31,3 +31,17 @@ if (!class_exists(\App\Actions\Persona\UpdatePerson::class, false)) {
         \App\Actions\Persona\UpdatePerson::class
     );
 }
+
+if (!class_exists(\App\Actions\Persona\WithdrawPerson::class, false)) {
+    class_alias(
+        \App\Modules\Personas\Infrastructure\WithdrawPerson::class,
+        \App\Actions\Persona\WithdrawPerson::class
+    );
+}
+
+if (!class_exists(\App\Actions\Persona\ReinstatePerson::class, false)) {
+    class_alias(
+        \App\Modules\Personas\Infrastructure\ReinstatePerson::class,
+        \App\Actions\Persona\ReinstatePerson::class
+    );
+}
