@@ -1,8 +1,7 @@
 <?php
 
-namespace App\Actions\Importing;
+namespace App\Modules\Importacion\Infrastructure;
 
-use App\Models\ImportBatch;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;

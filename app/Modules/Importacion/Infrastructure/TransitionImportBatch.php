@@ -1,10 +1,9 @@
 <?php
 
-namespace App\Actions\Importing;
+namespace App\Modules\Importacion\Infrastructure;
 
-use App\Importing\ImportBatchStatus;
-use App\Importing\InvalidImportBatchTransition;
-use App\Models\ImportBatch;
+use App\Modules\Importacion\Domain\ImportBatchStatus;
+use App\Modules\Importacion\Domain\InvalidImportBatchTransition;
 use Illuminate\Support\Facades\DB;
 
 class TransitionImportBatch

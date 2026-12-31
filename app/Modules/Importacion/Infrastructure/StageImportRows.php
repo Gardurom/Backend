@@ -1,11 +1,10 @@
 <?php
 
-namespace App\Actions\Importing;
+namespace App\Modules\Importacion\Infrastructure;
 
-use App\Importing\ImportBatchStatus;
-use App\Importing\ImportSourceRow;
-use App\Importing\InvalidImportBatchStaging;
-use App\Models\ImportBatch;
+use App\Modules\Importacion\Domain\ImportBatchStatus;
+use App\Modules\Importacion\Domain\ImportSourceRow;
+use App\Modules\Importacion\Domain\InvalidImportBatchStaging;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 

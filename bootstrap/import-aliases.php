@@ -178,3 +178,24 @@ if (!class_exists(\App\Importing\Readers\XlsxImportSourceReader::class, false)) 
         \App\Importing\Readers\XlsxImportSourceReader::class
     );
 }
+
+if (!class_exists(\App\Actions\Importing\CreateImportBatch::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Infrastructure\CreateImportBatch::class,
+        \App\Actions\Importing\CreateImportBatch::class
+    );
+}
+
+if (!class_exists(\App\Actions\Importing\StageImportRows::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Infrastructure\StageImportRows::class,
+        \App\Actions\Importing\StageImportRows::class
+    );
+}
+
+if (!class_exists(\App\Actions\Importing\TransitionImportBatch::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Infrastructure\TransitionImportBatch::class,
+        \App\Actions\Importing\TransitionImportBatch::class
+    );
+}
