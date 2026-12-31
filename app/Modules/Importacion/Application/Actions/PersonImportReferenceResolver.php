@@ -1,6 +1,9 @@
 <?php
 
-namespace App\Importing\Personas;
+namespace App\Modules\Importacion\Application\Actions;
+
+use App\Modules\Importacion\Application\Ports\PersonImportReferenceLookup;
+use App\Modules\Importacion\Domain\Personas\PersonImportReferenceResolutionResult;
 
 final class PersonImportReferenceResolver
 {

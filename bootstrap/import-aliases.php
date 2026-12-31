@@ -94,3 +94,24 @@ if (!class_exists(\App\Importing\Personas\PersonImportReferenceResolutionResult:
         \App\Importing\Personas\PersonImportReferenceResolutionResult::class
     );
 }
+
+if (!interface_exists(\App\Importing\Personas\PersonImportReferenceLookup::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Application\Ports\PersonImportReferenceLookup::class,
+        \App\Importing\Personas\PersonImportReferenceLookup::class
+    );
+}
+
+if (!class_exists(\App\Importing\Personas\PersonImportReferenceResolver::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Application\Actions\PersonImportReferenceResolver::class,
+        \App\Importing\Personas\PersonImportReferenceResolver::class
+    );
+}
+
+if (!class_exists(\App\Importing\Personas\DatabasePersonImportReferenceLookup::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Infrastructure\DatabasePersonImportReferenceLookup::class,
+        \App\Importing\Personas\DatabasePersonImportReferenceLookup::class
+    );
+}

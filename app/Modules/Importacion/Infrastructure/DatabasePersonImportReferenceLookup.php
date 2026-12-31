@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Importing\Personas;
+namespace App\Modules\Importacion\Infrastructure;
+
+use App\Modules\Importacion\Application\Ports\PersonImportReferenceLookup;
 
 use Illuminate\Database\ConnectionInterface;
 

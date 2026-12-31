@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Importing\Personas;
+namespace App\Modules\Importacion\Application\Ports;
 
 interface PersonImportReferenceLookup
 {
