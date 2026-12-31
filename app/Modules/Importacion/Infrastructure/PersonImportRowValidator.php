@@ -1,8 +1,10 @@
 <?php
 
-namespace App\Importing\Personas;
+namespace App\Modules\Importacion\Infrastructure;
 
-use App\Persona\PersonFieldRules;
+use App\Modules\Identidad\Application\PublicApi\PersonFieldRules;
+use App\Modules\Importacion\Domain\Personas\PersonImportTemplateV2;
+use App\Modules\Importacion\Domain\Personas\PersonImportRowValidationResult;
 use Illuminate\Contracts\Validation\Factory;
 
 final class PersonImportRowValidator

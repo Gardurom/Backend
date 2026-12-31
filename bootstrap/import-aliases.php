@@ -115,3 +115,31 @@ if (!class_exists(\App\Importing\Personas\DatabasePersonImportReferenceLookup::c
         \App\Importing\Personas\DatabasePersonImportReferenceLookup::class
     );
 }
+
+if (!class_exists(\App\Persona\PersonFieldRules::class, false)) {
+    class_alias(
+        \App\Modules\Identidad\Application\PublicApi\PersonFieldRules::class,
+        \App\Persona\PersonFieldRules::class
+    );
+}
+
+if (!class_exists(\App\Persona\PersonInputRules::class, false)) {
+    class_alias(
+        \App\Modules\Identidad\Application\PublicApi\PersonInputRules::class,
+        \App\Persona\PersonInputRules::class
+    );
+}
+
+if (!class_exists(\App\Importing\Personas\PersonImportRowValidator::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Infrastructure\PersonImportRowValidator::class,
+        \App\Importing\Personas\PersonImportRowValidator::class
+    );
+}
+
+if (!class_exists(\App\Importing\Personas\PersonImportRowValidationPipeline::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Infrastructure\PersonImportRowValidationPipeline::class,
+        \App\Importing\Personas\PersonImportRowValidationPipeline::class
+    );
+}

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Persona;
+namespace App\Modules\Identidad\Application\PublicApi;
 
 final class PersonFieldRules
 {
