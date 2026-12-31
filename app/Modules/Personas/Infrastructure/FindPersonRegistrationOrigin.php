@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Actions\Persona;
+namespace App\Modules\Personas\Infrastructure;
 
 use App\Models\Person;
 use Illuminate\Support\Facades\DB;

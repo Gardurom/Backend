@@ -110,3 +110,5 @@ if (!class_exists(\App\Actions\User\PrepararUsuariosPrueba::class, false)) {
 }
 
 require_once __DIR__.'/import-aliases.php';
+
+require_once __DIR__.'/person-aliases.php';
