@@ -59,3 +59,38 @@ if (!class_exists(\App\Importing\InvalidImportBatchValidation::class, false)) {
         \App\Importing\InvalidImportBatchValidation::class
     );
 }
+
+if (!class_exists(\App\Importing\Personas\InvalidPersonImportTemplate::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Domain\Personas\InvalidPersonImportTemplate::class,
+        \App\Importing\Personas\InvalidPersonImportTemplate::class
+    );
+}
+
+if (!class_exists(\App\Importing\Personas\PersonImportValueNormalizer::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Domain\Personas\PersonImportValueNormalizer::class,
+        \App\Importing\Personas\PersonImportValueNormalizer::class
+    );
+}
+
+if (!class_exists(\App\Importing\Personas\PersonImportTemplateV2::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Domain\Personas\PersonImportTemplateV2::class,
+        \App\Importing\Personas\PersonImportTemplateV2::class
+    );
+}
+
+if (!class_exists(\App\Importing\Personas\PersonImportRowValidationResult::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Domain\Personas\PersonImportRowValidationResult::class,
+        \App\Importing\Personas\PersonImportRowValidationResult::class
+    );
+}
+
+if (!class_exists(\App\Importing\Personas\PersonImportReferenceResolutionResult::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Domain\Personas\PersonImportReferenceResolutionResult::class,
+        \App\Importing\Personas\PersonImportReferenceResolutionResult::class
+    );
+}

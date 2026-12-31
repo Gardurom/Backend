@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Importing\Personas;
+namespace App\Modules\Importacion\Domain\Personas;
 
 final class PersonImportTemplateV2
 {
