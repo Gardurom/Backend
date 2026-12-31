@@ -1,6 +1,9 @@
 <?php
 
-namespace App\Geography;
+namespace App\Modules\Geografia\Infrastructure;
+
+use App\Modules\Geografia\Application\Ports\MexicoGeographyLoader;
+use App\Modules\Geografia\Domain\MexicoGeographyCatalog;
 
 use Illuminate\Database\ConnectionInterface;
 use RuntimeException;

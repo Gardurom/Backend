@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Geography;
+namespace App\Modules\Geografia\Domain;
 
 final class MexicoGeographyCatalog
 {
