@@ -24,3 +24,10 @@ if (!class_exists(\App\Geography\SeedMexicoGeography::class, false)) {
         \App\Geography\SeedMexicoGeography::class
     );
 }
+
+if (!class_exists(\App\Console\Commands\SeedMexicoGeographyCommand::class, false)) {
+    class_alias(
+        \App\Modules\Geografia\Presentation\Console\SeedMexicoGeographyCommand::class,
+        \App\Console\Commands\SeedMexicoGeographyCommand::class
+    );
+}
