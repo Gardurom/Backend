@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Models;
+namespace App\Modules\EstadoFuerza\Infrastructure\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-final class WorkforceGeofenceVersion extends Model
+final class WorkforceRouteVersion extends Model
 {
     protected $table =
-        'institutional.workforce_geofence_versions';
+        'institutional.workforce_route_versions';
 
     protected $primaryKey = 'id_version';
 
@@ -25,7 +25,7 @@ final class WorkforceGeofenceVersion extends Model
     ];
 
     protected $fillable = [
-        'id_geocerca',
+        'id_ruta',
         'id_version_anterior',
         'id_unidad',
         'nombre',
@@ -45,12 +45,12 @@ final class WorkforceGeofenceVersion extends Model
         ];
     }
 
-    public function geofence(): BelongsTo
+    public function route(): BelongsTo
     {
         return $this->belongsTo(
-            WorkforceGeofence::class,
-            'id_geocerca',
-            'id_geocerca'
+            WorkforceRoute::class,
+            'id_ruta',
+            'id_ruta'
         );
     }
 

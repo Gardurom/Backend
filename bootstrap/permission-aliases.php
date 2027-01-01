@@ -116,3 +116,5 @@ require_once __DIR__.'/person-aliases.php';
 require_once __DIR__.'/geography-aliases.php';
 
 require_once __DIR__.'/workforce-monitoring-aliases.php';
+
+require_once __DIR__.'/workforce-model-aliases.php';

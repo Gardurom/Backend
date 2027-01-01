@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace App\Models;
+namespace App\Modules\EstadoFuerza\Infrastructure\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-final class WorkforceRoute extends Model
+final class WorkforceGeofence extends Model
 {
     protected $table =
-        'institutional.workforce_routes';
+        'institutional.workforce_geofences';
 
-    protected $primaryKey = 'id_ruta';
+    protected $primaryKey = 'id_geocerca';
 
     public $incrementing = false;
 
@@ -35,9 +35,9 @@ final class WorkforceRoute extends Model
     public function versions(): HasMany
     {
         return $this->hasMany(
-            WorkforceRouteVersion::class,
-            'id_ruta',
-            'id_ruta'
+            WorkforceGeofenceVersion::class,
+            'id_geocerca',
+            'id_geocerca'
         );
     }
 }

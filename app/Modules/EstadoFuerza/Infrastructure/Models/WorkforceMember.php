@@ -1,6 +1,9 @@
 <?php
 
-namespace App\Models;
+namespace App\Modules\EstadoFuerza\Infrastructure\Models;
+
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
+use App\Modules\Identidad\Application\PublicApi\PersonModelType;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -32,7 +35,7 @@ class WorkforceMember extends Model
     public function person(): BelongsTo
     {
         return $this->belongsTo(
-            Person::class,
+            app(PersonModelType::class)->model,
             'id_persona',
             'id_persona'
         );
@@ -41,7 +44,7 @@ class WorkforceMember extends Model
     public function createdBy(): BelongsTo
     {
         return $this->belongsTo(
-            User::class,
+            app(AccountModelType::class)->model,
             'creado_por_usuario_id',
             'id'
         );
@@ -50,7 +53,7 @@ class WorkforceMember extends Model
     public function updatedBy(): BelongsTo
     {
         return $this->belongsTo(
-            User::class,
+            app(AccountModelType::class)->model,
             'actualizado_por_usuario_id',
             'id'
         );
