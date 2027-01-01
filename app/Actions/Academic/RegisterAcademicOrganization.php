@@ -2,7 +2,7 @@
 
 namespace App\Actions\Academic;
 
-use App\Authorization\PermissionResolver;
+use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
@@ -64,7 +64,7 @@ final class RegisterAcademicOrganization
     private function authorize(User $actor): void
     {
         abort_unless(
-            app(PermissionResolver::class)->allows(
+            app(PermissionChecks::class)->allowsFor(
                 $actor,
                 'academico.organizacion.registrar'
             ),

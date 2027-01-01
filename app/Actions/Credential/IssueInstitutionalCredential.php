@@ -2,7 +2,7 @@
 
 namespace App\Actions\Credential;
 
-use App\Authorization\PermissionResolver;
+use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
 use App\Models\InstitutionalCredential;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -13,7 +13,7 @@ use RuntimeException;
 final class IssueInstitutionalCredential
 {
     public function __construct(
-        private readonly PermissionResolver $permissions
+        private readonly PermissionChecks $permissions
     ) {
     }
 
@@ -49,7 +49,7 @@ final class IssueInstitutionalCredential
             );
         }
 
-        if (! $this->permissions->allows($actor, 'credenciales.emitir')) {
+        if (! $this->permissions->allowsFor($actor, 'credenciales.emitir')) {
             throw new RuntimeException(
                 'El usuario no tiene permiso para emitir credenciales.'
             );

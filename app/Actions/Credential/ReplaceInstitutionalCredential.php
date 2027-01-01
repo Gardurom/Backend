@@ -2,7 +2,7 @@
 
 namespace App\Actions\Credential;
 
-use App\Authorization\PermissionResolver;
+use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
 use App\Models\InstitutionalCredential;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -13,7 +13,7 @@ use RuntimeException;
 final class ReplaceInstitutionalCredential
 {
     public function __construct(
-        private readonly PermissionResolver $permissions
+        private readonly PermissionChecks $permissions
     ) {
     }
 
@@ -58,8 +58,8 @@ final class ReplaceInstitutionalCredential
         }
 
         if (
-            ! $this->permissions->allows($actor, 'credenciales.emitir')
-            || ! $this->permissions->allows($actor, 'credenciales.revocar')
+            ! $this->permissions->allowsFor($actor, 'credenciales.emitir')
+            || ! $this->permissions->allowsFor($actor, 'credenciales.revocar')
         ) {
             throw new RuntimeException(
                 'Se requieren permisos de emision y revocacion.'

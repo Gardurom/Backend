@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Authorization\PermissionResolver;
+use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -13,7 +13,7 @@ final class PersonCredentialQrController
 {
     public function __invoke(
         Request $request,
-        PermissionResolver $permissions
+        PermissionChecks $permissions
     ): JsonResponse {
         $actor = $request->user();
 
@@ -26,7 +26,7 @@ final class PersonCredentialQrController
         if (
             $actor->getKey() === null
             || $actor->access_status !== 'HABILITADO'
-            || ! $permissions->allows(
+            || ! $permissions->allowsFor(
                 $actor,
                 'credenciales.validar'
             )

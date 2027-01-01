@@ -2,7 +2,7 @@
 
 namespace App\Actions\Credential;
 
-use App\Authorization\PermissionResolver;
+use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
@@ -13,7 +13,7 @@ use RuntimeException;
 final class RevokeInstitutionalCredential
 {
     public function __construct(
-        private readonly PermissionResolver $permissions,
+        private readonly PermissionChecks $permissions,
     ) {
     }
 
@@ -22,7 +22,7 @@ final class RevokeInstitutionalCredential
         string $credentialId,
         string $reason
     ): void {
-        if (! $this->permissions->allows(
+        if (! $this->permissions->allowsFor(
             $actor,
             'credenciales.revocar'
         )) {

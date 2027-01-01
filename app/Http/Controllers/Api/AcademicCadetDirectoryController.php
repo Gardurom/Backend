@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Authorization\PermissionResolver;
+use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -17,7 +17,7 @@ final class AcademicCadetDirectoryController
 
         abort_unless($actor instanceof User, 401);
 
-        $permissions = app(PermissionResolver::class);
+        $permissions = app(PermissionChecks::class);
 
         foreach ([
             'personas.ver',
@@ -25,15 +25,15 @@ final class AcademicCadetDirectoryController
             'academico.participantes.ver',
         ] as $permission) {
             abort_unless(
-                $permissions->allows($actor, $permission),
+                $permissions->allowsFor($actor, $permission),
                 403
             );
         }
 
-        $canUsers = $permissions->allows($actor, 'usuarios.ver');
+        $canUsers = $permissions->allowsFor($actor, 'usuarios.ver');
 
         $canProfiles = $canUsers
-            && $permissions->allows($actor, 'perfiles.ver');
+            && $permissions->allowsFor($actor, 'perfiles.ver');
 
         $filters = $request->validate([
             'q' => ['nullable', 'string', 'max:100'],

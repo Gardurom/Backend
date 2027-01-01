@@ -2,7 +2,7 @@
 
 namespace App\Actions\Credential;
 
-use App\Authorization\PermissionResolver;
+use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -11,7 +11,7 @@ use RuntimeException;
 final class ValidateInstitutionalCredentialQr
 {
     public function __construct(
-        private readonly PermissionResolver $permissions
+        private readonly PermissionChecks $permissions
     ) {
     }
 
@@ -35,7 +35,7 @@ final class ValidateInstitutionalCredentialQr
             );
         }
 
-        if (!$this->permissions->allows($actor, 'credenciales.validar')) {
+        if (!$this->permissions->allowsFor($actor, 'credenciales.validar')) {
             throw new RuntimeException(
                 'El usuario no tiene permiso para validar credenciales.'
             );

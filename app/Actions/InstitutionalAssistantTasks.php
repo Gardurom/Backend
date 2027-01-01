@@ -6,7 +6,7 @@ namespace App\Actions;
 
 use App\Models\Person;
 use App\Models\User;
-use App\Authorization\PermissionResolver;
+use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
 use Illuminate\Support\Facades\DB;
 
 final class InstitutionalAssistantTasks
@@ -17,11 +17,11 @@ final class InstitutionalAssistantTasks
         $message = trim(preg_replace('/[^a-z ]+/', ' ', $message) ?? '');
         $message = preg_replace('/\s+/', ' ', $message);
 
-        $resolver = app(PermissionResolver::class);
+        $resolver = app(PermissionChecks::class);
 
         $require = function (array $permissions) use ($resolver, $actor) {
             foreach ($permissions as $permission) {
-                abort_unless($resolver->allows($actor, $permission), 403);
+                abort_unless($resolver->allowsFor($actor, $permission), 403);
             }
         };
 
@@ -190,7 +190,7 @@ final class InstitutionalAssistantTasks
         }
 
         if ($kind === 'modulos') {
-            $permissions = $resolver->effectivePermissions($user);
+            $permissions = $resolver->effectivePermissionsFor($user);
             $has = fn ($p) => in_array($p, $permissions, true);
 
             $catalog = [
@@ -269,8 +269,8 @@ final class InstitutionalAssistantTasks
             'data' => null,
         ];
 
-        $resolver = app(PermissionResolver::class);
-        abort_unless($resolver->allows($user, 'personas.ver'), 403);
+        $resolver = app(PermissionChecks::class);
+        abort_unless($resolver->allowsFor($user, 'personas.ver'), 403);
 
         if (strlen($name) > 150 ||
             !preg_match('/^[a-z]+(?: [a-z]+){1,7}$/D', $name)) {
@@ -345,7 +345,7 @@ final class InstitutionalAssistantTasks
             'Forma de registro: '.($origin['forma_registro'] ?? 'No determinada'),
         ];
 
-        if ($resolver->allows($user, 'usuarios.ver')) {
+        if ($resolver->allowsFor($user, 'usuarios.ver')) {
             $lines[] = '';
             $lines[] = 'CUENTA INSTITUCIONAL';
             $lines[] = $person->user()->exists()
@@ -353,7 +353,7 @@ final class InstitutionalAssistantTasks
                 : 'Cuenta de usuario vinculada: No.';
         }
 
-        if ($resolver->allows($user, 'credenciales.emitir')) {
+        if ($resolver->allowsFor($user, 'credenciales.emitir')) {
             $request = \Illuminate\Http\Request::create('/', 'GET');
             $request->setUserResolver(fn () => $user);
 
@@ -428,9 +428,9 @@ final class InstitutionalAssistantTasks
             ];
         }
 
-        $resolver = app(PermissionResolver::class);
+        $resolver = app(PermissionChecks::class);
         foreach ($domains as $domain) {
-            abort_unless($resolver->allows($user, $domain.'.ver'), 403);
+            abort_unless($resolver->allowsFor($user, $domain.'.ver'), 403);
         }
 
         $rows = [];
@@ -493,11 +493,11 @@ final class InstitutionalAssistantTasks
 
     public function diagnostic(User $user): string
     {
-        $resolver = app(PermissionResolver::class);
+        $resolver = app(PermissionChecks::class);
 
         abort_unless(
-            $resolver->allows($user, 'personas.ver') &&
-            $resolver->allows($user, 'eventos.ver'), 403
+            $resolver->allowsFor($user, 'personas.ver') &&
+            $resolver->allowsFor($user, 'eventos.ver'), 403
         );
 
         $now = now();

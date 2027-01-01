@@ -235,8 +235,8 @@ final class ResolveCadetIncorporationIdentities
 
             if ($updatePersonEmail && ! $previewOnly) {
                 abort_unless(
-                    app(\App\Authorization\PermissionResolver::class)
-                        ->allows(
+                    app(\App\Modules\Acceso\Application\PublicApi\PermissionChecks::class)
+                        ->allowsFor(
                             $actor,
                             'personas.actualizar'
                         ),

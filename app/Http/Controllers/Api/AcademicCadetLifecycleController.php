@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
-use App\Authorization\PermissionResolver;
+use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use DateTimeImmutable;
@@ -33,7 +33,7 @@ final class AcademicCadetLifecycleController extends Controller
     ];
 
     public function __construct(
-        private PermissionResolver $permissions
+        private PermissionChecks $permissions
     ) {
     }
 
@@ -217,7 +217,7 @@ final class AcademicCadetLifecycleController extends Controller
     private function capabilities(User $actor): array
     {
         $effective = $this->permissions
-            ->effectivePermissions($actor);
+            ->effectivePermissionsFor($actor);
 
         $result = [];
 
@@ -522,7 +522,7 @@ final class AcademicCadetLifecycleController extends Controller
 
         abort_unless(
             isset(self::PERMISSIONS[$action])
-            && $this->permissions->allows(
+            && $this->permissions->allowsFor(
                 $actor,
                 self::PERMISSIONS[$action]
             ),

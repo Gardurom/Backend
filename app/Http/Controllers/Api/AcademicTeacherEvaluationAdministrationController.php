@@ -569,14 +569,14 @@ final class AcademicTeacherEvaluationAdministrationController
                 'asignaciones' => $report['asignaciones'],
                 'indicadores_autorizados' => $report['indicadores_autorizados'],
                 'cancelacion_autorizada' =>
-                    app(\App\Authorization\PermissionResolver::class)
-                        ->allows(
+                    app(\App\Modules\Acceso\Application\PublicApi\PermissionChecks::class)
+                        ->allowsFor(
                             $request->user(),
                             'academico.organizacion.registrar'
                         )
                     &&
-                    app(\App\Authorization\PermissionResolver::class)
-                        ->allows(
+                    app(\App\Modules\Acceso\Application\PublicApi\PermissionChecks::class)
+                        ->allowsFor(
                             $request->user(),
                             'academico.evaluacion_docente.cancelar'
                         ),

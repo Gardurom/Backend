@@ -2,12 +2,15 @@
 
 namespace App\Modules\Acceso\Infrastructure;
 
+use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
+use App\Modules\Identidad\Application\PublicApi\AccessSubject;
+
 use App\Modules\Acceso\Domain\PermissionDecision;
 
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
-class PermissionResolver
+class PermissionResolver implements PermissionChecks
 {
     public function resolve(
         User $user,
@@ -103,5 +106,27 @@ class PermissionResolver
             ->keys()
             ->values()
             ->all();
+    }
+
+    public function allowsFor(
+        AccessSubject $subject,
+        string $permission
+    ): bool {
+        if (! $subject instanceof User) {
+            throw new \TypeError('Expected an authenticated user account.');
+        }
+
+        return $this->allows($subject, $permission);
+    }
+
+    /** @return list<string> */
+    public function effectivePermissionsFor(
+        AccessSubject $subject
+    ): array {
+        if (! $subject instanceof User) {
+            throw new \TypeError('Expected an authenticated user account.');
+        }
+
+        return $this->effectivePermissions($subject);
     }
 }

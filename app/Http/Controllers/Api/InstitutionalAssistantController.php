@@ -23,8 +23,8 @@ final class InstitutionalAssistantController
         $user = $request->user();
         abort_unless($user instanceof \App\Models\User, 403);
 
-        $permissions = app(\App\Authorization\PermissionResolver::class)
-            ->effectivePermissions($user);
+        $permissions = app(\App\Modules\Acceso\Application\PublicApi\PermissionChecks::class)
+            ->effectivePermissionsFor($user);
 
         $academic = in_array(
             'academico.cadete.contexto.ver', $permissions, true

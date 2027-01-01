@@ -2,7 +2,7 @@
 
 namespace App\Actions\Academic;
 
-use App\Authorization\PermissionResolver;
+use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -26,7 +26,7 @@ class RegisterAcademicIdentity
         };
 
         abort_unless(
-            app(PermissionResolver::class)->allows($actor, $permission),
+            app(PermissionChecks::class)->allowsFor($actor, $permission),
             403
         );
 
@@ -92,7 +92,7 @@ class RegisterAcademicIdentity
         array $rows
     ): array {
         abort_unless(
-            app(PermissionResolver::class)->allows(
+            app(PermissionChecks::class)->allowsFor(
                 $actor,
                 'academico.participantes.registrar'
             ),
