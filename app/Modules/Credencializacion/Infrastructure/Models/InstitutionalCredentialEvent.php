@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Models;
+namespace App\Modules\Credencializacion\Infrastructure\Models;
+
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -38,7 +40,7 @@ class InstitutionalCredentialEvent extends Model
     public function actor(): BelongsTo
     {
         return $this->belongsTo(
-            User::class,
+            app(AccountModelType::class)->model,
             'id_usuario_actor',
             'id'
         );

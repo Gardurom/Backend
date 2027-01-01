@@ -56,7 +56,7 @@ final class AcademicCohortRelationshipsTest extends TestCase
     public function test_relationships_reference_expected_models(): void
     {
         $source = file_get_contents(
-            dirname(__DIR__, 3) . '/app/Models/AcademicCohort.php'
+            dirname(__DIR__, 3) . '/app/Modules/Academico/Infrastructure/Models/AcademicCohort.php'
         );
 
         self::assertIsString($source);

@@ -1,17 +1,19 @@
 <?php
 
-namespace App\Models;
+namespace App\Modules\Academico\Infrastructure\Models;
+
+use App\Modules\Identidad\Application\PublicApi\PersonModelType;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable(['id_persona'])]
-class AcademicParticipant extends Model
+class AcademicTrainer extends Model
 {
-    protected $table = 'institutional.academic_participants';
+    protected $table = 'institutional.academic_trainers';
 
-    protected $primaryKey = 'id_participante';
+    protected $primaryKey = 'id_formador';
 
     public $incrementing = false;
 
@@ -22,7 +24,7 @@ class AcademicParticipant extends Model
     public function person(): BelongsTo
     {
         return $this->belongsTo(
-            Person::class,
+            app(PersonModelType::class)->model,
             'id_persona',
             'id_persona'
         );

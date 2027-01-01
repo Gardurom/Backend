@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Models;
+namespace App\Modules\Academico\Infrastructure\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-final class AcademicGroupSiteHistory extends Model
+final class AcademicCohortSiteHistory extends Model
 {
-    protected $table = 'institutional.academic_group_site_history';
+    protected $table = 'institutional.academic_cohort_site_history';
 
     protected $primaryKey = 'id_movimiento';
 
@@ -18,7 +18,7 @@ final class AcademicGroupSiteHistory extends Model
     protected $dateFormat = 'Y-m-d H:i:s.u';
 
     protected $fillable = [
-        'id_grupo',
+        'id_cohorte',
         'id_sede',
         'vigente_desde',
         'vigente_hasta',
@@ -32,12 +32,12 @@ final class AcademicGroupSiteHistory extends Model
         ];
     }
 
-    public function group(): BelongsTo
+    public function cohort(): BelongsTo
     {
         return $this->belongsTo(
-            AcademicGroup::class,
-            'id_grupo',
-            'id_grupo'
+            AcademicCohort::class,
+            'id_cohorte',
+            'id_cohorte'
         );
     }
 

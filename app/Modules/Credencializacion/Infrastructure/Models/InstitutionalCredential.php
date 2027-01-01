@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Models;
+namespace App\Modules\Credencializacion\Infrastructure\Models;
+
+use App\Modules\Identidad\Application\PublicApi\PersonModelType;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -29,7 +31,7 @@ class InstitutionalCredential extends Model
     public function person(): BelongsTo
     {
         return $this->belongsTo(
-            Person::class,
+            app(PersonModelType::class)->model,
             'id_persona',
             'id_persona'
         );
