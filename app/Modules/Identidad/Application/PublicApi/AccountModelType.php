@@ -13,4 +13,19 @@ final readonly class AccountModelType
     public function __construct(public string $model)
     {
     }
+
+    public function acceptsActor(mixed $candidate): bool
+    {
+        $model = $this->model;
+
+        return $candidate instanceof AccountActor
+            && $candidate instanceof $model;
+    }
+
+    public function requireActor(AccountActor $candidate): void
+    {
+        if (! $this->acceptsActor($candidate)) {
+            throw new \TypeError('Expected the registered account model.');
+        }
+    }
 }

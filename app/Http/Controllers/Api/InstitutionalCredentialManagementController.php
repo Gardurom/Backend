@@ -6,7 +6,8 @@ use App\Actions\Credential\IssueInstitutionalCredential;
 use App\Actions\Credential\ReplaceInstitutionalCredential;
 use App\Actions\Credential\RevokeInstitutionalCredential;
 use App\Models\InstitutionalCredential;
-use App\Models\User;
+use App\Modules\Identidad\Application\PublicApi\AccountActor;
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -21,7 +22,7 @@ final class InstitutionalCredentialManagementController
     ): JsonResponse {
         $actor = $request->user();
 
-        if (!$actor instanceof User) {
+        if (!app(AccountModelType::class)->acceptsActor($actor)) {
             return response()->json(['message' => 'No autenticado.'], 401);
         }
 
@@ -61,7 +62,7 @@ final class InstitutionalCredentialManagementController
     ): JsonResponse {
         $actor = $request->user();
 
-        if (!$actor instanceof User) {
+        if (!app(AccountModelType::class)->acceptsActor($actor)) {
             return response()->json(['message' => 'No autenticado.'], 401);
         }
 
@@ -103,7 +104,7 @@ final class InstitutionalCredentialManagementController
     ): JsonResponse {
         $actor = $request->user();
 
-        if (!$actor instanceof User) {
+        if (!app(AccountModelType::class)->acceptsActor($actor)) {
             return response()->json(['message' => 'No autenticado.'], 401);
         }
 
@@ -143,7 +144,7 @@ final class InstitutionalCredentialManagementController
     ): JsonResponse {
         $actor = $request->user();
 
-        if (!$actor instanceof User) {
+        if (!app(AccountModelType::class)->acceptsActor($actor)) {
             return response()->json([
                 'message' => 'No autenticado.',
             ], 401);

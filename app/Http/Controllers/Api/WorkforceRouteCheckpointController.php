@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
-use App\Models\User;
+use App\Modules\Identidad\Application\PublicApi\AccountActor;
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -42,11 +43,11 @@ final class WorkforceRouteCheckpointController
         }
     }
 
-    private function actor(Request $request): User
+    private function actor(Request $request): AccountActor
     {
         $actor = $request->user();
 
-        abort_unless($actor instanceof User, 401);
+        abort_unless(app(AccountModelType::class)->acceptsActor($actor), 401);
 
         return $actor;
     }
@@ -304,7 +305,7 @@ final class WorkforceRouteCheckpointController
     }
 
     private function audit(
-        User $actor,
+        AccountActor $actor,
         object $plan,
         ?object $previous
     ): void {
@@ -315,7 +316,7 @@ final class WorkforceRouteCheckpointController
             : $this->snapshot($previous);
 
         DB::table('system.activities')->insert([
-            'id_usuario' => $actor->getKey(),
+            'id_usuario' => $actor->accountKey(),
             'entidad' => 'ESTADO_FUERZA_RUTA_PUNTOS',
             'id_entidad' => $plan->id_plan,
             'accion' => 'CREACION',
@@ -472,7 +473,7 @@ final class WorkforceRouteCheckpointController
                             $data['puntos'],
                             JSON_THROW_ON_ERROR
                         ),
-                        $actor->getKey(),
+                        $actor->accountKey(),
                     ],
                     false
                 );

@@ -3,7 +3,8 @@
 namespace App\Actions\Credential;
 
 use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
-use App\Models\User;
+use App\Modules\Identidad\Application\PublicApi\AccountActor;
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use RuntimeException;
@@ -15,9 +16,10 @@ final class ValidateInstitutionalCredentialQr
     ) {
     }
 
-    public function execute(User $actor, string $qrUid): array
+    public function execute(AccountActor $actor, string $qrUid): array
     {
-        $actorId = $actor->getKey();
+        app(AccountModelType::class)->requireActor($actor);
+        $actorId = $actor->accountKey();
 
         if (
             $actorId === null
@@ -29,7 +31,7 @@ final class ValidateInstitutionalCredentialQr
             );
         }
 
-        if ($actor->access_status !== 'HABILITADO') {
+        if ($actor->accountAccessStatus() !== 'HABILITADO') {
             throw new RuntimeException(
                 'El usuario actor no esta habilitado.'
             );

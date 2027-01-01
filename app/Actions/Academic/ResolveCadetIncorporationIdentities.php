@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace App\Actions\Academic;
 
-use App\Models\User;
+use App\Modules\Identidad\Application\PublicApi\AccountActor;
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 use Illuminate\Database\Connection;
 use Illuminate\Support\Collection;
 
@@ -19,8 +20,9 @@ final class ResolveCadetIncorporationIdentities
         Collection $groups,
         callable $normalize,
         bool $previewOnly,
-        User $actor
+        AccountActor $actor
     ): array {
+        app(AccountModelType::class)->requireActor($actor);
         $resolved = [];
         $resolvedEmails = [];
 

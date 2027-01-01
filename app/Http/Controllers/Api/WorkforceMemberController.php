@@ -2,7 +2,8 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Models\User;
+use App\Modules\Identidad\Application\PublicApi\AccountActor;
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\JsonResponse;
@@ -174,7 +175,7 @@ final class WorkforceMemberController
     {
         $actor = $request->user();
 
-        abort_unless($actor instanceof User, 401);
+        abort_unless(app(AccountModelType::class)->acceptsActor($actor), 401);
 
         $number = $request->input('numero_personal');
 
@@ -254,11 +255,11 @@ final class WorkforceMemberController
                         'id_persona' => $person->id_persona,
                         'numero_personal' => $data['numero_personal'],
                         'fecha_incorporacion' => $data['fecha_incorporacion'],
-                        'creado_por_usuario_id' => $actor->getKey(),
+                        'creado_por_usuario_id' => $actor->accountKey(),
                     ], 'id_personal');
 
                 DB::table('system.activities')->insert([
-                    'id_usuario' => $actor->getKey(),
+                    'id_usuario' => $actor->accountKey(),
                     'entidad' => 'ESTADO_FUERZA',
                     'id_entidad' => (string) $id,
                     'accion' => 'CREACION',

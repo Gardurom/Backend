@@ -3,43 +3,46 @@
 namespace App\Actions\Academic;
 
 use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
-use App\Models\User;
+use App\Modules\Identidad\Application\PublicApi\AccountActor;
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 final class AssignAcademicSites
 {
     public function cohort(
-        User $actor,
+        AccountActor $actor,
         string $cohortId,
         string $siteId
     ): array {
+        app(AccountModelType::class)->requireActor($actor);
         $this->authorize($actor);
 
         return $this->execute(
             'institutional.assign_academic_cohort_site',
-            (int) $actor->getKey(),
+            (int) $actor->accountKey(),
             $cohortId,
             $siteId
         );
     }
 
     public function group(
-        User $actor,
+        AccountActor $actor,
         string $groupId,
         string $siteId
     ): array {
+        app(AccountModelType::class)->requireActor($actor);
         $this->authorize($actor);
 
         return $this->execute(
             'institutional.assign_academic_group_site',
-            (int) $actor->getKey(),
+            (int) $actor->accountKey(),
             $groupId,
             $siteId
         );
     }
 
-    private function authorize(User $actor): void
+    private function authorize(AccountActor $actor): void
     {
         abort_unless(
             app(PermissionChecks::class)->allowsFor(

@@ -4,7 +4,8 @@ namespace App\Actions\Credential;
 
 use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
 use App\Models\InstitutionalCredential;
-use App\Models\User;
+use App\Modules\Identidad\Application\PublicApi\AccountActor;
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
@@ -18,10 +19,11 @@ final class ReplaceInstitutionalCredential
     }
 
     public function execute(
-        User $actor,
+        AccountActor $actor,
         string $credentialId,
         string $reason
     ): InstitutionalCredential {
+        app(AccountModelType::class)->requireActor($actor);
         $reason = trim($reason);
 
         if (! Str::isUuid($credentialId)) {
@@ -39,7 +41,7 @@ final class ReplaceInstitutionalCredential
             );
         }
 
-        $actorId = $actor->getKey();
+        $actorId = $actor->accountKey();
 
         if (
             $actorId === null
@@ -51,7 +53,7 @@ final class ReplaceInstitutionalCredential
             );
         }
 
-        if ($actor->access_status !== 'HABILITADO') {
+        if ($actor->accountAccessStatus() !== 'HABILITADO') {
             throw new RuntimeException(
                 'El usuario actor no esta habilitado.'
             );

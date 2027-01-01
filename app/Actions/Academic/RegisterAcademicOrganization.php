@@ -3,17 +3,19 @@
 namespace App\Actions\Academic;
 
 use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
-use App\Models\User;
+use App\Modules\Identidad\Application\PublicApi\AccountActor;
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 final class RegisterAcademicOrganization
 {
     public function program(
-        User $actor,
+        AccountActor $actor,
         string $code,
         string $name
     ): array {
+        app(AccountModelType::class)->requireActor($actor);
         $this->authorize($actor);
 
         $result = DB::selectOne(
@@ -23,7 +25,7 @@ final class RegisterAcademicOrganization
                 CAST(? AS text)
             ) AS result',
             [
-                (int) $actor->getKey(),
+                (int) $actor->accountKey(),
                 $code,
                 $name,
             ]
@@ -33,12 +35,13 @@ final class RegisterAcademicOrganization
     }
 
     public function cohort(
-        User $actor,
+        AccountActor $actor,
         string $programId,
         string $type,
         int $number,
         int $year
     ): array {
+        app(AccountModelType::class)->requireActor($actor);
         $this->authorize($actor);
 
         $result = DB::selectOne(
@@ -50,7 +53,7 @@ final class RegisterAcademicOrganization
                 CAST(? AS integer)
             ) AS result',
             [
-                (int) $actor->getKey(),
+                (int) $actor->accountKey(),
                 $programId,
                 $type,
                 $number,
@@ -61,7 +64,7 @@ final class RegisterAcademicOrganization
         return $this->decode($result);
     }
 
-    private function authorize(User $actor): void
+    private function authorize(AccountActor $actor): void
     {
         abort_unless(
             app(PermissionChecks::class)->allowsFor(

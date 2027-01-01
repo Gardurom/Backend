@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
-use App\Models\User;
+use App\Modules\Identidad\Application\PublicApi\AccountActor;
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -25,14 +26,14 @@ final class WorkforceAssignmentController
     }
 
     private function audit(
-        User $actor,
+        AccountActor $actor,
         string $entity,
         string $id,
         array $data,
         ?array $previous = null
     ): void {
         DB::table('system.activities')->insert([
-            'id_usuario' => $actor->getKey(),
+            'id_usuario' => $actor->accountKey(),
             'entidad' => $entity,
             'id_entidad' => $id,
             'accion' => 'CREACION',
@@ -116,7 +117,7 @@ final class WorkforceAssignmentController
     {
         $actor = $request->user();
 
-        abort_unless($actor instanceof User, 401);
+        abort_unless(app(AccountModelType::class)->acceptsActor($actor), 401);
 
         $this->only($request, [
             'codigo',
@@ -178,7 +179,7 @@ final class WorkforceAssignmentController
                         'codigo' => $data['codigo'],
                         'nombre' => $data['nombre'],
                         'id_unidad_padre' => $parent,
-                        'creado_por_usuario_id' => $actor->getKey(),
+                        'creado_por_usuario_id' => $actor->accountKey(),
                     ], 'id_unidad');
 
                 $this->audit(
@@ -283,7 +284,7 @@ final class WorkforceAssignmentController
     ): JsonResponse {
         $actor = $request->user();
 
-        abort_unless($actor instanceof User, 401);
+        abort_unless(app(AccountModelType::class)->acceptsActor($actor), 401);
 
         $this->only($request, [
             'id_unidad',
@@ -376,7 +377,7 @@ final class WorkforceAssignmentController
                         $current?->id_adscripcion,
                     'tipo_movimiento' => $movement,
                     'motivo' => $reason,
-                    'creado_por_usuario_id' => $actor->getKey(),
+                    'creado_por_usuario_id' => $actor->accountKey(),
                 ], 'id_adscripcion');
 
                 $created = DB::table(

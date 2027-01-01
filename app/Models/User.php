@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Modules\Identidad\Application\PublicApi\AccessSubject;
+use App\Modules\Identidad\Application\PublicApi\AccountActor;
 use App\Modules\Identidad\Application\PublicApi\PersonModelType;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -17,7 +18,7 @@ use Illuminate\Notifications\Notifiable;
 
 #[Fillable(['id_persona', 'name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable implements AccessSubject
+class User extends Authenticatable implements AccessSubject, AccountActor
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
@@ -93,5 +94,15 @@ class User extends Authenticatable implements AccessSubject
         )
             ->withPivot('is_default')
             ->withTimestamps();
+    }
+
+    public function accountKey(): mixed
+    {
+        return $this->getKey();
+    }
+
+    public function accountAccessStatus(): mixed
+    {
+        return $this->access_status;
     }
 }

@@ -3,14 +3,16 @@
 namespace App\Actions\Academic;
 
 use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
-use App\Models\User;
+use App\Modules\Identidad\Application\PublicApi\AccountActor;
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class RegisterAcademicIdentity
 {
-    public function execute(User $actor, string $type, string $personId): object
+    public function execute(AccountActor $actor, string $type, string $personId): object
     {
+        app(AccountModelType::class)->requireActor($actor);
         [$table, $key, $permission] = match ($type) {
             'PARTICIPANTE' => [
                 'institutional.academic_participants',
@@ -61,7 +63,7 @@ class RegisterAcademicIdentity
             );
 
             DB::table('system.activities')->insert([
-                'id_usuario' => (int) $actor->getKey(),
+                'id_usuario' => (int) $actor->accountKey(),
                 'entidad' => 'ACADEMICO_'.$type,
                 'id_entidad' => (string) $id,
                 'accion' => 'CREACION',
@@ -87,10 +89,11 @@ class RegisterAcademicIdentity
      * No crea Usuarios ni asigna roles.
      */
     public function confirmIncorporations(
-        User $actor,
+        AccountActor $actor,
         string $cohortId,
         array $rows
     ): array {
+        app(AccountModelType::class)->requireActor($actor);
         abort_unless(
             app(PermissionChecks::class)->allowsFor(
                 $actor,
@@ -336,7 +339,7 @@ class RegisterAcademicIdentity
                 ], 'id_incorporacion');
 
                 DB::table('system.activities')->insert([
-                    'id_usuario' => (int) $actor->getKey(),
+                    'id_usuario' => (int) $actor->accountKey(),
                     'entidad' => 'ACADEMICO_INCORPORACION',
                     'id_entidad' => (string) $incorporationId,
                     'accion' => 'CREACION',

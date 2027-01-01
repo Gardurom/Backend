@@ -3,17 +3,19 @@
 namespace App\Actions\Academic;
 
 use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
-use App\Models\User;
+use App\Modules\Identidad\Application\PublicApi\AccountActor;
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 final class RegisterAcademicSitesGroups
 {
     public function site(
-        User $actor,
+        AccountActor $actor,
         string $code,
         string $name
     ): array {
+        app(AccountModelType::class)->requireActor($actor);
         $this->authorize($actor);
 
         $result = DB::selectOne(
@@ -23,7 +25,7 @@ final class RegisterAcademicSitesGroups
                 CAST(? AS text)
             ) AS result',
             [
-                (int) $actor->getKey(),
+                (int) $actor->accountKey(),
                 $code,
                 $name,
             ]
@@ -33,11 +35,12 @@ final class RegisterAcademicSitesGroups
     }
 
     public function group(
-        User $actor,
+        AccountActor $actor,
         string $cohortId,
         string $code,
         ?string $specialization
     ): array {
+        app(AccountModelType::class)->requireActor($actor);
         $this->authorize($actor);
 
         $result = DB::selectOne(
@@ -48,7 +51,7 @@ final class RegisterAcademicSitesGroups
                 CAST(? AS text)
             ) AS result',
             [
-                (int) $actor->getKey(),
+                (int) $actor->accountKey(),
                 $cohortId,
                 $code,
                 $specialization,
@@ -58,7 +61,7 @@ final class RegisterAcademicSitesGroups
         return $this->decode($result);
     }
 
-    private function authorize(User $actor): void
+    private function authorize(AccountActor $actor): void
     {
         abort_unless(
             app(PermissionChecks::class)->allowsFor(

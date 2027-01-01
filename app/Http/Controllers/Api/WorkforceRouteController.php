@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
-use App\Models\User;
+use App\Modules\Identidad\Application\PublicApi\AccountActor;
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -47,11 +48,11 @@ final class WorkforceRouteController
         }
     }
 
-    private function actor(Request $request): User
+    private function actor(Request $request): AccountActor
     {
         $actor = $request->user();
 
-        abort_unless($actor instanceof User, 401);
+        abort_unless(app(AccountModelType::class)->acceptsActor($actor), 401);
 
         return $actor;
     }
@@ -195,14 +196,14 @@ final class WorkforceRouteController
     }
 
     private function audit(
-        User $actor,
+        AccountActor $actor,
         object $record,
         ?object $previous = null
     ): void {
         $data = $this->snapshot($record);
 
         DB::table('system.activities')->insert([
-            'id_usuario' => $actor->getKey(),
+            'id_usuario' => $actor->accountKey(),
             'entidad' => 'ESTADO_FUERZA_RUTA',
             'id_entidad' => $record->id_version,
             'accion' => 'CREACION',
@@ -260,7 +261,7 @@ final class WorkforceRouteController
     }
 
     private function insertGeometryVersion(
-        User $actor,
+        AccountActor $actor,
         string $route,
         ?string $previous,
         array $data,
@@ -297,7 +298,7 @@ final class WorkforceRouteController
                 $geometry,
                 $movement,
                 $reason,
-                $actor->getKey(),
+                $actor->accountKey(),
             ],
             false
         );
@@ -310,7 +311,7 @@ final class WorkforceRouteController
     }
 
     private function copyVersion(
-        User $actor,
+        AccountActor $actor,
         string $route,
         string $previous,
         string $movement,
@@ -343,7 +344,7 @@ final class WorkforceRouteController
             [
                 $movement,
                 $reason,
-                $actor->getKey(),
+                $actor->accountKey(),
                 $route,
                 $previous,
             ],
@@ -505,7 +506,7 @@ final class WorkforceRouteController
                 $id = DB::table('institutional.workforce_routes')
                     ->insertGetId([
                         'codigo' => $data['codigo'],
-                        'creado_por_usuario_id' => $actor->getKey(),
+                        'creado_por_usuario_id' => $actor->accountKey(),
                     ], 'id_ruta');
 
                 $version = $this->insertGeometryVersion(

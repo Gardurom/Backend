@@ -3,7 +3,8 @@
 namespace App\Actions\Credential;
 
 use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
-use App\Models\User;
+use App\Modules\Identidad\Application\PublicApi\AccountActor;
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -18,10 +19,11 @@ final class RevokeInstitutionalCredential
     }
 
     public function execute(
-        User $actor,
+        AccountActor $actor,
         string $credentialId,
         string $reason
     ): void {
+        app(AccountModelType::class)->requireActor($actor);
         if (! $this->permissions->allowsFor(
             $actor,
             'credenciales.revocar'
@@ -45,7 +47,7 @@ final class RevokeInstitutionalCredential
             );
         }
 
-        $actorId = $actor->getKey();
+        $actorId = $actor->accountKey();
 
         if (
             ! is_numeric($actorId)

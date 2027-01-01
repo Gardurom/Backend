@@ -6,7 +6,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
 use App\Http\Controllers\Controller;
-use App\Models\User;
+use App\Modules\Identidad\Application\PublicApi\AccountActor;
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 use DateTimeImmutable;
 use DateTimeZone;
 use Illuminate\Database\QueryException;
@@ -37,11 +38,11 @@ final class AcademicCadetLifecycleController extends Controller
     ) {
     }
 
-    private function actor(Request $request): User
+    private function actor(Request $request): AccountActor
     {
         $actor = $request->user();
 
-        abort_unless($actor instanceof User, 401);
+        abort_unless(app(AccountModelType::class)->acceptsActor($actor), 401);
 
         return $actor;
     }
@@ -214,7 +215,7 @@ final class AcademicCadetLifecycleController extends Controller
         ];
     }
 
-    private function capabilities(User $actor): array
+    private function capabilities(AccountActor $actor): array
     {
         $effective = $this->permissions
             ->effectivePermissionsFor($actor);
@@ -234,7 +235,7 @@ final class AcademicCadetLifecycleController extends Controller
 
     private function state(
         string $incorporacion,
-        User $actor
+        AccountActor $actor
     ): array {
         $row = DB::table(self::CURRENT . ' as v')
             ->join(
@@ -554,7 +555,7 @@ final class AcademicCadetLifecycleController extends Controller
                         CAST(? AS timestamptz)
                     ) AS id_evento',
                     [
-                        $actor->getKey(),
+                        $actor->accountKey(),
                         $incorporacion,
                         $input['revision'],
                         $action,
