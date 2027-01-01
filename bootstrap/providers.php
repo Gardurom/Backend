@@ -10,4 +10,5 @@ return [
     \App\Modules\Materias\Infrastructure\MateriasServiceProvider::class,
     \App\Modules\Geografia\Infrastructure\GeografiaServiceProvider::class,
     \App\Modules\Academico\Infrastructure\AcademicRegistrationServiceProvider::class,
+    \App\Modules\Academico\Infrastructure\AcademicEvaluationServiceProvider::class,
 ];

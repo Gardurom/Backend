@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
-use Illuminate\Database\QueryException;
+use App\Modules\Academico\Application\Actions\CancelTeacherEvaluation;
+use App\Modules\Academico\Application\Exceptions\AcademicOperationFailure;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 final class AcademicTeacherEvaluationCancellationController
@@ -28,26 +28,11 @@ final class AcademicTeacherEvaluationCancellationController
 
         try {
 
-            $id = DB::transaction(function () use (
-                $request, $assignment, $data
-            ) {
+            $id = app(CancelTeacherEvaluation::class)->execute($request->user()->getKey(), $assignment, $data);
 
-                return DB::selectOne(
-                    'SELECT institutional.siga_eval_cancel_assignment('.
-                    'CAST(? AS uuid), CAST(? AS text), CAST(? AS bigint)) AS id',
-                    [
-                        $assignment,
-                        trim($data['motivo']),
-                        $request->user()->getKey(),
-                    ]
-                )?->id;
-            });
+        } catch (AcademicOperationFailure $error) {
 
-        } catch (QueryException $error) {
-
-            $state = (string) (
-                $error->errorInfo[0] ?? $error->getCode()
-            );
+            $state = $error->sqlState;
 
             if ($state === '42501') {
                 abort(403, 'Cancelación institucional denegada.');
@@ -69,7 +54,7 @@ final class AcademicTeacherEvaluationCancellationController
                 abort(503, 'Cancelación institucional no disponible.');
             }
 
-            throw $error;
+            throw $error->getPrevious() ?? $error;
         }
 
         if (!$id) {

@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Database\QueryException;
+use App\Modules\Academico\Application\Actions\AuthorizeClassSchedule;
+use App\Modules\Academico\Application\Exceptions\AcademicOperationFailure;
 use Illuminate\Support\Facades\Validator;
 
 final class AcademicClassScheduleAuthorizationController
@@ -17,24 +17,9 @@ final class AcademicClassScheduleAuthorizationController
         )->validate();
 
         try {
-            $version = DB::transaction(function () use ($data): int {
-                $row = DB::selectOne(
-                    'SELECT ' .
-                    'institutional.authorize_academic_class_schedule(' .
-                    'CAST(? AS uuid)) AS version',
-                    [$data['id_horario']]
-                );
-
-                if ($row === null) {
-                    throw new \RuntimeException(
-                        'La autorizacion no devolvio una version.'
-                    );
-                }
-
-                return (int) $row->version;
-            });
-        } catch (QueryException $error) {
-            if ((string) $error->getCode() === 'P0001') {
+            $version = app(AuthorizeClassSchedule::class)->execute($data);
+        } catch (AcademicOperationFailure $error) {
+            if ($error->driverCode === 'P0001') {
                 return response()->json([
                     'message' =>
                         'El horario no puede autorizarse en su estado actual. ' .
@@ -42,7 +27,7 @@ final class AcademicClassScheduleAuthorizationController
                 ], 409);
             }
 
-            throw $error;
+            throw $error->getPrevious() ?? $error;
         }
 
         return response()->json([

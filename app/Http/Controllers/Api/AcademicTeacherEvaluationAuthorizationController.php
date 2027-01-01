@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
-use Illuminate\Database\QueryException;
+use App\Modules\Academico\Application\Actions\AuthorizeTeacherEvaluation;
+use App\Modules\Academico\Application\Exceptions\AcademicOperationFailure;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 final class AcademicTeacherEvaluationAuthorizationController
@@ -20,15 +20,9 @@ final class AcademicTeacherEvaluationAuthorizationController
         )->validate();
 
         try {
-            $id = DB::transaction(function () use ($request, $assignment) {
-                return DB::selectOne(
-                    'SELECT institutional.siga_eval_authorize_assignment(' .
-                    'CAST(? AS uuid), CAST(? AS bigint)) AS id',
-                    [$assignment, $request->user()->getKey()]
-                )?->id;
-            });
-        } catch (QueryException $e) {
-            $state = (string) ($e->errorInfo[0] ?? $e->getCode());
+            $id = app(AuthorizeTeacherEvaluation::class)->execute($request->user()->getKey(), $assignment);
+        } catch (AcademicOperationFailure $e) {
+            $state = $e->sqlState;
 
             if ($state === '42501') {
                 abort(403, 'Autorizacion institucional denegada.');
@@ -45,7 +39,7 @@ final class AcademicTeacherEvaluationAuthorizationController
                 ]);
             }
 
-            throw $e;
+            throw $e->getPrevious() ?? $e;
         }
 
         if (!$id) {

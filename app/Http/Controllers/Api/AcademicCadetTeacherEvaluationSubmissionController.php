@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
-use Illuminate\Database\QueryException;
+use App\Modules\Academico\Application\Actions\SubmitCadetEvaluation;
+use App\Modules\Academico\Application\Exceptions\AcademicOperationFailure;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 final class AcademicCadetTeacherEvaluationSubmissionController
@@ -48,26 +48,9 @@ final class AcademicCadetTeacherEvaluationSubmissionController
         );
 
         try {
-            $id = DB::transaction(
-                function () use ($request, $assignment, $answers, $data) {
-                    return DB::selectOne(
-                        'SELECT ' .
-                        'institutional.siga_eval_submit_cadet_answers(' .
-                        'CAST(? AS uuid), CAST(? AS jsonb), ' .
-                        'CAST(? AS text), CAST(? AS bigint)) AS id',
-                        [
-                            $assignment,
-                            $answers,
-                            $data['comentarios'] ?? null,
-                            $request->user()->getKey(),
-                        ]
-                    )?->id;
-                }
-            );
-        } catch (QueryException $error) {
-            $state = (string) (
-                $error->errorInfo[0] ?? $error->getCode()
-            );
+            $id = app(SubmitCadetEvaluation::class)->execute($request->user()->getKey(), $assignment, $answers, $data);
+        } catch (AcademicOperationFailure $error) {
+            $state = $error->sqlState;
 
             if ($state === '42501') {
                 abort(403, 'Evaluacion no autorizada.');
@@ -98,7 +81,7 @@ final class AcademicCadetTeacherEvaluationSubmissionController
                 );
             }
 
-            throw $error;
+            throw $error->getPrevious() ?? $error;
         }
 
         if (!$id) {

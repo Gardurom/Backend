@@ -1712,33 +1712,6 @@
         },
         {
             "rule": "ARQ-04",
-            "source": "app/Http/Controllers/Api/AcademicCadetTeacherEvaluationSubmissionController.php",
-            "target": "CONTROLADOR_SIN_REFERENCIA_ACTION",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-04",
-            "source": "app/Http/Controllers/Api/AcademicCadetTeacherEvaluationSubmissionController.php",
-            "target": "PERSISTENCIA_PRESENTATION:Illuminate\\Database\\QueryException",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-04",
-            "source": "app/Http/Controllers/Api/AcademicCadetTeacherEvaluationSubmissionController.php",
-            "target": "PERSISTENCIA_PRESENTATION:Illuminate\\Support\\Facades\\DB",
-            "count": 3,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-04",
             "source": "app/Http/Controllers/Api/AcademicCadetTeacherEvaluationsController.php",
             "target": "CONTROLADOR_SIN_REFERENCIA_ACTION",
             "count": 1,
@@ -1751,33 +1724,6 @@
             "source": "app/Http/Controllers/Api/AcademicCadetTeacherEvaluationsController.php",
             "target": "PERSISTENCIA_PRESENTATION:Illuminate\\Support\\Facades\\DB",
             "count": 6,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-04",
-            "source": "app/Http/Controllers/Api/AcademicClassScheduleAuthorizationController.php",
-            "target": "CONTROLADOR_SIN_REFERENCIA_ACTION",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-04",
-            "source": "app/Http/Controllers/Api/AcademicClassScheduleAuthorizationController.php",
-            "target": "PERSISTENCIA_PRESENTATION:Illuminate\\Database\\QueryException",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-04",
-            "source": "app/Http/Controllers/Api/AcademicClassScheduleAuthorizationController.php",
-            "target": "PERSISTENCIA_PRESENTATION:Illuminate\\Support\\Facades\\DB",
-            "count": 3,
             "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
             "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
             "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
@@ -1940,114 +1886,6 @@
             "source": "app/Http/Controllers/Api/AcademicTeacherEvaluationAdministrationController.php",
             "target": "PERSISTENCIA_PRESENTATION:Illuminate\\Support\\Facades\\DB",
             "count": 16,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-04",
-            "source": "app/Http/Controllers/Api/AcademicTeacherEvaluationAuthorizationController.php",
-            "target": "CONTROLADOR_SIN_REFERENCIA_ACTION",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-04",
-            "source": "app/Http/Controllers/Api/AcademicTeacherEvaluationAuthorizationController.php",
-            "target": "PERSISTENCIA_PRESENTATION:Illuminate\\Database\\QueryException",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-04",
-            "source": "app/Http/Controllers/Api/AcademicTeacherEvaluationAuthorizationController.php",
-            "target": "PERSISTENCIA_PRESENTATION:Illuminate\\Support\\Facades\\DB",
-            "count": 3,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-04",
-            "source": "app/Http/Controllers/Api/AcademicTeacherEvaluationCancellationController.php",
-            "target": "CONTROLADOR_SIN_REFERENCIA_ACTION",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-04",
-            "source": "app/Http/Controllers/Api/AcademicTeacherEvaluationCancellationController.php",
-            "target": "PERSISTENCIA_PRESENTATION:Illuminate\\Database\\QueryException",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-04",
-            "source": "app/Http/Controllers/Api/AcademicTeacherEvaluationCancellationController.php",
-            "target": "PERSISTENCIA_PRESENTATION:Illuminate\\Support\\Facades\\DB",
-            "count": 3,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-04",
-            "source": "app/Http/Controllers/Api/AcademicTeacherEvaluationCompletionController.php",
-            "target": "CONTROLADOR_SIN_REFERENCIA_ACTION",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-04",
-            "source": "app/Http/Controllers/Api/AcademicTeacherEvaluationCompletionController.php",
-            "target": "PERSISTENCIA_PRESENTATION:Illuminate\\Database\\QueryException",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-04",
-            "source": "app/Http/Controllers/Api/AcademicTeacherEvaluationCompletionController.php",
-            "target": "PERSISTENCIA_PRESENTATION:Illuminate\\Support\\Facades\\DB",
-            "count": 3,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-04",
-            "source": "app/Http/Controllers/Api/AcademicTeacherEvaluationEditController.php",
-            "target": "CONTROLADOR_SIN_REFERENCIA_ACTION",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-04",
-            "source": "app/Http/Controllers/Api/AcademicTeacherEvaluationEditController.php",
-            "target": "PERSISTENCIA_PRESENTATION:Illuminate\\Database\\QueryException",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-04",
-            "source": "app/Http/Controllers/Api/AcademicTeacherEvaluationEditController.php",
-            "target": "PERSISTENCIA_PRESENTATION:Illuminate\\Support\\Facades\\DB",
-            "count": 3,
             "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
             "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
             "retirement": "Retirar mediante adecuacion modular autorizada y revisada"

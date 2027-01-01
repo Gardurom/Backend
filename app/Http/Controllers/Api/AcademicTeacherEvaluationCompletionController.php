@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
-use Illuminate\Database\QueryException;
+use App\Modules\Academico\Application\Actions\CompleteTeacherEvaluation;
+use App\Modules\Academico\Application\Exceptions\AcademicOperationFailure;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 final class AcademicTeacherEvaluationCompletionController
@@ -43,25 +43,9 @@ final class AcademicTeacherEvaluationCompletionController
         }
 
         try {
-            $id = DB::transaction(
-                function () use ($request, $assignment, $reference) {
-                    return DB::selectOne(
-                        'SELECT ' .
-                        'institutional.siga_eval_complete_assignment(' .
-                        'CAST(? AS uuid), CAST(? AS text), ' .
-                        'CAST(? AS bigint)) AS id',
-                        [
-                            $assignment,
-                            $reference,
-                            $request->user()->getKey(),
-                        ]
-                    )?->id;
-                }
-            );
-        } catch (QueryException $error) {
-            $state = (string) (
-                $error->errorInfo[0] ?? $error->getCode()
-            );
+            $id = app(CompleteTeacherEvaluation::class)->execute($request->user()->getKey(), $assignment, $reference);
+        } catch (AcademicOperationFailure $error) {
+            $state = $error->sqlState;
 
             if ($state === '42501') {
                 abort(403, 'Conclusion academica no autorizada.');
@@ -92,7 +76,7 @@ final class AcademicTeacherEvaluationCompletionController
                 );
             }
 
-            throw $error;
+            throw $error->getPrevious() ?? $error;
         }
 
         if (!$id) {
