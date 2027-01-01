@@ -5,11 +5,10 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api;
 
 use App\Actions\Academic\AcademicIncorporationPrecheckLookup;
-use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-final class AcademicIncorporationPrecheckController extends Controller
+final class AcademicIncorporationPrecheckController
 {
     public function show(
         Request $request,

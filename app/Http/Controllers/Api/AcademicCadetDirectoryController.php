@@ -3,14 +3,13 @@
 namespace App\Http\Controllers\Api;
 
 use App\Authorization\PermissionResolver;
-use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
-final class AcademicCadetDirectoryController extends Controller
+final class AcademicCadetDirectoryController
 {
     public function index(Request $request): JsonResponse
     {

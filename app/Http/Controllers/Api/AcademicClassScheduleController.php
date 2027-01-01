@@ -2,14 +2,13 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use JsonException;
 
-final class AcademicClassScheduleController extends Controller
+final class AcademicClassScheduleController
 {
     // SIGA-C1 | ACAD-O09-R04-I03-A04
     // Este controlador NO escribe directamente sobre tablas.

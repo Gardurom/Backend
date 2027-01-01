@@ -3,11 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Actions\Academic\AssignAcademicSites;
-use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-final class AcademicSiteAssignmentController extends Controller
+final class AcademicSiteAssignmentController
 {
     public function storeCohort(
         Request $request,

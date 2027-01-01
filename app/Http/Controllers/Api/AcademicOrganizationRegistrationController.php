@@ -3,12 +3,11 @@
 namespace App\Http\Controllers\Api;
 
 use App\Actions\Academic\RegisterAcademicOrganization;
-use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
-final class AcademicOrganizationRegistrationController extends Controller
+final class AcademicOrganizationRegistrationController
 {
     public function storeProgram(
         Request $request,

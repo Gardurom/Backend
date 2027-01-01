@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
 use App\Importing\InvalidXlsxImportSource;
 use App\Importing\Readers\XlsxImportSourceReader;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
-final class AcademicBulkCatalogPreviewController extends Controller
+final class AcademicBulkCatalogPreviewController
 {
     public function materias(
         Request $request,
