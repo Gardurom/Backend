@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Models;
+namespace App\Modules\EstadoFuerza\Infrastructure\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-final class WorkforceMonitoringDevice extends Model
+final class WorkforceMonitoringRevocation extends Model
 {
-    protected $table = 'institutional.workforce_monitoring_devices';
+    protected $table = 'institutional.workforce_monitoring_revocations';
 
-    protected $primaryKey = 'id_dispositivo';
+    protected $primaryKey = 'id_autorizacion';
 
     public $incrementing = false;
 

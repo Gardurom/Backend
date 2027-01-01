@@ -2,16 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Models;
+namespace App\Modules\EstadoFuerza\Infrastructure\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-final class WorkforceMonitoringAccessRevocation extends Model
+final class WorkforceMonitoringDevice extends Model
 {
-    protected $table =
-        'institutional.workforce_monitoring_access_revocations';
+    protected $table = 'institutional.workforce_monitoring_devices';
 
-    protected $primaryKey = 'id_acceso';
+    protected $primaryKey = 'id_dispositivo';
 
     public $incrementing = false;
 
@@ -24,7 +23,6 @@ final class WorkforceMonitoringAccessRevocation extends Model
     protected function casts(): array
     {
         return [
-            'revocado_por_usuario_id' => 'integer',
             'created_at' => 'immutable_datetime',
         ];
     }
