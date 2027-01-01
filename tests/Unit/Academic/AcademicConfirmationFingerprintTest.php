@@ -9,7 +9,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__
-    . '/../../../app/Domain/Academic/'
+    . '/../../../app/Modules/Academico/Domain/'
     . 'AcademicConfirmationFingerprint.php';
 
 final class AcademicConfirmationFingerprintTest extends TestCase

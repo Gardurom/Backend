@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Academic;
+namespace App\Modules\Academico\Domain;
 
 use InvalidArgumentException;
 

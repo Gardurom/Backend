@@ -4,7 +4,7 @@ use App\Domain\Academic\AcademicEnrollmentCode;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ .
-    '/../../../app/Domain/Academic/AcademicEnrollmentCode.php';
+    '/../../../app/Modules/Academico/Domain/AcademicEnrollmentCode.php';
 
 final class AcademicEnrollmentCodeTest extends TestCase
 {

@@ -4,7 +4,7 @@ use App\Domain\Academic\AcademicCohortCode;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ .
-    '/../../../app/Domain/Academic/AcademicCohortCode.php';
+    '/../../../app/Modules/Academico/Domain/AcademicCohortCode.php';
 
 final class AcademicCohortCodeTest extends TestCase
 {

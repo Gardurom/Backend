@@ -10,7 +10,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__
-    . '/../../../app/Domain/Academic/AcademicEnrollmentDraftInput.php';
+    . '/../../../app/Modules/Academico/Domain/AcademicEnrollmentDraftInput.php';
 
 final class AcademicEnrollmentDraftInputTest extends TestCase
 {

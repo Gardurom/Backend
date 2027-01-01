@@ -13,13 +13,13 @@ use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 
 require_once dirname(__DIR__, 3)
-    . '/app/Domain/Academic/AcademicConfirmationFingerprint.php';
+    . '/app/Modules/Academico/Domain/AcademicConfirmationFingerprint.php';
 
 require_once dirname(__DIR__, 3)
     . '/app/Domain/Academic/AcademicConfirmationAuthorizationGate.php';
 
 require_once dirname(__DIR__, 3)
-    . '/app/Domain/Academic/AcademicConfirmationWriteBatch.php';
+    . '/app/Modules/Academico/Domain/AcademicConfirmationWriteBatch.php';
 
 final class AcademicConfirmationSafetyContractTest extends TestCase
 {

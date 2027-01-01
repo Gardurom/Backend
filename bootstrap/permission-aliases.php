@@ -120,3 +120,5 @@ require_once __DIR__.'/workforce-monitoring-aliases.php';
 require_once __DIR__.'/workforce-model-aliases.php';
 
 require_once __DIR__.'/academic-credential-model-aliases.php';
+
+require_once __DIR__.'/academic-domain-aliases.php';

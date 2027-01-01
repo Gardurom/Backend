@@ -12,11 +12,11 @@ use PHPUnit\Framework\TestCase;
 use UnexpectedValueException;
 
 require_once __DIR__
-    . '/../../../app/Domain/Academic/'
+    . '/../../../app/Modules/Academico/Domain/'
     . 'AcademicConfirmationFingerprint.php';
 
 require_once __DIR__
-    . '/../../../app/Domain/Academic/'
+    . '/../../../app/Modules/Academico/Domain/'
     . 'AcademicConfirmationReplayPolicy.php';
 
 final class AcademicConfirmationReplayPolicyTest extends TestCase

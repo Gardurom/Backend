@@ -10,7 +10,7 @@ use OverflowException;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__
-    . '/../../../app/Domain/Academic/'
+    . '/../../../app/Modules/Academico/Domain/'
     . 'AcademicEnrollmentSequencePreview.php';
 
 final class AcademicEnrollmentSequencePreviewTest extends TestCase

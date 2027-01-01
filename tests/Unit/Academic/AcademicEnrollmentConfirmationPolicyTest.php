@@ -12,7 +12,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__
-    . '/../../../app/Domain/Academic/'
+    . '/../../../app/Modules/Academico/Domain/'
     . 'AcademicEnrollmentConfirmationPolicy.php';
 
 final class AcademicEnrollmentConfirmationPolicyTest

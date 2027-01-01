@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Academic;
+namespace App\Modules\Academico\Domain;
 
 use InvalidArgumentException;
 

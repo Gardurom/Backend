@@ -15,10 +15,10 @@ use RuntimeException;
 use UnexpectedValueException;
 
 require_once dirname(__DIR__, 3)
-    . '/app/Domain/Academic/AcademicConfirmationFingerprint.php';
+    . '/app/Modules/Academico/Domain/AcademicConfirmationFingerprint.php';
 
 require_once dirname(__DIR__, 3)
-    . '/app/Domain/Academic/AcademicConfirmationTransactionPort.php';
+    . '/app/Modules/Academico/Domain/AcademicConfirmationTransactionPort.php';
 
 require_once dirname(__DIR__, 3)
     . '/app/Infrastructure/Academic/'

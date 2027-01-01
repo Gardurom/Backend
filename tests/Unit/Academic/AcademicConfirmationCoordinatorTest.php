@@ -17,19 +17,19 @@ use Throwable;
 use UnexpectedValueException;
 
 require_once dirname(__DIR__, 3)
-    . '/app/Domain/Academic/AcademicConfirmationFingerprint.php';
+    . '/app/Modules/Academico/Domain/AcademicConfirmationFingerprint.php';
 
 require_once dirname(__DIR__, 3)
-    . '/app/Domain/Academic/AcademicConfirmationReplayPolicy.php';
+    . '/app/Modules/Academico/Domain/AcademicConfirmationReplayPolicy.php';
 
 require_once dirname(__DIR__, 3)
-    . '/app/Domain/Academic/AcademicEnrollmentSequencePreview.php';
+    . '/app/Modules/Academico/Domain/AcademicEnrollmentSequencePreview.php';
 
 require_once dirname(__DIR__, 3)
-    . '/app/Domain/Academic/AcademicConfirmationTransactionPort.php';
+    . '/app/Modules/Academico/Domain/AcademicConfirmationTransactionPort.php';
 
 require_once dirname(__DIR__, 3)
-    . '/app/Domain/Academic/AcademicConfirmationCoordinator.php';
+    . '/app/Modules/Academico/Domain/AcademicConfirmationCoordinator.php';
 
 /**
  * Simulador exclusivo de esta prueba.
