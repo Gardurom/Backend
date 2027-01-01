@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -10,7 +9,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
-final class EventRegistrationController extends Controller
+final class EventRegistrationController
 {
     private const ESTADOS = [
         'REGISTRADA', 'CONFIRMADA', 'LISTA_ESPERA', 'CANCELADA',

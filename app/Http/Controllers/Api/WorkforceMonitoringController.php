@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\QueryException;
@@ -13,7 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-final class WorkforceMonitoringController extends Controller
+final class WorkforceMonitoringController
 {
     private const ASSETS =
         'institutional.workforce_monitoring_assets';

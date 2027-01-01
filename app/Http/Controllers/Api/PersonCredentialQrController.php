@@ -3,14 +3,13 @@
 namespace App\Http\Controllers\Api;
 
 use App\Authorization\PermissionResolver;
-use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
-final class PersonCredentialQrController extends Controller
+final class PersonCredentialQrController
 {
     public function __invoke(
         Request $request,

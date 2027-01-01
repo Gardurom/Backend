@@ -1928,33 +1928,6 @@
         },
         {
             "rule": "ARQ-02",
-            "source": "app/Http/Controllers/Api/EventManagementController.php",
-            "target": "CONTRATO_PRIVADO:App\\Http\\Controllers\\Controller",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Http/Controllers/Api/EventRegistrationController.php",
-            "target": "CONTRATO_PRIVADO:App\\Http\\Controllers\\Controller",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Http/Controllers/Api/EventRegistrationQrController.php",
-            "target": "CONTRATO_PRIVADO:App\\Http\\Controllers\\Controller",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
             "source": "app/Http/Controllers/Api/InitialCadetCredentialController.php",
             "target": "CONTRATO_PRIVADO:App\\Http\\Controllers\\Controller",
             "count": 2,
@@ -2010,15 +1983,6 @@
         {
             "rule": "ARQ-02",
             "source": "app/Http/Controllers/Api/InstitutionalAssistantController.php",
-            "target": "CONTRATO_PRIVADO:App\\Http\\Controllers\\Controller",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Http/Controllers/Api/InstitutionalAssistantController.php",
             "target": "CONTRATO_PRIVADO:App\\Models\\User",
             "count": 1,
             "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
@@ -2046,15 +2010,6 @@
         {
             "rule": "ARQ-02",
             "source": "app/Http/Controllers/Api/InstitutionalCredentialManagementController.php",
-            "target": "CONTRATO_PRIVADO:App\\Http\\Controllers\\Controller",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Http/Controllers/Api/InstitutionalCredentialManagementController.php",
             "target": "CONTRATO_PRIVADO:App\\Models\\User",
             "count": 5,
             "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
@@ -2066,15 +2021,6 @@
             "source": "app/Http/Controllers/Api/InstitutionalCredentialQrValidationController.php",
             "target": "CAPA_PROHIBIDA:App\\Models\\User",
             "count": 4,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Http/Controllers/Api/InstitutionalCredentialQrValidationController.php",
-            "target": "CONTRATO_PRIVADO:App\\Http\\Controllers\\Controller",
-            "count": 2,
             "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
             "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
             "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
@@ -2101,15 +2047,6 @@
             "rule": "ARQ-02",
             "source": "app/Http/Controllers/Api/PersonCredentialQrController.php",
             "target": "CONTRATO_PRIVADO:App\\Authorization\\PermissionResolver",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Http/Controllers/Api/PersonCredentialQrController.php",
-            "target": "CONTRATO_PRIVADO:App\\Http\\Controllers\\Controller",
             "count": 2,
             "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
             "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
@@ -2198,15 +2135,6 @@
         },
         {
             "rule": "ARQ-02",
-            "source": "app/Http/Controllers/Api/UserController.php",
-            "target": "CONTRATO_PRIVADO:App\\Http\\Controllers\\Controller",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
             "source": "app/Http/Controllers/Api/UserQrController.php",
             "target": "CAPA_PROHIBIDA:App\\Models\\User",
             "count": 5,
@@ -2216,27 +2144,9 @@
         },
         {
             "rule": "ARQ-02",
-            "source": "app/Http/Controllers/Api/UserQrController.php",
-            "target": "CONTRATO_PRIVADO:App\\Http\\Controllers\\Controller",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
             "source": "app/Http/Controllers/Api/WorkforceAssignmentController.php",
             "target": "CAPA_PROHIBIDA:App\\Models\\User",
             "count": 4,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Http/Controllers/Api/WorkforceAssignmentController.php",
-            "target": "CONTRATO_PRIVADO:App\\Http\\Controllers\\Controller",
-            "count": 2,
             "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
             "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
             "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
@@ -2262,15 +2172,6 @@
         {
             "rule": "ARQ-02",
             "source": "app/Http/Controllers/Api/WorkforceGeofenceController.php",
-            "target": "CONTRATO_PRIVADO:App\\Http\\Controllers\\Controller",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Http/Controllers/Api/WorkforceGeofenceController.php",
             "target": "CONTRATO_PRIVADO:App\\Models\\User",
             "count": 6,
             "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
@@ -2281,15 +2182,6 @@
             "rule": "ARQ-02",
             "source": "app/Http/Controllers/Api/WorkforceMemberController.php",
             "target": "CAPA_PROHIBIDA:App\\Models\\User",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Http/Controllers/Api/WorkforceMemberController.php",
-            "target": "CONTRATO_PRIVADO:App\\Http\\Controllers\\Controller",
             "count": 2,
             "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
             "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
@@ -2316,15 +2208,6 @@
         {
             "rule": "ARQ-02",
             "source": "app/Http/Controllers/Api/WorkforceMonitoringController.php",
-            "target": "CONTRATO_PRIVADO:App\\Http\\Controllers\\Controller",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Http/Controllers/Api/WorkforceMonitoringController.php",
             "target": "CONTRATO_PRIVADO:App\\Models\\User",
             "count": 10,
             "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
@@ -2343,15 +2226,6 @@
         {
             "rule": "ARQ-02",
             "source": "app/Http/Controllers/Api/WorkforceRouteCheckpointController.php",
-            "target": "CONTRATO_PRIVADO:App\\Http\\Controllers\\Controller",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Http/Controllers/Api/WorkforceRouteCheckpointController.php",
             "target": "CONTRATO_PRIVADO:App\\Models\\User",
             "count": 4,
             "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
@@ -2363,15 +2237,6 @@
             "source": "app/Http/Controllers/Api/WorkforceRouteController.php",
             "target": "CAPA_PROHIBIDA:App\\Models\\User",
             "count": 6,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Http/Controllers/Api/WorkforceRouteController.php",
-            "target": "CONTRATO_PRIVADO:App\\Http\\Controllers\\Controller",
-            "count": 2,
             "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
             "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
             "retirement": "Retirar mediante adecuacion modular autorizada y revisada"

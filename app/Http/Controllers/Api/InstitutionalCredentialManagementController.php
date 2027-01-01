@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Api;
 use App\Actions\Credential\IssueInstitutionalCredential;
 use App\Actions\Credential\ReplaceInstitutionalCredential;
 use App\Actions\Credential\RevokeInstitutionalCredential;
-use App\Http\Controllers\Controller;
 use App\Models\InstitutionalCredential;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -14,7 +13,7 @@ use Illuminate\Http\Request;
 use InvalidArgumentException;
 use RuntimeException;
 
-final class InstitutionalCredentialManagementController extends Controller
+final class InstitutionalCredentialManagementController
 {
     public function issue(
         Request $request,

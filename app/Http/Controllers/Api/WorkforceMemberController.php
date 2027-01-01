@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\QueryException;
@@ -11,7 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
-final class WorkforceMemberController extends Controller
+final class WorkforceMemberController
 {
     private function members(): Builder
     {

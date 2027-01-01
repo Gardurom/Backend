@@ -3,14 +3,13 @@
 namespace App\Http\Controllers\Api;
 
 use App\Actions\Credential\ValidateInstitutionalCredentialQr;
-use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
-final class InstitutionalCredentialQrValidationController extends Controller
+final class InstitutionalCredentialQrValidationController
 {
     public function history(Request $request): JsonResponse
     {

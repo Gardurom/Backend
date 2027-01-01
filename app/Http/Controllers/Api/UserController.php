@@ -4,13 +4,12 @@ namespace App\Http\Controllers\Api;
 
 use App\Modules\AltaCuenta\Application\PublicApi\AvailableAccountPersons;
 use App\Actions\User\CreateUser;
-use App\Http\Controllers\Controller;
 use App\Modules\Acceso\Application\Ports\UserDirectoryQuery;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
-class UserController extends Controller
+class UserController
 {
     public function store(
         Request $request,
