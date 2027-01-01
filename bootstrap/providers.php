@@ -11,4 +11,5 @@ return [
     \App\Modules\Geografia\Infrastructure\GeografiaServiceProvider::class,
     \App\Modules\Academico\Infrastructure\AcademicRegistrationServiceProvider::class,
     \App\Modules\Academico\Infrastructure\AcademicEvaluationServiceProvider::class,
+    \App\Modules\Academico\Infrastructure\AcademicQueriesServiceProvider::class,
 ];

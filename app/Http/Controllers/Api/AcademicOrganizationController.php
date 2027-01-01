@@ -4,7 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use App\Modules\Academico\Application\Actions\ListAcademicOrganization;
+use App\Modules\Academico\Application\Actions\ReadAcademicSiteHistory;
 use Illuminate\Validation\Rule;
 
 final class AcademicOrganizationController
@@ -65,17 +66,7 @@ final class AcademicOrganizationController
 
         $key = $cohort ? 'id_cohorte' : 'id_grupo';
 
-        $rows = DB::table($table)
-            ->where($key, $data['id'])
-            ->select([
-                'id_movimiento',
-                $key,
-                'id_sede',
-                'vigente_desde',
-                'vigente_hasta',
-            ])
-            ->orderByDesc('vigente_desde')
-            ->paginate((int) ($data['per_page'] ?? 20));
+        $rows = app(ReadAcademicSiteHistory::class)->history($table, $key, $data);
 
         return $this->respond($rows);
     }
@@ -90,10 +81,7 @@ final class AcademicOrganizationController
             'per_page' => ['sometimes', 'integer', 'min:1', 'max:50'],
         ]);
 
-        $rows = DB::table($table)
-            ->select($columns)
-            ->orderBy($orderColumn)
-            ->paginate((int) ($data['per_page'] ?? 20));
+        $rows = app(ListAcademicOrganization::class)->listing($table, $columns, $orderColumn, $data);
 
         return $this->respond($rows);
     }

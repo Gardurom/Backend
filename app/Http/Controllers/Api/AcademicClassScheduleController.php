@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Api;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use App\Modules\Academico\Application\Actions\RegisterClassSchedule;
+use App\Modules\Academico\Application\Actions\ListClassSchedules;
+use App\Modules\Academico\Application\Actions\ReadClassSchedule;
 use Illuminate\Validation\Rule;
 use JsonException;
 
@@ -63,39 +65,7 @@ final class AcademicClassScheduleController
         // Verificaciones definitivas de horas, días, pertenencia,
         // superposiciones y grupo se efectúan en PostgreSQL.
         // Una excepción revierte íntegramente la transacción.
-        $id = DB::transaction(function () use ($data): string {
-            $row = DB::selectOne(
-                'SELECT institutional.register_academic_class_schedule(' .
-                'CAST(? AS uuid), CAST(? AS date), CAST(? AS date), ' .
-                'CAST(? AS jsonb), CAST(? AS jsonb), CAST(? AS jsonb)' .
-                ') AS id_horario',
-                [
-                    $data['id_grupo'],
-                    $data['vigente_desde'],
-                    $data['vigente_hasta'],
-                    json_encode(
-                        $data['jornadas'],
-                        JSON_THROW_ON_ERROR
-                    ),
-                    json_encode(
-                        $data['materias'],
-                        JSON_THROW_ON_ERROR
-                    ),
-                    json_encode(
-                        $data['bloques'],
-                        JSON_THROW_ON_ERROR
-                    ),
-                ]
-            );
-
-            if (!$row || !isset($row->id_horario)) {
-                throw new \RuntimeException(
-                    'La operación no devolvió un identificador de horario.'
-                );
-            }
-
-            return (string) $row->id_horario;
-        });
+        $id = app(RegisterClassSchedule::class)->register($data);
 
         return response()->json([
             'data' => [
@@ -115,38 +85,7 @@ final class AcademicClassScheduleController
             ],
         ]);
 
-        $rows = DB::table(
-            'institutional.academic_class_schedules as h'
-        )
-            ->join(
-                'institutional.academic_groups as g',
-                'g.id_grupo',
-                '=',
-                'h.id_grupo'
-            )
-            ->join(
-                'institutional.academic_cohorts as c',
-                'c.id_cohorte',
-                '=',
-                'g.id_cohorte'
-            )
-            ->where('h.id_grupo', $data['id_grupo'])
-            ->select([
-                'h.id_horario',
-                'h.id_grupo',
-                'g.codigo as codigo_grupo',
-                'c.id_cohorte',
-                'c.id_programa',
-                'h.vigente_desde',
-                'h.vigente_hasta',
-                'h.version',
-                'h.estado',
-                'h.created_at',
-                'h.updated_at',
-            ])
-            ->orderByDesc('h.vigente_desde')
-            ->orderByDesc('h.version')
-            ->paginate((int) ($data['per_page'] ?? 20));
+        $rows = app(ListClassSchedules::class)->listing($data);
 
         return response()->json([
             'data' => $rows->items(),
@@ -167,48 +106,7 @@ final class AcademicClassScheduleController
 
         $id = $validated['id_horario'];
 
-        $header = DB::table(
-            'institutional.academic_class_schedules as h'
-        )
-            ->join(
-                'institutional.academic_groups as g',
-                'g.id_grupo',
-                '=',
-                'h.id_grupo'
-            )
-            ->join(
-                'institutional.academic_cohorts as c',
-                'c.id_cohorte',
-                '=',
-                'g.id_cohorte'
-            )
-            ->join(
-                'institutional.academic_programs as p',
-                'p.id_programa',
-                '=',
-                'c.id_programa'
-            )
-            ->where('h.id_horario', $id)
-            ->select([
-                'h.id_horario',
-                'h.id_grupo',
-                'g.codigo as codigo_grupo',
-                'c.id_cohorte',
-                'c.tipo as tipo_generacion',
-                'c.numero as numero_generacion',
-                'c.anio as anio_generacion',
-                'p.id_programa',
-                'p.codigo as codigo_programa',
-                'p.nombre as nombre_programa',
-                'h.vigente_desde',
-                'h.vigente_hasta',
-                'h.version',
-                'h.estado',
-                'h.jornadas',
-                'h.created_at',
-                'h.updated_at',
-            ])
-            ->first();
+        $header = app(ReadClassSchedule::class)->header($id);
 
         abort_if($header === null, 404);
 
@@ -221,33 +119,9 @@ final class AcademicClassScheduleController
             );
         }
 
-        $materias = DB::table(
-            'institutional.academic_class_schedule_subjects'
-        )
-            ->where('id_horario', $id)
-            ->select([
-                'id_materia_horario',
-                'codigo_materia',
-                'nombre_materia',
-                'horas_semanales',
-            ])
-            ->orderBy('nombre_materia')
-            ->get();
+        $materias = app(ReadClassSchedule::class)->subjects($id);
 
-        $bloques = DB::table(
-            'institutional.academic_class_schedule_blocks'
-        )
-            ->where('id_horario', $id)
-            ->select([
-                'id_bloque',
-                'id_materia_horario',
-                'dia_semana',
-                'hora_inicio',
-                'hora_fin',
-            ])
-            ->orderBy('dia_semana')
-            ->orderBy('hora_inicio')
-            ->get();
+        $bloques = app(ReadClassSchedule::class)->blocks($id);
 
         return response()->json([
             'data' => [

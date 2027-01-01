@@ -6,7 +6,7 @@ namespace App\Http\Controllers\Api;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use App\Modules\Academico\Application\Actions\ListCadetEvaluations;
 
 final class AcademicCadetTeacherEvaluationsController
 {
@@ -19,38 +19,8 @@ final class AcademicCadetTeacherEvaluationsController
             403
         );
 
-        $rows = DB::transaction(function () use ($user): array {
-            DB::statement('SET TRANSACTION READ ONLY');
-
-            $identity = DB::selectOne(
-                'SELECT current_database() AS base,
-                        current_user AS rol'
-            );
-
-            abort_unless(
-                $identity?->base === 'siga' &&
-                $identity?->rol === 'siga_app',
-                503
-            );
-
-            $available = DB::selectOne(
-                "SELECT to_regprocedure(
-                    'institutional.siga_eval_cadet_assignments(bigint)'
-                ) AS funcion"
-            );
-
-            abort_if(
-                $available?->funcion === null,
-                503,
-                'Consulta institucional pendiente de habilitacion.'
-            );
-
-            return DB::select(
-                'SELECT * FROM institutional.siga_eval_cadet_assignments(' .
-                'CAST(? AS bigint))',
-                [$user->getKey()]
-            );
-        });
+        $accountId = $user->getKey();
+        $rows = app(ListCadetEvaluations::class)->listing($accountId);
 
         $items = collect($rows)->map(static function ($row): array {
             return [

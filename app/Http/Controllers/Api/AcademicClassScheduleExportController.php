@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use App\Modules\Academico\Application\Actions\ReadClassScheduleExport;
 use OpenSpout\Common\Entity\Row;
 use OpenSpout\Writer\XLSX\Writer;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -20,57 +20,15 @@ final class AcademicClassScheduleExportController
             abort(404);
         }
 
-        $schedule = DB::table('institutional.academic_class_schedules as h')
-            ->join('institutional.academic_groups as g', 'g.id_grupo', '=', 'h.id_grupo')
-            ->join('institutional.academic_cohorts as c', 'c.id_cohorte', '=', 'g.id_cohorte')
-            ->join('institutional.academic_programs as p', 'p.id_programa', '=', 'c.id_programa')
-            ->where('h.id_horario', $id)
-            ->first([
-                'h.id_horario',
-                'h.version',
-                'h.estado',
-                'h.vigente_desde',
-                'h.vigente_hasta',
-                'h.jornadas',
-                'g.codigo as grupo',
-                'c.tipo as tipo_generacion',
-                'c.numero as numero_generacion',
-                'c.anio as anio_generacion',
-                'p.codigo as codigo_programa',
-                'p.nombre as nombre_programa',
-            ]);
+        $schedule = app(ReadClassScheduleExport::class)->schedule($id);
 
         if ($schedule === null) {
             abort(404, 'Horario no localizado.');
         }
 
-        $subjects = DB::table('institutional.academic_class_schedule_subjects')
-            ->where('id_horario', $id)
-            ->orderBy('nombre_materia')
-            ->get([
-                'id_materia_horario',
-                'codigo_materia',
-                'nombre_materia',
-                'horas_semanales',
-            ]);
+        $subjects = app(ReadClassScheduleExport::class)->subjects($id);
 
-        $blocks = DB::table('institutional.academic_class_schedule_blocks as b')
-            ->join(
-                'institutional.academic_class_schedule_subjects as s',
-                's.id_materia_horario',
-                '=',
-                'b.id_materia_horario'
-            )
-            ->where('b.id_horario', $id)
-            ->orderBy('b.dia_semana')
-            ->orderBy('b.hora_inicio')
-            ->get([
-                'b.dia_semana',
-                'b.hora_inicio',
-                'b.hora_fin',
-                's.codigo_materia',
-                's.nombre_materia',
-            ]);
+        $blocks = app(ReadClassScheduleExport::class)->blocks($id);
 
         $days = [
             1 => 'Lunes',

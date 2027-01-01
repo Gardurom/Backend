@@ -6,7 +6,8 @@ namespace App\Http\Controllers\Api;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use App\Modules\Academico\Application\Actions\ReadEvaluationReadiness;
+use App\Modules\Academico\Application\Actions\ReadEvaluationCoverage;
 
 final class AcademicTeacherEvaluationReadinessController
 {
@@ -16,63 +17,15 @@ final class AcademicTeacherEvaluationReadinessController
             'id_horario' => ['required', 'uuid'],
         ]);
 
-        $schedule = DB::table(
-            'institutional.academic_class_schedules as h'
-        )
-            ->join(
-                'institutional.academic_groups as g',
-                'g.id_grupo',
-                '=',
-                'h.id_grupo'
-            )
-            ->join(
-                'institutional.academic_cohorts as c',
-                'c.id_cohorte',
-                '=',
-                'g.id_cohorte'
-            )
-            ->where('h.id_horario', $data['id_horario'])
-            ->first([
-                'h.id_horario',
-                'h.id_grupo',
-                'h.version',
-                'h.estado',
-                'h.vigente_desde',
-                'h.vigente_hasta',
-                'c.id_programa',
-            ]);
+        $schedule = app(ReadEvaluationReadiness::class)->schedule($data);
 
         abort_if($schedule === null, 404);
 
-        $cadets = DB::table(
-            'institutional.academic_incorporations'
-        )
-            ->where('id_grupo', $schedule->id_grupo)
-            ->count();
+        $cadets = app(ReadEvaluationReadiness::class)->cadetCount($schedule);
 
-        $trainers = DB::table(
-            'institutional.academic_trainers as t'
-        )
-            ->join(
-                'institutional.persons as p',
-                'p.id_persona',
-                '=',
-                't.id_persona'
-            )
-            ->where('p.estatus', 'ACTIVO')
-            ->count();
+        $trainers = app(ReadEvaluationReadiness::class)->trainerCount();
 
-        $subjects = DB::table(
-            'institutional.academic_class_schedule_subjects'
-        )
-            ->where('id_horario', $schedule->id_horario)
-            ->orderBy('nombre_materia')
-            ->get([
-                'id_materia_horario',
-                'codigo_materia',
-                'nombre_materia',
-                'horas_semanales',
-            ]);
+        $subjects = app(ReadEvaluationReadiness::class)->subjects($schedule);
 
         $results = [];
         $seenCodes = [];
@@ -117,32 +70,12 @@ final class AcademicTeacherEvaluationReadinessController
             $authorized = 0;
 
             if ($code !== '') {
-                $activity = DB::table(
-                    'institutional.academic_evaluation_activities'
-                )
-                    ->where(
-                        'id_programa',
-                        $schedule->id_programa
-                    )
-                    ->where('codigo', $code)
-                    ->where('nombre', trim((string) $subject->nombre_materia))
-                    ->first(['id_actividad']);
+                $activity = app(ReadEvaluationCoverage::class)->activity($schedule, $code, $subject);
 
                 if ($activity === null) {
                     $pending[] = 'ACTIVIDAD_EVALUABLE_NO_REGISTRADA';
                 } else {
-                    $assignmentRows = DB::table(
-                        'institutional.academic_evaluation_assignments'
-                    )
-                        ->where(
-                            'id_actividad',
-                            $activity->id_actividad
-                        )
-                        ->where(
-                            'id_grupo',
-                            $schedule->id_grupo
-                        )
-                        ->get(['estado']);
+                    $assignmentRows = app(ReadEvaluationCoverage::class)->assignments($activity, $schedule);
 
                     $assignments = $assignmentRows->count();
 
