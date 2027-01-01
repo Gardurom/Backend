@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Modules\Academico\Presentation;
 
-use App\Actions\Academic\AssignAcademicSites;
+use App\Modules\Academico\Application\Actions\AssignAcademicSites;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 

@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Modules\Academico\Presentation;
 
-use App\Actions\Academic\RegisterAcademicSitesGroups;
+use App\Modules\Academico\Application\Actions\RegisterAcademicSitesGroups;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;

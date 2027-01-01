@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Actions\Academic;
+namespace App\Modules\Academico\Infrastructure;
+
+use App\Modules\Academico\Application\Ports\RegisterAcademicSitesGroupsStore;
 
 use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
 use App\Modules\Identidad\Application\PublicApi\AccountActor;
@@ -8,7 +10,7 @@ use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
-final class RegisterAcademicSitesGroups
+final class DatabaseRegisterAcademicSitesGroupsStore implements RegisterAcademicSitesGroupsStore
 {
     public function site(
         AccountActor $actor,

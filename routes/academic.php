@@ -4,9 +4,9 @@ use App\Http\Controllers\Api\AcademicRegistryController;
 use App\Http\Controllers\Api\AcademicIncorporationPrecheckController;
 use App\Http\Controllers\Api\AcademicRosterValidationController;
 use App\Http\Controllers\Api\AcademicOrganizationController;
-use App\Http\Controllers\Api\AcademicOrganizationRegistrationController;
-use App\Http\Controllers\Api\AcademicSitesGroupsRegistrationController;
-use App\Http\Controllers\Api\AcademicSiteAssignmentController;
+use App\Modules\Academico\Presentation\AcademicOrganizationRegistrationController;
+use App\Modules\Academico\Presentation\AcademicSitesGroupsRegistrationController;
+use App\Modules\Academico\Presentation\AcademicSiteAssignmentController;
 use Illuminate\Support\Facades\Route;
 
 // Registro administrativo maestro.

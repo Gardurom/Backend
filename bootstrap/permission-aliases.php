@@ -124,3 +124,5 @@ require_once __DIR__.'/academic-credential-model-aliases.php';
 require_once __DIR__.'/academic-domain-aliases.php';
 
 require_once __DIR__.'/siga-support-aliases.php';
+
+require_once __DIR__.'/academic-registration-aliases.php';

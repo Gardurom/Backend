@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 
-final class TeacherEvaluationQuestionnaireController extends Controller
+final class TeacherEvaluationQuestionnaireController
 {
     private const QUESTIONS = [
         1 => 'El docente explicó el programa y los criterios de evaluación al inicio del curso.',

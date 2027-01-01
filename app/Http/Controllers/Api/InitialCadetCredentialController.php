@@ -5,11 +5,10 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api;
 
 use App\Actions\User\IssueInitialCadetPassword;
-use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-final class InitialCadetCredentialController extends Controller
+final class InitialCadetCredentialController
 {
     // SIGA_C1_ENTREGA_INICIAL_V1
     // Emision presencial individual de una contraseña.

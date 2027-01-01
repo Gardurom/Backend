@@ -3,12 +3,11 @@
 namespace App\Http\Controllers\Api;
 
 use App\Actions\Academic\RegisterAcademicIdentity;
-use App\Http\Controllers\Controller;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-class AcademicRegistryController extends Controller
+class AcademicRegistryController
 {
     public function participants(Request $request): JsonResponse
     {

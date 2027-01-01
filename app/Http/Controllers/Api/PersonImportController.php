@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Api;
 
 use App\Actions\Importing\Personas\ConfirmPersonImportBatch;
 use App\Actions\Importing\Personas\CreateAndValidatePersonImportBatch;
-use App\Http\Controllers\Controller;
 use App\Importing\InvalidImportBatchConfirmation;
 use App\Importing\InvalidXlsxImportSource;
 use App\Importing\Personas\InvalidPersonImportTemplate;
@@ -16,7 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Validation\ValidationException;
 
-final class PersonImportController extends Controller
+final class PersonImportController
 {
     public function index(Request $request): JsonResponse
     {

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api;
 
 use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
-use App\Http\Controllers\Controller;
 use App\Modules\Identidad\Application\PublicApi\AccountActor;
 use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 use DateTimeImmutable;
@@ -17,7 +16,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
-final class AcademicCadetLifecycleController extends Controller
+final class AcademicCadetLifecycleController
 {
     private const CURRENT =
         'institutional.academic_cadet_lifecycle_current';

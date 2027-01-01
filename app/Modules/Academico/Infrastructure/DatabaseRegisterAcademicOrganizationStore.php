@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Actions\Academic;
+namespace App\Modules\Academico\Infrastructure;
+
+use App\Modules\Academico\Application\Ports\RegisterAcademicOrganizationStore;
 
 use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
 use App\Modules\Identidad\Application\PublicApi\AccountActor;
@@ -8,7 +10,7 @@ use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
-final class RegisterAcademicOrganization
+final class DatabaseRegisterAcademicOrganizationStore implements RegisterAcademicOrganizationStore
 {
     public function program(
         AccountActor $actor,
