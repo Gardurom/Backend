@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Modules\Instalacion\Infrastructure\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Database\Connection;

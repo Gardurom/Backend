@@ -42,6 +42,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withCommands([
+        \App\Modules\Instalacion\Infrastructure\Console\CheckSigaInstallation::class,
+        \App\Modules\Instalacion\Infrastructure\Console\PrepareSigaDatabase::class,
         \App\Modules\Geografia\Presentation\Console\SeedMexicoGeographyCommand::class,
         \App\Modules\Acceso\Presentation\Console\BootstrapAdminCommand::class,
         \App\Modules\Acceso\Presentation\Console\VerificarUsuariosPrueba::class,

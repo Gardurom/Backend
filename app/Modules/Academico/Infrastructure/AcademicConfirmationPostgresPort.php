@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Academic;
+namespace App\Modules\Academico\Infrastructure;
 
-use App\Domain\Academic\AcademicConfirmationFingerprint;
-use App\Domain\Academic\AcademicConfirmationTransactionPort;
+use App\Modules\Academico\Domain\AcademicConfirmationFingerprint;
+use App\Modules\Academico\Domain\AcademicConfirmationTransactionPort;
 use Illuminate\Database\Connection;
 use InvalidArgumentException;
 use LogicException;

@@ -21,7 +21,7 @@ require_once dirname(__DIR__, 3)
     . '/app/Modules/Academico/Domain/AcademicConfirmationTransactionPort.php';
 
 require_once dirname(__DIR__, 3)
-    . '/app/Infrastructure/Academic/'
+    . '/app/Modules/Academico/Infrastructure/'
     . 'AcademicConfirmationPostgresPort.php';
 
 final class AcademicConfirmationPostgresPortTest extends TestCase

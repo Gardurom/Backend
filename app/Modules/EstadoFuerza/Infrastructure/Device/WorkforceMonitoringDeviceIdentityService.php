@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Authorization;
+namespace App\Modules\EstadoFuerza\Infrastructure\Device;
 
 use PDO;
 use PDOException;

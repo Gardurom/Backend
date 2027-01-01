@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Actions;
+namespace App\Modules\Asistente\Infrastructure;
+
+use App\Modules\Asistente\Application\Actions\InstitutionalAssistantInterpreter;
 
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;

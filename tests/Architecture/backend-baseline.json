@@ -209,15 +209,6 @@
     "entries": [
         {
             "rule": "ARQ-01",
-            "source": "app/Actions/Academic/AcademicIncorporationPrecheckLookup.php",
-            "target": "UBICACION_LEGACY",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-01",
             "source": "app/Actions/Academic/AssignAcademicSites.php",
             "target": "UBICACION_LEGACY",
             "count": 1,
@@ -353,33 +344,6 @@
         },
         {
             "rule": "ARQ-01",
-            "source": "app/Actions/InstitutionalAssistantConversation.php",
-            "target": "UBICACION_LEGACY",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-01",
-            "source": "app/Actions/InstitutionalAssistantInterpreter.php",
-            "target": "UBICACION_LEGACY",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-01",
-            "source": "app/Actions/InstitutionalAssistantLocalClassifier.php",
-            "target": "UBICACION_LEGACY",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-01",
             "source": "app/Actions/InstitutionalAssistantTasks.php",
             "target": "UBICACION_LEGACY",
             "count": 1,
@@ -389,52 +353,7 @@
         },
         {
             "rule": "ARQ-01",
-            "source": "app/Actions/TranscribeInstitutionalAudio.php",
-            "target": "UBICACION_LEGACY",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-01",
             "source": "app/Actions/User/IssueInitialCadetPassword.php",
-            "target": "UBICACION_LEGACY",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-01",
-            "source": "app/Authorization/WorkforceMonitoringDeviceIdentityService.php",
-            "target": "UBICACION_LEGACY",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-01",
-            "source": "app/Authorization/WorkforceMonitoringDeviceProof.php",
-            "target": "UBICACION_LEGACY",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-01",
-            "source": "app/Console/Commands/CheckSigaInstallation.php",
-            "target": "UBICACION_LEGACY",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-01",
-            "source": "app/Console/Commands/PrepareSigaDatabase.php",
             "target": "UBICACION_LEGACY",
             "count": 1,
             "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
@@ -840,33 +759,6 @@
         {
             "rule": "ARQ-01",
             "source": "app/Http/Controllers/Controller.php",
-            "target": "UBICACION_LEGACY",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-01",
-            "source": "app/Importing/Academic/AcademicFlexibleRosterXlsxReader.php",
-            "target": "UBICACION_LEGACY",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-01",
-            "source": "app/Importing/Academic/AcademicRosterColumnMapper.php",
-            "target": "UBICACION_LEGACY",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-01",
-            "source": "app/Infrastructure/Academic/AcademicConfirmationPostgresPort.php",
             "target": "UBICACION_LEGACY",
             "count": 1,
             "owner": "SIGA-C2: control transversal; correccion por equipo asignado",

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Importing\Academic;
+namespace App\Modules\Academico\Infrastructure\Importing;
 
 use InvalidArgumentException;
 

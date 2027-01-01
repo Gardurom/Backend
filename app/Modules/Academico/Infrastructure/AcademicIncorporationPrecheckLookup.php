@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Actions\Academic;
+namespace App\Modules\Academico\Infrastructure;
 
 use Illuminate\Support\Facades\DB;
 

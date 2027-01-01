@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Actions;
+namespace App\Modules\Asistente\Application\Actions;
 
 use Illuminate\Support\Str;
 use InvalidArgumentException;

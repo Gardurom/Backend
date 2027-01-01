@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Actions;
+namespace App\Modules\Asistente\Infrastructure;
 
 use Illuminate\Support\Facades\Http;
 
