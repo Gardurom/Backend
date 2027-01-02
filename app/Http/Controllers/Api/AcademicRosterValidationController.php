@@ -100,8 +100,8 @@ final class AcademicRosterValidationController extends Controller
 
         abort_unless(
             $actor !== null
-            && app(\App\Authorization\PermissionResolver::class)
-                ->allows($actor, 'academico.organizacion.registrar'),
+            && app(\App\Modules\Acceso\Application\PublicApi\PermissionChecks::class)
+                ->allowsFor($actor, 'academico.organizacion.registrar'),
             403
         );
 

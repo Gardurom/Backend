@@ -48,8 +48,8 @@ final class IncorporateCadetsExcel
                 'academico.participantes.registrar',
             ] as $permission) {
                 abort_unless(
-                    app(\App\Authorization\PermissionResolver::class)
-                        ->allows($actor, $permission),
+                    app(\App\Modules\Acceso\Application\PublicApi\PermissionChecks::class)
+                        ->allowsFor($actor, $permission),
                     403
                 );
             }
@@ -221,8 +221,8 @@ final class IncorporateCadetsExcel
                 'usuarios.asignar_perfiles',
             ] as $permission) {
                 abort_unless(
-                    app(\App\Authorization\PermissionResolver::class)
-                        ->allows($actor, $permission),
+                    app(\App\Modules\Acceso\Application\PublicApi\PermissionChecks::class)
+                        ->allowsFor($actor, $permission),
                     403
                 );
             }
@@ -233,8 +233,8 @@ final class IncorporateCadetsExcel
             'academico.participantes.registrar',
         ] as $permission) {
             abort_unless(
-                app(\App\Authorization\PermissionResolver::class)
-                    ->allows($actor, $permission),
+                app(\App\Modules\Acceso\Application\PublicApi\PermissionChecks::class)
+                    ->allowsFor($actor, $permission),
                 403
             );
         }

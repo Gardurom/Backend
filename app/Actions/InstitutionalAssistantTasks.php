@@ -169,7 +169,7 @@ final class InstitutionalAssistantTasks
             $person->apellido_materno,
         ]));
 
-        $eligible = app(\App\Access\AccessEligibility::class)->allows($user);
+        $eligible = app(\App\Modules\Identidad\Application\PublicApi\AccessEligibilityContract::class)->allows($user);
 
         $lines = [
             $fullName,

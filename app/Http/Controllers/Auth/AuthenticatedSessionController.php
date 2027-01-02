@@ -54,7 +54,7 @@ class AuthenticatedSessionController
         }
 
         if (! Auth::attempt($credentials)
-            || ! app(\App\Access\AccessEligibility::class)->allows($request->user())) {
+            || ! app(\App\Modules\Identidad\Application\PublicApi\AccessEligibilityContract::class)->allows($request->user())) {
             if (Auth::check()) {
                 Auth::guard('web')->logout();
                 $request->session()->invalidate();

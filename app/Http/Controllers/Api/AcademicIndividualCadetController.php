@@ -11,7 +11,7 @@ use App\Actions\Persona\UpdatePerson;
 use App\Actions\User\CreateUser;
 use App\Modules\AltaCuenta\Application\PublicApi\AcademicAccountCreationScope;
 use App\Actions\User\ManageUserProfiles;
-use App\Authorization\PermissionResolver;
+use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
 use App\Http\Controllers\Controller;
 use App\Http\Middleware\EnsureRecentReauthentication;
 use App\Models\User;
@@ -80,8 +80,8 @@ final class AcademicIndividualCadetController extends Controller
 
         foreach ($permissions as $permission) {
             abort_unless(
-                app(PermissionResolver::class)
-                    ->allows($actor, $permission),
+                app(PermissionChecks::class)
+                    ->allowsFor($actor, $permission),
                 403
             );
         }
@@ -99,8 +99,8 @@ final class AcademicIndividualCadetController extends Controller
 
         foreach ($activationPermissions as $permission) {
             if (
-                ! app(PermissionResolver::class)
-                    ->allows($actor, $permission)
+                ! app(PermissionChecks::class)
+                    ->allowsFor($actor, $permission)
             ) {
                 $canActivate = false;
             }
@@ -649,7 +649,7 @@ final class AcademicIndividualCadetController extends Controller
             || $target->roles()
                 ->pluck('system.roles.code')
                 ->all() !== ['ROL_CADETE']
-            || ! app(PermissionResolver::class)->allows(
+            || ! app(PermissionChecks::class)->allowsFor(
                 $target,
                 'academico.cadete.contexto.ver'
             )
@@ -671,7 +671,7 @@ final class AcademicIndividualCadetController extends Controller
 
         if (
             $enabled->access_status !== 'HABILITADO'
-            || ! app(\App\Access\AccessEligibility::class)
+            || ! app(\App\Modules\Identidad\Application\PublicApi\AccessEligibilityContract::class)
                 ->allows($enabled)
         ) {
             throw new \RuntimeException(
