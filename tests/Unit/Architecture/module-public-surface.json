@@ -7500,7 +7500,9 @@
             "abstract": false,
             "final": false,
             "parent": null,
-            "interfaces": [],
+            "interfaces": [
+                "App\\Modules\\Acceso\\Application\\PublicApi\\AccountCreation"
+            ],
             "methods": {
                 "__construct": {
                     "parameters": [
@@ -7565,7 +7567,9 @@
             "abstract": false,
             "final": true,
             "parent": null,
-            "interfaces": [],
+            "interfaces": [
+                "App\\Modules\\Acceso\\Application\\PublicApi\\ProfileAssignment"
+            ],
             "methods": {
                 "assign": {
                     "parameters": [
@@ -13285,7 +13289,9 @@
             "abstract": false,
             "final": false,
             "parent": null,
-            "interfaces": [],
+            "interfaces": [
+                "App\\Modules\\Personas\\Application\\PublicApi\\PersonRegistration"
+            ],
             "methods": {
                 "execute": {
                     "parameters": [
@@ -13360,7 +13366,9 @@
             "abstract": false,
             "final": false,
             "parent": null,
-            "interfaces": [],
+            "interfaces": [
+                "App\\Modules\\Personas\\Application\\PublicApi\\PersonUpdate"
+            ],
             "methods": {
                 "execute": {
                     "parameters": [

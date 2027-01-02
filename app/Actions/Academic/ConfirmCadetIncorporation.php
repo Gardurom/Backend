@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Actions\Academic;
 
-use App\Actions\Persona\RegisterPerson;
-use App\Actions\Persona\UpdatePerson;
-use App\Actions\User\CreateUser;
+use App\Modules\Personas\Application\PublicApi\PersonRegistration as RegisterPerson;
+use App\Modules\Personas\Application\PublicApi\PersonUpdate as UpdatePerson;
+use App\Modules\Acceso\Application\PublicApi\AccountCreation as CreateUser;
 use App\Modules\AltaCuenta\Application\PublicApi\AcademicAccountCreationScope;
-use App\Actions\User\ManageUserProfiles;
+use App\Modules\Acceso\Application\PublicApi\ProfileAssignment as ManageUserProfiles;
 use App\Models\User;
 use Illuminate\Database\Connection;
 

@@ -4,7 +4,7 @@ namespace App\Modules\Acceso\Infrastructure\Compatibility;
 
 use App\Modules\Acceso\Application\Actions\ManageUserProfiles as ModularUserProfiles;
 
-final class ManageUserProfiles
+final class ManageUserProfiles implements \App\Modules\Acceso\Application\PublicApi\ProfileAssignment
 {
     public function assign(int $userId, int $profileId, int $actorId): bool
     {

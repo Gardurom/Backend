@@ -6,7 +6,7 @@ use App\Models\Person;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
-class RegisterPerson
+class RegisterPerson implements \App\Modules\Personas\Application\PublicApi\PersonRegistration
 {
     /**
      * Registra una Persona y su evidencia de auditoría

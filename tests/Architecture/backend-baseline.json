@@ -624,42 +624,6 @@
         {
             "rule": "ARQ-02",
             "source": "app/Actions/Academic/ConfirmCadetIncorporation.php",
-            "target": "CONTRATO_PRIVADO:App\\Actions\\Persona\\RegisterPerson",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Actions/Academic/ConfirmCadetIncorporation.php",
-            "target": "CONTRATO_PRIVADO:App\\Actions\\Persona\\UpdatePerson",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Actions/Academic/ConfirmCadetIncorporation.php",
-            "target": "CONTRATO_PRIVADO:App\\Actions\\User\\CreateUser",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Actions/Academic/ConfirmCadetIncorporation.php",
-            "target": "CONTRATO_PRIVADO:App\\Actions\\User\\ManageUserProfiles",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Actions/Academic/ConfirmCadetIncorporation.php",
             "target": "CONTRATO_PRIVADO:App\\Models\\User",
             "count": 2,
             "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
@@ -670,42 +634,6 @@
             "rule": "ARQ-02",
             "source": "app/Actions/Academic/IncorporateCadetsExcel.php",
             "target": "CAPA_PROHIBIDA:App\\Http\\Middleware\\EnsureRecentReauthentication",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Actions/Academic/IncorporateCadetsExcel.php",
-            "target": "CONTRATO_PRIVADO:App\\Actions\\Persona\\RegisterPerson",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Actions/Academic/IncorporateCadetsExcel.php",
-            "target": "CONTRATO_PRIVADO:App\\Actions\\Persona\\UpdatePerson",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Actions/Academic/IncorporateCadetsExcel.php",
-            "target": "CONTRATO_PRIVADO:App\\Actions\\User\\CreateUser",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Actions/Academic/IncorporateCadetsExcel.php",
-            "target": "CONTRATO_PRIVADO:App\\Actions\\User\\ManageUserProfiles",
             "count": 1,
             "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
             "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
@@ -1083,44 +1011,8 @@
         {
             "rule": "ARQ-02",
             "source": "app/Http/Controllers/Api/AcademicIndividualCadetController.php",
-            "target": "CONTRATO_PRIVADO:App\\Actions\\Persona\\RegisterPerson",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Http/Controllers/Api/AcademicIndividualCadetController.php",
-            "target": "CONTRATO_PRIVADO:App\\Actions\\Persona\\UpdatePerson",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Http/Controllers/Api/AcademicIndividualCadetController.php",
             "target": "CONTRATO_PRIVADO:App\\Actions\\User\\AssignRole",
             "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Http/Controllers/Api/AcademicIndividualCadetController.php",
-            "target": "CONTRATO_PRIVADO:App\\Actions\\User\\CreateUser",
-            "count": 2,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-02",
-            "source": "app/Http/Controllers/Api/AcademicIndividualCadetController.php",
-            "target": "CONTRATO_PRIVADO:App\\Actions\\User\\ManageUserProfiles",
-            "count": 2,
             "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
             "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
             "retirement": "Retirar mediante adecuacion modular autorizada y revisada"

@@ -6,11 +6,11 @@ namespace App\Http\Controllers\Api;
 
 use App\Actions\Academic\RegisterAcademicIdentity;
 use App\Actions\Academic\ResolveCadetIncorporationIdentities;
-use App\Actions\Persona\RegisterPerson;
-use App\Actions\Persona\UpdatePerson;
-use App\Actions\User\CreateUser;
+use App\Modules\Personas\Application\PublicApi\PersonRegistration as RegisterPerson;
+use App\Modules\Personas\Application\PublicApi\PersonUpdate as UpdatePerson;
+use App\Modules\Acceso\Application\PublicApi\AccountCreation as CreateUser;
 use App\Modules\AltaCuenta\Application\PublicApi\AcademicAccountCreationScope;
-use App\Actions\User\ManageUserProfiles;
+use App\Modules\Acceso\Application\PublicApi\ProfileAssignment as ManageUserProfiles;
 use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
 use App\Http\Controllers\Controller;
 use App\Http\Middleware\EnsureRecentReauthentication;

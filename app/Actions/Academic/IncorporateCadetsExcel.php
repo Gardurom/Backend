@@ -18,11 +18,11 @@ final class IncorporateCadetsExcel
         Request $request,
         ValidateAcademicRosterXlsx $validator,
         \App\Importing\Readers\XlsxImportSourceReader $reader,
-        \App\Actions\Persona\RegisterPerson $registerPerson,
+        \App\Modules\Personas\Application\PublicApi\PersonRegistration $registerPerson,
         \App\Actions\Academic\RegisterAcademicIdentity $registerAcademic,
-        \App\Actions\User\CreateUser $createUser,
-        \App\Actions\User\ManageUserProfiles $manageProfiles,
-        \App\Actions\Persona\UpdatePerson $updatePerson
+        \App\Modules\Acceso\Application\PublicApi\AccountCreation $createUser,
+        \App\Modules\Acceso\Application\PublicApi\ProfileAssignment $manageProfiles,
+        \App\Modules\Personas\Application\PublicApi\PersonUpdate $updatePerson
     ): JsonResponse {
         // SIGA_PREVIEW_SIN_COHORTE_V1
         // Revisión preliminar sin cohorte, sin altas ni cambios.

@@ -6,7 +6,7 @@ use App\Models\Person;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
-class UpdatePerson
+class UpdatePerson implements \App\Modules\Personas\Application\PublicApi\PersonUpdate
 {
     /**
      * Actualiza una Persona y registra los cambios

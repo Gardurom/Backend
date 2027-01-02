@@ -94,6 +94,16 @@ final class AccesoServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(
+            \App\Modules\Acceso\Application\PublicApi\AccountCreation::class,
+            \App\Modules\Acceso\Infrastructure\Compatibility\CreateUser::class
+        );
+
+        $this->app->bind(
+            \App\Modules\Acceso\Application\PublicApi\ProfileAssignment::class,
+            \App\Modules\Acceso\Infrastructure\Compatibility\ManageUserProfiles::class
+        );
+
+        $this->app->bind(
             \App\Modules\Acceso\Application\PublicApi\PermissionChecks::class,
             static fn ($app) => $app->make(
                 \App\Authorization\PermissionResolver::class

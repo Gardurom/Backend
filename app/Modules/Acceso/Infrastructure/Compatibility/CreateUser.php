@@ -6,7 +6,7 @@ use App\Modules\AltaCuenta\Application\PublicApi\AccountCreationPersonReader;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
-class CreateUser
+class CreateUser implements \App\Modules\Acceso\Application\PublicApi\AccountCreation
 {
     public function __construct(
         private readonly AccountCreationPersonReader $people
