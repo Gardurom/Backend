@@ -21,7 +21,11 @@ final class InstitutionalAssistantController
         ]);
 
         $user = $request->user();
-        abort_unless($user instanceof \App\Models\User, 403);
+        abort_unless(
+            app(\App\Modules\Identidad\Application\PublicApi\AccountModelType::class)
+                ->acceptsActor($user),
+            403
+        );
 
         $permissions = app(\App\Modules\Acceso\Application\PublicApi\PermissionChecks::class)
             ->effectivePermissionsFor($user);

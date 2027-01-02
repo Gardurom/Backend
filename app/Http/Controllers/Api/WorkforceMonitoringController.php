@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
-use App\Models\User;
+use App\Modules\Identidad\Application\PublicApi\LinkedAccountActor;
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\JsonResponse;
@@ -29,25 +30,27 @@ final class WorkforceMonitoringController
     private const CURRENT =
         'institutional.workforce_monitoring_current';
 
-    private function actor(Request $request): User
+    private function actor(Request $request): LinkedAccountActor
     {
         $actor = $request->user();
 
-        abort_unless($actor instanceof User, 401);
+        abort_unless(
+            $actor instanceof LinkedAccountActor
+            && app(AccountModelType::class)->acceptsActor($actor),
+            401
+        );
 
         return $actor;
     }
 
     private function hasRole(
-        User $actor,
+        LinkedAccountActor $actor,
         string $role
     ): bool {
-        return $actor->roles()
-            ->where('system.roles.code', $role)
-            ->exists();
+        return $actor->accountHasRole($role);
     }
 
-    private function requireAdministrator(User $actor): void
+    private function requireAdministrator(LinkedAccountActor $actor): void
     {
         abort_unless(
             $this->hasRole($actor, 'ROL_ADMIN_SISTEMA'),
@@ -55,7 +58,7 @@ final class WorkforceMonitoringController
         );
     }
 
-    private function unitsScope(User $actor): Builder
+    private function unitsScope(LinkedAccountActor $actor): Builder
     {
         $query = DB::table(
             'institutional.workforce_units as u'
@@ -73,7 +76,7 @@ final class WorkforceMonitoringController
             403
         );
 
-        if ($actor->id_persona === null) {
+        if ($actor->accountPersonKey() === null) {
             return $query->whereRaw('1 = 0');
         }
 
@@ -92,7 +95,7 @@ final class WorkforceMonitoringController
                     )
                     ->where(
                         'w.id_persona',
-                        $actor->id_persona
+                        $actor->accountPersonKey()
                     )
                     ->where('w.estatus_laboral', 'ACTIVO')
                     ->whereNull('h.vigente_hasta')
@@ -133,7 +136,7 @@ final class WorkforceMonitoringController
     }
 
     private function unit(
-        User $actor,
+        LinkedAccountActor $actor,
         string $id,
         bool $active = false
     ): object {
@@ -155,7 +158,7 @@ final class WorkforceMonitoringController
     }
 
     private function asset(
-        User $actor,
+        LinkedAccountActor $actor,
         string $id
     ): object {
         $row = DB::table(self::ASSETS . ' as a')
@@ -176,7 +179,7 @@ final class WorkforceMonitoringController
     }
 
     private function device(
-        User $actor,
+        LinkedAccountActor $actor,
         string $id
     ): object {
         $row = DB::table(self::DEVICES . ' as d')
@@ -204,13 +207,13 @@ final class WorkforceMonitoringController
     }
 
     private function audit(
-        User $actor,
+        LinkedAccountActor $actor,
         string $entity,
         string $id,
         array $data
     ): void {
         DB::table('system.activities')->insert([
-            'id_usuario' => $actor->getKey(),
+            'id_usuario' => $actor->accountKey(),
             'entidad' => $entity,
             'id_entidad' => $id,
             'accion' => 'CREACION',
@@ -478,7 +481,7 @@ final class WorkforceMonitoringController
                     'codigo' => $data['codigo'],
                     'nombre' => trim($data['nombre']),
                     'tipo' => $data['tipo'],
-                    'creado_por_usuario_id' => $actor->getKey(),
+                    'creado_por_usuario_id' => $actor->accountKey(),
                 ], 'id_activo');
 
             $this->audit(
@@ -537,7 +540,7 @@ final class WorkforceMonitoringController
                         'id_activo' => $activo,
                         'codigo' => $data['codigo'],
                         'tipo' => $data['tipo'],
-                        'creado_por_usuario_id' => $actor->getKey(),
+                        'creado_por_usuario_id' => $actor->accountKey(),
                     ], 'id_dispositivo');
 
                 $this->audit(
@@ -687,7 +690,7 @@ final class WorkforceMonitoringController
                         $data['referencia_autorizacion'],
                         (int) $data['duracion_minutos'],
                         (int) $data['retencion_dias'],
-                        $actor->getKey(),
+                        $actor->accountKey(),
                     ],
                     false
                 );
@@ -756,7 +759,7 @@ final class WorkforceMonitoringController
                 DB::table(self::REVOCATIONS)->insert([
                     'id_autorizacion' => $autorizacion,
                     'motivo' => trim($data['motivo']),
-                    'revocado_por_usuario_id' => $actor->getKey(),
+                    'revocado_por_usuario_id' => $actor->accountKey(),
                 ]);
 
                 $this->audit(

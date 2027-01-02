@@ -80,3 +80,10 @@ if (!class_exists(\App\Domain\Academic\AcademicSpecialization::class, false)) {
         \App\Domain\Academic\AcademicSpecialization::class
     );
 }
+
+if (!class_exists(\App\Domain\Academic\AcademicConfirmationAuthorizationGate::class, false)) {
+    class_alias(
+        \App\Modules\Academico\Application\Actions\AcademicConfirmationAuthorizationGate::class,
+        \App\Domain\Academic\AcademicConfirmationAuthorizationGate::class
+    );
+}

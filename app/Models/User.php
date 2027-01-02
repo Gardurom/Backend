@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Modules\Identidad\Application\PublicApi\AccessSubject;
 use App\Modules\Identidad\Application\PublicApi\AccountActor;
+use App\Modules\Identidad\Application\PublicApi\LinkedAccountActor;
 use App\Modules\Identidad\Application\PublicApi\PersonModelType;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -18,7 +19,7 @@ use Illuminate\Notifications\Notifiable;
 
 #[Fillable(['id_persona', 'name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable implements AccessSubject, AccountActor
+class User extends Authenticatable implements AccessSubject, AccountActor, LinkedAccountActor
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
@@ -104,5 +105,22 @@ class User extends Authenticatable implements AccessSubject, AccountActor
     public function accountAccessStatus(): mixed
     {
         return $this->access_status;
+    }
+
+    public function accountIsPersisted(): bool
+    {
+        return $this->exists;
+    }
+
+    public function accountPersonKey(): mixed
+    {
+        return $this->getAttribute('id_persona');
+    }
+
+    public function accountHasRole(string $code): bool
+    {
+        return $this->roles()
+            ->where('system.roles.code', $code)
+            ->exists();
     }
 }

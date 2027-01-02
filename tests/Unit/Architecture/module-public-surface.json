@@ -1,6 +1,84 @@
 {
     "format": 1,
     "types": {
+        "App\\Modules\\Academico\\Application\\Actions\\AcademicConfirmationAuthorizationGate": {
+            "file": "Modules/Academico/Application/Actions/AcademicConfirmationAuthorizationGate.php",
+            "kind": "class",
+            "abstract": false,
+            "final": true,
+            "parent": null,
+            "interfaces": [],
+            "methods": {
+                "__construct": {
+                    "parameters": [
+                        {
+                            "name": "eligibility",
+                            "type": "Closure",
+                            "optional": false,
+                            "nullable": false,
+                            "reference": false,
+                            "variadic": false
+                        },
+                        {
+                            "name": "permission",
+                            "type": "Closure",
+                            "optional": false,
+                            "nullable": false,
+                            "reference": false,
+                            "variadic": false
+                        },
+                        {
+                            "name": "scope",
+                            "type": "Closure",
+                            "optional": false,
+                            "nullable": false,
+                            "reference": false,
+                            "variadic": false
+                        },
+                        {
+                            "name": "recentReauthentication",
+                            "type": "Closure",
+                            "optional": false,
+                            "nullable": false,
+                            "reference": false,
+                            "variadic": false
+                        }
+                    ],
+                    "return": "",
+                    "static": false,
+                    "reference": false
+                },
+                "assertAuthorized": {
+                    "parameters": [
+                        {
+                            "name": "actor",
+                            "type": "App\\Modules\\Identidad\\Application\\PublicApi\\LinkedAccountActor",
+                            "optional": false,
+                            "nullable": false,
+                            "reference": false,
+                            "variadic": false
+                        },
+                        {
+                            "name": "request",
+                            "type": "App\\Modules\\Academico\\Domain\\AcademicConfirmationFingerprint",
+                            "optional": false,
+                            "nullable": false,
+                            "reference": false,
+                            "variadic": false
+                        }
+                    ],
+                    "return": "void",
+                    "static": false,
+                    "reference": false
+                },
+                "institutional": {
+                    "parameters": [],
+                    "return": "self",
+                    "static": true,
+                    "reference": false
+                }
+            }
+        },
         "App\\Modules\\Academico\\Application\\Actions\\Cadetes\\ReadCadetContext": {
             "file": "Modules/Academico/Application/Actions/Cadetes/ReadCadetContext.php",
             "kind": "class",
@@ -8212,6 +8290,33 @@
                         }
                     ],
                     "return": "bool",
+                    "static": false,
+                    "reference": false
+                }
+            }
+        },
+        "App\\Modules\\Acceso\\Infrastructure\\EloquentCredentialHolderReader": {
+            "file": "Modules/Acceso/Infrastructure/EloquentCredentialHolderReader.php",
+            "kind": "class",
+            "abstract": false,
+            "final": true,
+            "parent": null,
+            "interfaces": [
+                "App\\Modules\\Acceso\\Application\\PublicApi\\CredentialHolderReader"
+            ],
+            "methods": {
+                "findHolder": {
+                    "parameters": [
+                        {
+                            "name": "userId",
+                            "type": "string|int",
+                            "optional": false,
+                            "nullable": false,
+                            "reference": false,
+                            "variadic": false
+                        }
+                    ],
+                    "return": "?array",
                     "static": false,
                     "reference": false
                 }
@@ -19320,6 +19425,8 @@
         }
     },
     "dependencies": {
+        "App\\Modules\\Academico\\Application\\Actions\\AcademicConfirmationAuthorizationGate::assertAuthorized($actor)": "App\\Modules\\Identidad\\Application\\PublicApi\\LinkedAccountActor",
+        "App\\Modules\\Academico\\Application\\Actions\\AcademicConfirmationAuthorizationGate::assertAuthorized($request)": "App\\Modules\\Academico\\Domain\\AcademicConfirmationFingerprint",
         "App\\Modules\\Academico\\Application\\Actions\\Cadetes\\ReadCadetContext::__construct($store)": "App\\Modules\\Academico\\Application\\Ports\\Cadetes\\CadetContextReader",
         "App\\Modules\\Academico\\Application\\Actions\\Evaluaciones\\AuthorizeTeacherEvaluation::__construct($store)": "App\\Modules\\Academico\\Application\\Ports\\Evaluaciones\\AuthorizeTeacherEvaluationStore",
         "App\\Modules\\Academico\\Application\\Actions\\Evaluaciones\\CancelTeacherEvaluation::__construct($store)": "App\\Modules\\Academico\\Application\\Ports\\Evaluaciones\\CancelTeacherEvaluationStore",

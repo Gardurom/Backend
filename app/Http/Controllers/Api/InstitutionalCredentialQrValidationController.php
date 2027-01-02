@@ -3,7 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Actions\Credential\ValidateInstitutionalCredentialQr;
-use App\Models\User;
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
+use App\Modules\Acceso\Application\PublicApi\CredentialHolderReader;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -15,7 +16,7 @@ final class InstitutionalCredentialQrValidationController
     {
         $actor = $request->user();
 
-        if (!$actor instanceof User) {
+        if (!app(AccountModelType::class)->acceptsActor($actor)) {
             return response()->json([
                 'message' => 'No autenticado.',
             ], 401);
@@ -70,7 +71,7 @@ final class InstitutionalCredentialQrValidationController
     ): JsonResponse {
         $actor = $request->user();
 
-        if (!$actor instanceof User) {
+        if (!app(AccountModelType::class)->acceptsActor($actor)) {
             return response()->json(['message' => 'No autenticado.'], 401);
         }
 
@@ -114,23 +115,12 @@ final class InstitutionalCredentialQrValidationController
             return response()->json(['valida' => false]);
         }
 
-        $user = User::query()
-            ->with('roles')
-            ->find($holder->user_id);
+        $holderData = app(CredentialHolderReader::class)
+            ->findHolder($holder->user_id);
 
-        if (!$user) {
+        if ($holderData === null) {
             return response()->json(['valida' => false]);
         }
-
-        $roles = $user->roles->map(
-            fn ($role): string => (string) (
-                $role->getAttribute('name')
-                ?? $role->getAttribute('nombre')
-                ?? $role->getAttribute('code')
-                ?? $role->getAttribute('codigo')
-                ?? $role->getKey()
-            )
-        )->values()->all();
 
         $fecha = now();
         $dispositivo = substr((string) $request->userAgent(), 0, 500);
@@ -144,7 +134,7 @@ final class InstitutionalCredentialQrValidationController
         // SIGA-C2: una bitacora por validacion efectiva, no por fotograma.
         DB::table('system.qr_read_log')->insert([
             'uid_qr' => $qrUid,
-            'usuario_leido_id' => $user->getKey(),
+            'usuario_leido_id' => $holderData['id'],
             'usuario_lector_id' => $actor->getKey(),
             'dispositivo' => $dispositivo,
             'latitud' => $latitud,
@@ -155,9 +145,9 @@ final class InstitutionalCredentialQrValidationController
         return response()->json([
             'valida' => true,
             'usuario' => [
-                'id' => $user->getKey(),
-                'nombre' => $user->name,
-                'roles' => $roles,
+                'id' => $holderData['id'],
+                'nombre' => $holderData['nombre'],
+                'roles' => $holderData['roles'],
             ],
             'fecha_hora' => $fecha->toIso8601String(),
             'dispositivo' => $dispositivo,
