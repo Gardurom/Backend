@@ -11,33 +11,33 @@ final class AcademicEvaluationServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(
-            \App\Modules\Academico\Application\Ports\SubmitCadetEvaluationStore::class,
-            DatabaseSubmitCadetEvaluationStore::class
+            \App\Modules\Academico\Application\Ports\Evaluaciones\SubmitCadetEvaluationStore::class,
+            Evaluaciones\DatabaseSubmitCadetEvaluationStore::class
         );
 
         $this->app->bind(
-            \App\Modules\Academico\Application\Ports\AuthorizeClassScheduleStore::class,
-            DatabaseAuthorizeClassScheduleStore::class
+            \App\Modules\Academico\Application\Ports\Horarios\AuthorizeClassScheduleStore::class,
+            Horarios\DatabaseAuthorizeClassScheduleStore::class
         );
 
         $this->app->bind(
-            \App\Modules\Academico\Application\Ports\AuthorizeTeacherEvaluationStore::class,
-            DatabaseAuthorizeTeacherEvaluationStore::class
+            \App\Modules\Academico\Application\Ports\Evaluaciones\AuthorizeTeacherEvaluationStore::class,
+            Evaluaciones\DatabaseAuthorizeTeacherEvaluationStore::class
         );
 
         $this->app->bind(
-            \App\Modules\Academico\Application\Ports\CancelTeacherEvaluationStore::class,
-            DatabaseCancelTeacherEvaluationStore::class
+            \App\Modules\Academico\Application\Ports\Evaluaciones\CancelTeacherEvaluationStore::class,
+            Evaluaciones\DatabaseCancelTeacherEvaluationStore::class
         );
 
         $this->app->bind(
-            \App\Modules\Academico\Application\Ports\CompleteTeacherEvaluationStore::class,
-            DatabaseCompleteTeacherEvaluationStore::class
+            \App\Modules\Academico\Application\Ports\Evaluaciones\CompleteTeacherEvaluationStore::class,
+            Evaluaciones\DatabaseCompleteTeacherEvaluationStore::class
         );
 
         $this->app->bind(
-            \App\Modules\Academico\Application\Ports\EditTeacherEvaluationStore::class,
-            DatabaseEditTeacherEvaluationStore::class
+            \App\Modules\Academico\Application\Ports\Evaluaciones\EditTeacherEvaluationStore::class,
+            Evaluaciones\DatabaseEditTeacherEvaluationStore::class
         );
     }
 }

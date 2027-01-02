@@ -19,7 +19,7 @@ Route::get(
 
 Route::post(
     '/academico/evaluacion-docente/asignaciones/{assignment}/responder',
-    \App\Http\Controllers\Api\AcademicCadetTeacherEvaluationSubmissionController::class
+    \App\Modules\Academico\Presentation\Evaluaciones\AcademicCadetTeacherEvaluationSubmissionController::class
 )->whereUuid('assignment')->middleware([
     'auth:sanctum',
     'siga.session.absolute',

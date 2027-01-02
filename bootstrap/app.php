@@ -34,6 +34,10 @@ if (!class_exists('App\Models\Permission', false)) {
 
 require_once __DIR__.'/permission-aliases.php';
 
+if (!class_exists('App\Http\Controllers\Api\AcademicTeacherEvaluationEditController', false)) {
+    class_alias(\App\Modules\Academico\Presentation\Evaluaciones\AcademicTeacherEvaluationEditController::class, 'App\Http\Controllers\Api\AcademicTeacherEvaluationEditController');
+}
+
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',

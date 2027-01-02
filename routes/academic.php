@@ -140,7 +140,7 @@ Route::post('/academico/importaciones/incorporar', [
 // ACAD-O08: contexto exclusivo de la Persona autenticada.
 Route::get(
     '/academico/mi-contexto',
-    [\App\Http\Controllers\Api\AcademicCadetContextController::class, 'show']
+    [\App\Modules\Academico\Presentation\Cadetes\AcademicCadetContextController::class, 'show']
 )->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -201,18 +201,18 @@ Route::get(
 ])->group(function (): void {
     \Illuminate\Support\Facades\Route::get(
         '/academico/horarios',
-        [\App\Http\Controllers\Api\AcademicClassScheduleController::class, 'index']
+        [\App\Modules\Academico\Presentation\Horarios\AcademicClassScheduleController::class, 'index']
     );
 
     \Illuminate\Support\Facades\Route::get(
         '/academico/horarios/{id}',
-        [\App\Http\Controllers\Api\AcademicClassScheduleController::class, 'show']
+        [\App\Modules\Academico\Presentation\Horarios\AcademicClassScheduleController::class, 'show']
     )->whereUuid('id');
 });
 
 \Illuminate\Support\Facades\Route::post(
     '/academico/horarios',
-    [\App\Http\Controllers\Api\AcademicClassScheduleController::class, 'store']
+    [\App\Modules\Academico\Presentation\Horarios\AcademicClassScheduleController::class, 'store']
 )->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -234,7 +234,7 @@ Route::get(
 // SIGA-C1 | ACAD-O09-R04-I03-A10-I05
 \Illuminate\Support\Facades\Route::post(
     '/academico/horarios/{id}/autorizar',
-    \App\Http\Controllers\Api\AcademicClassScheduleAuthorizationController::class
+    \App\Modules\Academico\Presentation\Horarios\AcademicClassScheduleAuthorizationController::class
 )->whereUuid('id')->middleware([
     'auth:sanctum',
     'siga.session.absolute',

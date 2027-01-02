@@ -11,8 +11,8 @@ final class AcademicQueriesServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(
-            \App\Modules\Academico\Application\Ports\CadetContextReader::class,
-            DatabaseCadetContextReader::class
+            \App\Modules\Academico\Application\Ports\Cadetes\CadetContextReader::class,
+            Cadetes\DatabaseCadetContextReader::class
         );
 
         $this->app->bind(
@@ -21,13 +21,13 @@ final class AcademicQueriesServiceProvider extends ServiceProvider
         );
 
         $this->app->bind(
-            \App\Modules\Academico\Application\Ports\ClassScheduleWriter::class,
-            DatabaseClassScheduleWriter::class
+            \App\Modules\Academico\Application\Ports\Horarios\ClassScheduleWriter::class,
+            Horarios\DatabaseClassScheduleWriter::class
         );
 
         $this->app->bind(
-            \App\Modules\Academico\Application\Ports\ClassScheduleReader::class,
-            DatabaseClassScheduleReader::class
+            \App\Modules\Academico\Application\Ports\Horarios\ClassScheduleReader::class,
+            Horarios\DatabaseClassScheduleReader::class
         );
 
         $this->app->bind(

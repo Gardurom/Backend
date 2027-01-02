@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Route;
 // SIGA-C1 | A20: autorizacion administrativa.
 Route::post(
     '/academico/evaluacion-docente/asignaciones/{assignment}/autorizar',
-    \App\Http\Controllers\Api\AcademicTeacherEvaluationAuthorizationController::class
+    \App\Modules\Academico\Presentation\Evaluaciones\AcademicTeacherEvaluationAuthorizationController::class
 )->whereUuid('assignment')->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -20,7 +20,7 @@ Route::post(
 
 Route::post(
     '/academico/evaluacion-docente/asignaciones/{assignment}/cancelar',
-    \App\Http\Controllers\Api\AcademicTeacherEvaluationCancellationController::class
+    \App\Modules\Academico\Presentation\Evaluaciones\AcademicTeacherEvaluationCancellationController::class
 )->whereUuid('assignment')->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -33,7 +33,7 @@ Route::post(
 
 Route::post(
     '/academico/evaluacion-docente/asignaciones/{assignment}/concluir',
-    \App\Http\Controllers\Api\AcademicTeacherEvaluationCompletionController::class
+    \App\Modules\Academico\Presentation\Evaluaciones\AcademicTeacherEvaluationCompletionController::class
 )->whereUuid('assignment')->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -51,7 +51,7 @@ Route::post(
  */
 Route::patch(
     '/academico/evaluacion-docente/asignaciones/{assignment}/editar',
-    \App\Http\Controllers\Api\AcademicTeacherEvaluationEditController::class
+    \App\Modules\Academico\Presentation\Evaluaciones\AcademicTeacherEvaluationEditController::class
 )->whereUuid('assignment')->middleware([
     'auth:sanctum',
     'siga.session.absolute',
