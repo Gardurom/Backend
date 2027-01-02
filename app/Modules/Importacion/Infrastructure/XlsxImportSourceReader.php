@@ -11,7 +11,7 @@ use OpenSpout\Common\Exception\OpenSpoutException;
 use OpenSpout\Reader\XLSX\Options;
 use OpenSpout\Reader\XLSX\Reader;
 
-class XlsxImportSourceReader
+class XlsxImportSourceReader implements \App\Modules\Importacion\Application\PublicApi\SpreadsheetSourceReader
 {
     /**
      * @return Generator<int, ImportSourceRow>

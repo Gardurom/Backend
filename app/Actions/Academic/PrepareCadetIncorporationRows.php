@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Academic;
 
-use App\Importing\Readers\XlsxImportSourceReader;
+use App\Modules\Importacion\Application\PublicApi\SpreadsheetSourceReader as XlsxImportSourceReader;
 
 // Prepara filas de cadetes sin persistencia institucional.
 // La operacion de incorporacion conserva las transacciones.

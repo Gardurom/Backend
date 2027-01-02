@@ -17,7 +17,7 @@ final class IncorporateCadetsExcel
     public function execute(
         Request $request,
         ValidateAcademicRosterXlsx $validator,
-        \App\Importing\Readers\XlsxImportSourceReader $reader,
+        \App\Modules\Importacion\Application\PublicApi\SpreadsheetSourceReader $reader,
         \App\Modules\Personas\Application\PublicApi\PersonRegistration $registerPerson,
         \App\Actions\Academic\RegisterAcademicIdentity $registerAcademic,
         \App\Modules\Acceso\Application\PublicApi\AccountCreation $createUser,
@@ -83,7 +83,7 @@ final class IncorporateCadetsExcel
                         $academy = $validator->inspectAcademicSheet($path);
                         $roster = $validator->inspect($path, true);
                     } catch (
-                        \DomainException|\App\Importing\InvalidXlsxImportSource $error
+                        \DomainException $error
                     ) {
                         throw \Illuminate\Validation\ValidationException::withMessages([
                             'archivo' => $error->getMessage(),
@@ -253,7 +253,7 @@ final class IncorporateCadetsExcel
             $academy = $validator->inspectAcademicSheet($path);
             $preview = $validator->inspect($path, true);
         } catch (
-            \DomainException|\App\Importing\InvalidXlsxImportSource $error
+            \DomainException $error
         ) {
             throw \Illuminate\Validation\ValidationException::withMessages([
                 'archivo' => $error->getMessage(),

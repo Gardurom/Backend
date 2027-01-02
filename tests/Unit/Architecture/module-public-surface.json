@@ -12209,6 +12209,48 @@
                 }
             }
         },
+        "App\\Modules\\Importacion\\Infrastructure\\DatabasePersonImportLifecycle": {
+            "file": "Modules/Importacion/Infrastructure/DatabasePersonImportLifecycle.php",
+            "kind": "class",
+            "abstract": false,
+            "final": true,
+            "parent": null,
+            "interfaces": [
+                "App\\Modules\\Importacion\\Application\\PublicApi\\PersonImportLifecycle"
+            ],
+            "methods": {
+                "markFailed": {
+                    "parameters": [
+                        {
+                            "name": "batchId",
+                            "type": "int",
+                            "optional": false,
+                            "nullable": false,
+                            "reference": false,
+                            "variadic": false
+                        }
+                    ],
+                    "return": "void",
+                    "static": false,
+                    "reference": false
+                },
+                "shouldContinue": {
+                    "parameters": [
+                        {
+                            "name": "status",
+                            "type": "mixed",
+                            "optional": false,
+                            "nullable": true,
+                            "reference": false,
+                            "variadic": false
+                        }
+                    ],
+                    "return": "bool",
+                    "static": false,
+                    "reference": false
+                }
+            }
+        },
         "App\\Modules\\Importacion\\Infrastructure\\DatabasePersonImportReferenceLookup": {
             "file": "Modules/Importacion/Infrastructure/DatabasePersonImportReferenceLookup.php",
             "kind": "class",
@@ -12307,6 +12349,22 @@
                 "batch": {
                     "parameters": [],
                     "return": "Illuminate\\Database\\Eloquent\\Relations\\BelongsTo",
+                    "static": false,
+                    "reference": false
+                }
+            }
+        },
+        "App\\Modules\\Importacion\\Infrastructure\\ImportSourceServiceProvider": {
+            "file": "Modules/Importacion/Infrastructure/ImportSourceServiceProvider.php",
+            "kind": "class",
+            "abstract": false,
+            "final": true,
+            "parent": "Illuminate\\Support\\ServiceProvider",
+            "interfaces": [],
+            "methods": {
+                "register": {
+                    "parameters": [],
+                    "return": "void",
                     "static": false,
                     "reference": false
                 }
@@ -12665,7 +12723,9 @@
             "abstract": false,
             "final": false,
             "parent": null,
-            "interfaces": [],
+            "interfaces": [
+                "App\\Modules\\Importacion\\Application\\PublicApi\\SpreadsheetSourceReader"
+            ],
             "methods": {
                 "read": {
                     "parameters": [
@@ -17390,7 +17450,7 @@
                     },
                     {
                         "name": "reader",
-                        "type": "App\\Importing\\Readers\\XlsxImportSourceReader",
+                        "type": "App\\Modules\\Importacion\\Application\\PublicApi\\SpreadsheetSourceReader",
                         "optional": false,
                         "nullable": false,
                         "reference": false,
@@ -17435,7 +17495,7 @@
                     },
                     {
                         "name": "reader",
-                        "type": "App\\Importing\\Readers\\XlsxImportSourceReader",
+                        "type": "App\\Modules\\Importacion\\Application\\PublicApi\\SpreadsheetSourceReader",
                         "optional": false,
                         "nullable": false,
                         "reference": false,
@@ -17443,7 +17503,7 @@
                     },
                     {
                         "name": "registerPerson",
-                        "type": "App\\Actions\\Persona\\RegisterPerson",
+                        "type": "App\\Modules\\Personas\\Application\\PublicApi\\PersonRegistration",
                         "optional": false,
                         "nullable": false,
                         "reference": false,
@@ -17459,7 +17519,7 @@
                     },
                     {
                         "name": "createUser",
-                        "type": "App\\Actions\\User\\CreateUser",
+                        "type": "App\\Modules\\Acceso\\Application\\PublicApi\\AccountCreation",
                         "optional": false,
                         "nullable": false,
                         "reference": false,
@@ -17467,7 +17527,7 @@
                     },
                     {
                         "name": "manageProfiles",
-                        "type": "App\\Actions\\User\\ManageUserProfiles",
+                        "type": "App\\Modules\\Acceso\\Application\\PublicApi\\ProfileAssignment",
                         "optional": false,
                         "nullable": false,
                         "reference": false,
@@ -17475,7 +17535,7 @@
                     },
                     {
                         "name": "updatePerson",
-                        "type": "App\\Actions\\Persona\\UpdatePerson",
+                        "type": "App\\Modules\\Personas\\Application\\PublicApi\\PersonUpdate",
                         "optional": false,
                         "nullable": false,
                         "reference": false,
@@ -17511,7 +17571,7 @@
                     },
                     {
                         "name": "reader",
-                        "type": "App\\Importing\\Readers\\XlsxImportSourceReader",
+                        "type": "App\\Modules\\Importacion\\Application\\PublicApi\\SpreadsheetSourceReader",
                         "optional": false,
                         "nullable": false,
                         "reference": false,
@@ -17556,7 +17616,7 @@
                     },
                     {
                         "name": "reader",
-                        "type": "App\\Importing\\Readers\\XlsxImportSourceReader",
+                        "type": "App\\Modules\\Importacion\\Application\\PublicApi\\SpreadsheetSourceReader",
                         "optional": false,
                         "nullable": false,
                         "reference": false,

@@ -9,7 +9,8 @@ use App\Modules\Personas\Application\PublicApi\PersonUpdate as UpdatePerson;
 use App\Modules\Acceso\Application\PublicApi\AccountCreation as CreateUser;
 use App\Modules\AltaCuenta\Application\PublicApi\AcademicAccountCreationScope;
 use App\Modules\Acceso\Application\PublicApi\ProfileAssignment as ManageUserProfiles;
-use App\Models\User;
+use App\Modules\Identidad\Application\PublicApi\AccountActor;
+use App\Modules\Identidad\Application\PublicApi\AccountModelType;
 use Illuminate\Database\Connection;
 
 // SIGA_C1_CONFIRMACION_CADETES_MODULAR_V1
@@ -19,7 +20,7 @@ final class ConfirmCadetIncorporation
 {
     public function execute(
         Connection $db,
-        User $actor,
+        AccountActor $actor,
         string $cohortId,
         array $prepared,
         array $resolved,
@@ -29,6 +30,8 @@ final class ConfirmCadetIncorporation
         ManageUserProfiles $manageProfiles,
         UpdatePerson $updatePerson
     ): array {
+        app(AccountModelType::class)->requireActor($actor);
+
         if ($db->transactionLevel() < 1) {
             throw new \LogicException(
                 'La confirmacion requiere una transaccion activa.'
@@ -79,7 +82,7 @@ final class ConfirmCadetIncorporation
 
             if ($personId === null) {
                 $person = $registerPerson->execute(
-                    (int) $actor->getKey(),
+                    (int) $actor->accountKey(),
                     [
                         'rfc' => $row['rfc'],
                         'nombres' => $row['nombres'],
@@ -114,7 +117,7 @@ final class ConfirmCadetIncorporation
         $accountScope = AcademicAccountCreationScope::fromConfirmation(
             request(),
             'EXCEL',
-            (int) $actor->getKey(),
+            (int) $actor->accountKey(),
             $cohortId,
             $incorporations
         );
@@ -169,7 +172,7 @@ final class ConfirmCadetIncorporation
                 // UpdatePerson guarda la actividad
                 // dentro de la transaccion institucional.
                 $updatePerson->execute(
-                    (int) $actor->getKey(),
+                    (int) $actor->accountKey(),
                     $personId,
                     [
                         'correo_institucional' =>
@@ -191,7 +194,7 @@ final class ConfirmCadetIncorporation
                         (string) $confirmation[$index]['id_persona'],
                         (string) $item['email'],
                         bin2hex(random_bytes(32)),
-                        (int) $actor->getKey()
+                        (int) $actor->accountKey()
                     )
                 );
 
@@ -211,7 +214,7 @@ final class ConfirmCadetIncorporation
             if ($manageProfiles->assign(
                 $userId,
                 (int) $cadetProfileId,
-                (int) $actor->getKey()
+                (int) $actor->accountKey()
             )) {
                 $profilesAssigned++;
             }

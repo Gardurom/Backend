@@ -5,14 +5,12 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api;
 
 use App\Actions\Academic\ValidateAcademicRosterXlsx;
-use App\Http\Controllers\Controller;
-use App\Importing\InvalidXlsxImportSource;
 use DomainException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
-final class AcademicRosterValidationController extends Controller
+final class AcademicRosterValidationController
 {
     public function store(
         Request $request,
@@ -64,7 +62,7 @@ final class AcademicRosterValidationController extends Controller
         // SIGA_ACADEMIA_SHEET_V3
         $result['academia'] = $validator->inspectAcademicSheet($path);
         } catch (
-            DomainException|InvalidXlsxImportSource $exception
+            DomainException $exception
         ) {
             throw ValidationException::withMessages([
                 'archivo' => $exception->getMessage(),
@@ -81,7 +79,7 @@ final class AcademicRosterValidationController extends Controller
     public function organizeAcademicExcel(
         Request $request,
         ValidateAcademicRosterXlsx $validator,
-        \App\Importing\Readers\XlsxImportSourceReader $reader,
+        \App\Modules\Importacion\Application\PublicApi\SpreadsheetSourceReader $reader,
         \App\Actions\Academic\RegisterAcademicOrganization $organization,
         \App\Actions\Academic\RegisterAcademicSitesGroups $groupService
     ): JsonResponse {
@@ -117,7 +115,7 @@ final class AcademicRosterValidationController extends Controller
             $academy = $validator->inspectAcademicSheet($path);
             $roster = $validator->inspect($path, true);
         } catch (
-            \DomainException|\App\Importing\InvalidXlsxImportSource $error
+            \DomainException $error
         ) {
             throw \Illuminate\Validation\ValidationException::withMessages([
                 'archivo' => $error->getMessage(),
@@ -363,12 +361,12 @@ final class AcademicRosterValidationController extends Controller
     public function incorporateCadetsExcel(
         Request $request,
         ValidateAcademicRosterXlsx $validator,
-        \App\Importing\Readers\XlsxImportSourceReader $reader,
-        \App\Actions\Persona\RegisterPerson $registerPerson,
+        \App\Modules\Importacion\Application\PublicApi\SpreadsheetSourceReader $reader,
+        \App\Modules\Personas\Application\PublicApi\PersonRegistration $registerPerson,
         \App\Actions\Academic\RegisterAcademicIdentity $registerAcademic,
-        \App\Actions\User\CreateUser $createUser,
-        \App\Actions\User\ManageUserProfiles $manageProfiles,
-        \App\Actions\Persona\UpdatePerson $updatePerson
+        \App\Modules\Acceso\Application\PublicApi\AccountCreation $createUser,
+        \App\Modules\Acceso\Application\PublicApi\ProfileAssignment $manageProfiles,
+        \App\Modules\Personas\Application\PublicApi\PersonUpdate $updatePerson
     ): JsonResponse {
         return app(\App\Actions\Academic\IncorporateCadetsExcel::class)
             ->execute(

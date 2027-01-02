@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Academic;
 
-use App\Importing\Readers\XlsxImportSourceReader;
+use App\Modules\Importacion\Application\PublicApi\SpreadsheetSourceReader as XlsxImportSourceReader;
 use DomainException;
 
 final class ValidateAcademicRosterXlsx

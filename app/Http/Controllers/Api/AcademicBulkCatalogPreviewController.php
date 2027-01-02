@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api;
 
 use App\Importing\InvalidXlsxImportSource;
-use App\Importing\Readers\XlsxImportSourceReader;
+use App\Modules\Importacion\Application\PublicApi\SpreadsheetSourceReader as XlsxImportSourceReader;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;

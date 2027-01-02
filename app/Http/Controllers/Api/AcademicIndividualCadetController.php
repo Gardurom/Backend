@@ -12,7 +12,6 @@ use App\Modules\Acceso\Application\PublicApi\AccountCreation as CreateUser;
 use App\Modules\AltaCuenta\Application\PublicApi\AcademicAccountCreationScope;
 use App\Modules\Acceso\Application\PublicApi\ProfileAssignment as ManageUserProfiles;
 use App\Modules\Acceso\Application\PublicApi\PermissionChecks;
-use App\Http\Controllers\Controller;
 use App\Http\Middleware\EnsureRecentReauthentication;
 use App\Models\User;
 use Illuminate\Database\Connection;
@@ -21,7 +20,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-final class AcademicIndividualCadetController extends Controller
+final class AcademicIndividualCadetController
 {
     public function preview(Request $request): JsonResponse
     {

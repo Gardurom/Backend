@@ -3,9 +3,7 @@
 namespace App\Jobs\Importing\Personas;
 
 use App\Actions\Importing\Personas\ProcessPersonImportBatchChunk;
-use App\Actions\Importing\TransitionImportBatch;
-use App\Importing\ImportBatchStatus;
-use App\Models\ImportBatch;
+use App\Modules\Importacion\Application\PublicApi\PersonImportLifecycle;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -68,10 +66,9 @@ final class ProcessPersonImportBatchJob implements ShouldQueue
                 $this->batchId
             );
 
-        if (
+        if (!app(PersonImportLifecycle::class)->shouldContinue(
             $batch->status
-            !== ImportBatchStatus::PROCESSING
-        ) {
+        )) {
             return;
         }
 
@@ -86,34 +83,8 @@ final class ProcessPersonImportBatchJob implements ShouldQueue
         ?Throwable $error
     ): void {
         try {
-            $batch =
-                ImportBatch::query()
-                    ->find(
-                        $this->batchId
-                    );
-
-            if ($batch === null) {
-                return;
-            }
-
-            if (
-                ! in_array(
-                    $batch->status,
-                    [
-                        ImportBatchStatus::QUEUED,
-                        ImportBatchStatus::PROCESSING,
-                    ],
-                    true
-                )
-            ) {
-                return;
-            }
-
-            app(
-                TransitionImportBatch::class
-            )->execute(
-                $this->batchId,
-                ImportBatchStatus::FAILED
+            app(PersonImportLifecycle::class)->markFailed(
+                $this->batchId
             );
         } catch (Throwable $failureMarkerError) {
             report(
