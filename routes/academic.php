@@ -3,10 +3,10 @@
 use App\Http\Controllers\Api\AcademicRegistryController;
 use App\Http\Controllers\Api\AcademicIncorporationPrecheckController;
 use App\Http\Controllers\Api\AcademicRosterValidationController;
-use App\Http\Controllers\Api\AcademicOrganizationController;
-use App\Modules\Academico\Presentation\AcademicOrganizationRegistrationController;
-use App\Modules\Academico\Presentation\AcademicSitesGroupsRegistrationController;
-use App\Modules\Academico\Presentation\AcademicSiteAssignmentController;
+use App\Modules\Academico\Presentation\Organizacion\AcademicOrganizationController;
+use App\Modules\Academico\Presentation\Organizacion\AcademicOrganizationRegistrationController;
+use App\Modules\Academico\Presentation\Organizacion\AcademicSitesGroupsRegistrationController;
+use App\Modules\Academico\Presentation\Organizacion\AcademicSiteAssignmentController;
 use Illuminate\Support\Facades\Route;
 
 // Registro administrativo maestro.
@@ -223,7 +223,7 @@ Route::get(
 // SIGA-C1 | ACAD-O09-R04-I03-A09-I01
 \Illuminate\Support\Facades\Route::get(
     '/academico/horarios/{id}/excel',
-    \App\Http\Controllers\Api\AcademicClassScheduleExportController::class
+    \App\Modules\Academico\Presentation\Exportacion\AcademicClassScheduleExportController::class
 )->whereUuid('id')->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -247,7 +247,7 @@ Route::get(
 \Illuminate\Support\Facades\Route::get(
     '/academico/evaluacion-docente/preparacion',
     [
-        \App\Http\Controllers\Api\AcademicTeacherEvaluationReadinessController::class,
+        \App\Modules\Academico\Presentation\Evaluaciones\AcademicTeacherEvaluationReadinessController::class,
         'show',
     ]
 )->middleware([
@@ -323,7 +323,7 @@ Route::get(
 Route::patch(
     '/academico/horarios/{id}/materias/{subject}/codigo',
     [
-        \App\Modules\Materias\Presentation\MateriasController::class,
+        \App\Modules\Materias\Presentation\Catalogo\MateriasController::class,
         'updateCode',
     ]
 )->whereUuid('id')->whereUuid('subject')->middleware([
@@ -426,7 +426,7 @@ Route::middleware([
 
 // SIGA-C1 | EVA-FINAL-03-R03
 Route::get('/academico/materias', [
-    \App\Modules\Materias\Presentation\MateriasController::class,
+    \App\Modules\Materias\Presentation\Catalogo\MateriasController::class,
     'index',
 ])->middleware([
     'auth:sanctum',

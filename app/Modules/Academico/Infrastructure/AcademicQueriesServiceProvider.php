@@ -16,8 +16,8 @@ final class AcademicQueriesServiceProvider extends ServiceProvider
         );
 
         $this->app->bind(
-            \App\Modules\Academico\Application\Ports\CadetEvaluationReader::class,
-            DatabaseCadetEvaluationReader::class
+            \App\Modules\Academico\Application\Ports\Evaluaciones\CadetEvaluationReader::class,
+            Evaluaciones\DatabaseCadetEvaluationReader::class
         );
 
         $this->app->bind(
@@ -31,18 +31,18 @@ final class AcademicQueriesServiceProvider extends ServiceProvider
         );
 
         $this->app->bind(
-            \App\Modules\Academico\Application\Ports\ClassScheduleExportReader::class,
-            DatabaseClassScheduleExportReader::class
+            \App\Modules\Academico\Application\Ports\Exportacion\ClassScheduleExportReader::class,
+            Exportacion\DatabaseClassScheduleExportReader::class
         );
 
         $this->app->bind(
-            \App\Modules\Academico\Application\Ports\AcademicOrganizationReader::class,
-            DatabaseAcademicOrganizationReader::class
+            \App\Modules\Academico\Application\Ports\Organizacion\AcademicOrganizationReader::class,
+            Organizacion\DatabaseAcademicOrganizationReader::class
         );
 
         $this->app->bind(
-            \App\Modules\Academico\Application\Ports\EvaluationReadinessReader::class,
-            DatabaseEvaluationReadinessReader::class
+            \App\Modules\Academico\Application\Ports\Evaluaciones\EvaluationReadinessReader::class,
+            Evaluaciones\DatabaseEvaluationReadinessReader::class
         );
     }
 }

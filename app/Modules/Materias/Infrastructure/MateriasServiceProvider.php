@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Materias\Infrastructure;
 
-use App\Modules\Materias\Application\Contracts\MateriasRepository;
+use App\Modules\Materias\Application\Contracts\Catalogo\MateriasRepository;
 use Illuminate\Support\ServiceProvider;
 
 final class MateriasServiceProvider extends ServiceProvider
@@ -13,7 +13,7 @@ final class MateriasServiceProvider extends ServiceProvider
     {
         $this->app->bind(
             MateriasRepository::class,
-            PostgresMateriasRepository::class
+            Catalogo\PostgresMateriasRepository::class
         );
     }
 }

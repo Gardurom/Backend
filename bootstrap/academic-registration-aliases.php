@@ -7,7 +7,7 @@ if (!class_exists(\App\Actions\Academic\AssignAcademicSites::class, false)) {
 }
 
 if (!class_exists(\App\Http\Controllers\Api\AcademicSiteAssignmentController::class, false)) {
-    class_alias(\App\Modules\Academico\Presentation\AcademicSiteAssignmentController::class, \App\Http\Controllers\Api\AcademicSiteAssignmentController::class);
+    class_alias(\App\Modules\Academico\Presentation\Organizacion\AcademicSiteAssignmentController::class, \App\Http\Controllers\Api\AcademicSiteAssignmentController::class);
 }
 
 if (!class_exists(\App\Actions\Academic\RegisterAcademicOrganization::class, false)) {
@@ -15,7 +15,7 @@ if (!class_exists(\App\Actions\Academic\RegisterAcademicOrganization::class, fal
 }
 
 if (!class_exists(\App\Http\Controllers\Api\AcademicOrganizationRegistrationController::class, false)) {
-    class_alias(\App\Modules\Academico\Presentation\AcademicOrganizationRegistrationController::class, \App\Http\Controllers\Api\AcademicOrganizationRegistrationController::class);
+    class_alias(\App\Modules\Academico\Presentation\Organizacion\AcademicOrganizationRegistrationController::class, \App\Http\Controllers\Api\AcademicOrganizationRegistrationController::class);
 }
 
 if (!class_exists(\App\Actions\Academic\RegisterAcademicSitesGroups::class, false)) {
@@ -23,5 +23,5 @@ if (!class_exists(\App\Actions\Academic\RegisterAcademicSitesGroups::class, fals
 }
 
 if (!class_exists(\App\Http\Controllers\Api\AcademicSitesGroupsRegistrationController::class, false)) {
-    class_alias(\App\Modules\Academico\Presentation\AcademicSitesGroupsRegistrationController::class, \App\Http\Controllers\Api\AcademicSitesGroupsRegistrationController::class);
+    class_alias(\App\Modules\Academico\Presentation\Organizacion\AcademicSitesGroupsRegistrationController::class, \App\Http\Controllers\Api\AcademicSitesGroupsRegistrationController::class);
 }

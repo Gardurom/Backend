@@ -11,18 +11,18 @@ final class AcademicRegistrationServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(
-            \App\Modules\Academico\Application\Ports\AssignAcademicSitesStore::class,
-            DatabaseAssignAcademicSitesStore::class
+            \App\Modules\Academico\Application\Ports\Organizacion\AssignAcademicSitesStore::class,
+            Organizacion\DatabaseAssignAcademicSitesStore::class
         );
 
         $this->app->bind(
-            \App\Modules\Academico\Application\Ports\RegisterAcademicOrganizationStore::class,
-            DatabaseRegisterAcademicOrganizationStore::class
+            \App\Modules\Academico\Application\Ports\Organizacion\RegisterAcademicOrganizationStore::class,
+            Organizacion\DatabaseRegisterAcademicOrganizationStore::class
         );
 
         $this->app->bind(
-            \App\Modules\Academico\Application\Ports\RegisterAcademicSitesGroupsStore::class,
-            DatabaseRegisterAcademicSitesGroupsStore::class
+            \App\Modules\Academico\Application\Ports\Organizacion\RegisterAcademicSitesGroupsStore::class,
+            Organizacion\DatabaseRegisterAcademicSitesGroupsStore::class
         );
     }
 }
