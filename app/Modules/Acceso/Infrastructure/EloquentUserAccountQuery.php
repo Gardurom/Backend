@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Acceso\Infrastructure;
 
-use App\Modules\Acceso\Application\Actions\ListUserProfiles;
+use App\Modules\Acceso\Application\Actions\Perfiles\ListUserProfiles;
 use App\Models\User;
 use App\Modules\Acceso\Application\PublicApi\AuthenticationContract;
 use App\Modules\Acceso\Application\PublicApi\UserAccountQueryContract;

@@ -2,10 +2,10 @@
 
 namespace App\Modules\Acceso\Presentation;
 
-use App\Modules\Acceso\Application\Actions\AssignRole;
-use App\Modules\Acceso\Application\Actions\RemoveRole;
-use App\Modules\Acceso\Application\Actions\ListUserRoles;
-use App\Modules\Acceso\Application\Actions\ResolveUserRoleTarget;
+use App\Modules\Acceso\Application\Actions\Roles\AssignRole;
+use App\Modules\Acceso\Application\Actions\Roles\RemoveRole;
+use App\Modules\Acceso\Application\Actions\Roles\ListUserRoles;
+use App\Modules\Acceso\Application\Actions\Roles\ResolveUserRoleTarget;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;

@@ -4,7 +4,7 @@ namespace App\Modules\Acceso\Infrastructure\Compatibility;
 
 use App\Modules\Acceso\Infrastructure\Models\Profile;
 use App\Models\User;
-use App\Modules\Acceso\Application\Actions\SetDefaultProfile as ModularDefaultProfile;
+use App\Modules\Acceso\Application\Actions\Perfiles\SetDefaultProfile as ModularDefaultProfile;
 
 class SetDefaultProfile
 {

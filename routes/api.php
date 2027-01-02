@@ -1,15 +1,15 @@
 <?php
 
 use App\Authorization\PermissionResolver;
-use App\Modules\Acceso\Presentation\BulkUserRoleController;
-use App\Modules\Acceso\Presentation\BulkUserRoleRemovalController;
+use App\Modules\Acceso\Presentation\Roles\BulkUserRoleController;
+use App\Modules\Acceso\Presentation\Roles\BulkUserRoleRemovalController;
 use App\Modules\Personas\Presentation\PersonController;
 use App\Http\Controllers\Api\PersonImportController;
-use App\Modules\Acceso\Presentation\ProfileController;
-use App\Modules\Acceso\Presentation\RoleController;
-use App\Modules\Acceso\Presentation\SessionController;
+use App\Modules\Acceso\Presentation\Perfiles\ProfileController;
+use App\Modules\Acceso\Presentation\Roles\RoleController;
+use App\Modules\Acceso\Presentation\Sesiones\SessionController;
 use App\Http\Controllers\Api\UserController;
-use App\Modules\Acceso\Presentation\UserProfileController;
+use App\Modules\Acceso\Presentation\Perfiles\UserProfileController;
 use App\Modules\Acceso\Presentation\UserRoleController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -62,7 +62,7 @@ Route::get('/perfiles', [ProfileController::class, 'index'])
         'siga.permission:perfiles.ver',
     ]);
 
-Route::post('/roles', [\App\Modules\Acceso\Presentation\CreateRoleController::class, 'store'])
+Route::post('/roles', [\App\Modules\Acceso\Presentation\Roles\CreateRoleController::class, 'store'])
     ->middleware([
         'auth:sanctum',
         'siga.session.absolute',
@@ -318,7 +318,7 @@ Route::put(
  */
 Route::get(
     '/permisos',
-    [\App\Modules\Acceso\Presentation\AccessCatalogController::class, 'permissions']
+    [\App\Modules\Acceso\Presentation\Catalogos\AccessCatalogController::class, 'permissions']
 )->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -328,7 +328,7 @@ Route::get(
 
 Route::get(
     '/roles/{role}/permisos',
-    [\App\Modules\Acceso\Presentation\AccessCatalogController::class, 'rolePermissions']
+    [\App\Modules\Acceso\Presentation\Catalogos\AccessCatalogController::class, 'rolePermissions']
 )->whereNumber('role')->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -338,7 +338,7 @@ Route::get(
 
 Route::get(
     '/perfiles/grupos',
-    [\App\Modules\Acceso\Presentation\AccessCatalogController::class, 'profileGroups']
+    [\App\Modules\Acceso\Presentation\Catalogos\AccessCatalogController::class, 'profileGroups']
 )->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -352,7 +352,7 @@ Route::get(
  */
 Route::get(
     '/usuarios/{user}/perfiles',
-    [\App\Modules\Acceso\Presentation\AdminUserProfileController::class, 'index']
+    [\App\Modules\Acceso\Presentation\Perfiles\AdminUserProfileController::class, 'index']
 )->whereNumber('user')->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -364,7 +364,7 @@ Route::get(
 // Administración de perfiles: autorización independiente de roles.
 Route::post(
     '/usuarios/{user}/perfiles',
-    [\App\Modules\Acceso\Presentation\AdminUserProfileController::class, 'store']
+    [\App\Modules\Acceso\Presentation\Perfiles\AdminUserProfileController::class, 'store']
 )->whereNumber('user')->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -375,7 +375,7 @@ Route::post(
 
 Route::delete(
     '/usuarios/{user}/perfiles/{profile}',
-    [\App\Modules\Acceso\Presentation\AdminUserProfileController::class, 'destroy']
+    [\App\Modules\Acceso\Presentation\Perfiles\AdminUserProfileController::class, 'destroy']
 )->whereNumber('user')->whereNumber('profile')->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -387,7 +387,7 @@ Route::delete(
 // Esta ruta no crea permisos ni concede privilegios por sí misma.
 Route::patch(
     '/roles/{role}/permisos/{permission}',
-    [\App\Modules\Acceso\Presentation\RolePermissionEffectController::class, 'update']
+    [\App\Modules\Acceso\Presentation\Permisos\RolePermissionEffectController::class, 'update']
 )->whereNumber('role')->whereNumber('permission')->middleware([
     'auth:sanctum',
     'siga.session.absolute',
@@ -398,7 +398,7 @@ Route::patch(
 // Cambio conjunto de efectos de un rol en una sola transacción.
 Route::patch(
     '/roles/{role}/permisos/lote',
-    [\App\Modules\Acceso\Presentation\RolePermissionBatchController::class, 'update']
+    [\App\Modules\Acceso\Presentation\Permisos\RolePermissionBatchController::class, 'update']
 )->whereNumber('role')->middleware([
     'auth:sanctum',
     'siga.session.absolute',

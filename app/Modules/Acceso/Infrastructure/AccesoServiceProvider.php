@@ -42,7 +42,7 @@ final class AccesoServiceProvider extends ServiceProvider
 
         $this->app->bind(
             \App\Modules\Acceso\Application\Ports\UserProfileStore::class,
-            DatabaseUserProfileStore::class
+            Perfiles\DatabaseUserProfileStore::class
         );
 
         $this->app->bind(
@@ -62,32 +62,32 @@ final class AccesoServiceProvider extends ServiceProvider
 
         $this->app->bind(
             \App\Modules\Acceso\Application\Ports\UserRoleReader::class,
-            EloquentUserRoleReader::class
+            Roles\EloquentUserRoleReader::class
         );
 
         $this->app->bind(
             \App\Modules\Acceso\Application\Ports\RolePermissionStore::class,
-            DatabaseRolePermissionStore::class
+            Permisos\DatabaseRolePermissionStore::class
         );
 
         $this->app->bind(
             \App\Modules\Acceso\Application\Ports\AccessCatalogReader::class,
-            DatabaseAccessCatalogReader::class
+            Catalogos\DatabaseAccessCatalogReader::class
         );
 
         $this->app->bind(
             \App\Modules\Acceso\Application\Ports\RoleCreationStore::class,
-            DatabaseRoleCreationStore::class
+            Roles\DatabaseRoleCreationStore::class
         );
 
         $this->app->bind(
             \App\Modules\Acceso\Application\Ports\SessionRevocationStore::class,
-            DatabaseSessionRevocationStore::class
+            Sesiones\DatabaseSessionRevocationStore::class
         );
 
         $this->app->bind(
             \App\Modules\Acceso\Application\Ports\ActiveSessionReader::class,
-            DatabaseActiveSessionReader::class
+            Sesiones\DatabaseActiveSessionReader::class
         );
 
         $this->app->singleton(

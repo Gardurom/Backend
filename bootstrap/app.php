@@ -42,6 +42,10 @@ if (!class_exists('App\Http\Controllers\Api\AcademicCadetTeacherEvaluationsContr
     class_alias(\App\Modules\Academico\Presentation\Evaluaciones\AcademicCadetTeacherEvaluationsController::class, 'App\Http\Controllers\Api\AcademicCadetTeacherEvaluationsController');
 }
 
+if (!class_exists('App\Http\Controllers\Api\UserController', false)) {
+    class_alias(\App\Modules\Acceso\Presentation\Usuarios\UserController::class, 'App\Http\Controllers\Api\UserController');
+}
+
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',

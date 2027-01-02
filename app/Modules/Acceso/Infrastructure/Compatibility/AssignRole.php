@@ -2,7 +2,7 @@
 
 namespace App\Modules\Acceso\Infrastructure\Compatibility;
 
-use App\Modules\Acceso\Application\Actions\AssignRole as ModularAssignRole;
+use App\Modules\Acceso\Application\Actions\Roles\AssignRole as ModularAssignRole;
 
 /**
  * Mantiene la entrada utilizada por los consumidores existentes.

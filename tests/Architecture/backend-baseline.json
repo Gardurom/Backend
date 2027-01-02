@@ -515,15 +515,6 @@
         },
         {
             "rule": "ARQ-01",
-            "source": "app/Http/Controllers/Api/UserController.php",
-            "target": "UBICACION_LEGACY",
-            "count": 1,
-            "owner": "SIGA-C2: control transversal; correccion por equipo asignado",
-            "reason": "Deuda preexistente al adoptar CID-SIGA v1.3",
-            "retirement": "Retirar mediante adecuacion modular autorizada y revisada"
-        },
-        {
-            "rule": "ARQ-01",
             "source": "app/Http/Controllers/Api/UserQrController.php",
             "target": "UBICACION_LEGACY",
             "count": 1,
