@@ -16,6 +16,81 @@ use RuntimeException;
 
 final class AccesoServiceProvider extends ServiceProvider
 {
+    private const SIGA_BINDING_MIDDLEWARE_ACCESS_POLICY = [
+        \App\Modules\Acceso\Application\Ports\Politicas\MiddlewareAccessPolicy::class,
+        \App\Modules\Acceso\Infrastructure\DatabaseMiddlewareAccessPolicy::class,
+    ];
+
+    private const SIGA_BINDING_USER_ACCESS_STORE = [
+        \App\Modules\Acceso\Application\Ports\Usuarios\UserAccessStore::class,
+        \App\Modules\Acceso\Infrastructure\DatabaseUserAccessStore::class,
+    ];
+
+    private const SIGA_BINDING_PROFILE_MEMBERSHIP_STORE = [
+        \App\Modules\Acceso\Application\Ports\Perfiles\ProfileMembershipStore::class,
+        DatabaseProfileMembershipStore::class,
+    ];
+
+    private const SIGA_BINDING_USER_PROFILE_STORE = [
+        \App\Modules\Acceso\Application\Ports\Perfiles\UserProfileStore::class,
+        Perfiles\DatabaseUserProfileStore::class,
+    ];
+
+    private const SIGA_BINDING_USER_ROLE_ASSIGNMENT_STORE = [
+        \App\Modules\Acceso\Application\Ports\Roles\UserRoleAssignmentStore::class,
+        DatabaseUserRoleAssignmentStore::class,
+    ];
+
+    private const SIGA_BINDING_USER_ROLE_REMOVAL_STORE = [
+        \App\Modules\Acceso\Application\Ports\Roles\UserRoleRemovalStore::class,
+        DatabaseUserRoleRemovalStore::class,
+    ];
+
+    private const SIGA_BINDING_BULK_USER_ROLE_STORE = [
+        \App\Modules\Acceso\Application\Ports\Roles\BulkUserRoleStore::class,
+        DatabaseBulkUserRoleStore::class,
+    ];
+
+    private const SIGA_BINDING_USER_ROLE_READER = [
+        \App\Modules\Acceso\Application\Ports\Roles\UserRoleReader::class,
+        Roles\EloquentUserRoleReader::class,
+    ];
+
+    private const SIGA_BINDING_ROLE_PERMISSION_STORE = [
+        \App\Modules\Acceso\Application\Ports\Permisos\RolePermissionStore::class,
+        Permisos\DatabaseRolePermissionStore::class,
+    ];
+
+    private const SIGA_BINDING_ACCESS_CATALOG_READER = [
+        \App\Modules\Acceso\Application\Ports\Catalogos\AccessCatalogReader::class,
+        Catalogos\DatabaseAccessCatalogReader::class,
+    ];
+
+    private const SIGA_BINDING_ROLE_CREATION_STORE = [
+        \App\Modules\Acceso\Application\Ports\Roles\RoleCreationStore::class,
+        Roles\DatabaseRoleCreationStore::class,
+    ];
+
+    private const SIGA_BINDING_SESSION_REVOCATION_STORE = [
+        \App\Modules\Acceso\Application\Ports\Sesiones\SessionRevocationStore::class,
+        Sesiones\DatabaseSessionRevocationStore::class,
+    ];
+
+    private const SIGA_BINDING_ACTIVE_SESSION_READER = [
+        \App\Modules\Acceso\Application\Ports\Sesiones\ActiveSessionReader::class,
+        Sesiones\DatabaseActiveSessionReader::class,
+    ];
+
+    private const SIGA_BINDING_USER_DIRECTORY_QUERY = [
+        \App\Modules\Acceso\Application\Ports\Usuarios\UserDirectoryQuery::class,
+        EloquentUserDirectoryQuery::class,
+    ];
+
+    private const SIGA_BINDING_TEST_USER_READINESS_QUERY = [
+        TestUserReadinessQuery::class,
+        PostgresTestUserReadinessQuery::class,
+    ];
+
     public function register(): void
     {
         $this->app->bind(
@@ -25,70 +100,31 @@ final class AccesoServiceProvider extends ServiceProvider
             )
         );
 
-        $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\Politicas\MiddlewareAccessPolicy::class,
-            \App\Modules\Acceso\Infrastructure\DatabaseMiddlewareAccessPolicy::class
-        );
+        $this->app->bind(...self::SIGA_BINDING_MIDDLEWARE_ACCESS_POLICY);
 
-        $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\Usuarios\UserAccessStore::class,
-            \App\Modules\Acceso\Infrastructure\DatabaseUserAccessStore::class
-        );
+        $this->app->bind(...self::SIGA_BINDING_USER_ACCESS_STORE);
 
-        $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\Perfiles\ProfileMembershipStore::class,
-            DatabaseProfileMembershipStore::class
-        );
+        $this->app->bind(...self::SIGA_BINDING_PROFILE_MEMBERSHIP_STORE);
 
-        $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\Perfiles\UserProfileStore::class,
-            Perfiles\DatabaseUserProfileStore::class
-        );
+        $this->app->bind(...self::SIGA_BINDING_USER_PROFILE_STORE);
 
-        $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\Roles\UserRoleAssignmentStore::class,
-            DatabaseUserRoleAssignmentStore::class
-        );
+        $this->app->bind(...self::SIGA_BINDING_USER_ROLE_ASSIGNMENT_STORE);
 
-        $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\Roles\UserRoleRemovalStore::class,
-            DatabaseUserRoleRemovalStore::class
-        );
+        $this->app->bind(...self::SIGA_BINDING_USER_ROLE_REMOVAL_STORE);
 
-        $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\Roles\BulkUserRoleStore::class,
-            DatabaseBulkUserRoleStore::class
-        );
+        $this->app->bind(...self::SIGA_BINDING_BULK_USER_ROLE_STORE);
 
-        $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\Roles\UserRoleReader::class,
-            Roles\EloquentUserRoleReader::class
-        );
+        $this->app->bind(...self::SIGA_BINDING_USER_ROLE_READER);
 
-        $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\Permisos\RolePermissionStore::class,
-            Permisos\DatabaseRolePermissionStore::class
-        );
+        $this->app->bind(...self::SIGA_BINDING_ROLE_PERMISSION_STORE);
 
-        $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\Catalogos\AccessCatalogReader::class,
-            Catalogos\DatabaseAccessCatalogReader::class
-        );
+        $this->app->bind(...self::SIGA_BINDING_ACCESS_CATALOG_READER);
 
-        $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\Roles\RoleCreationStore::class,
-            Roles\DatabaseRoleCreationStore::class
-        );
+        $this->app->bind(...self::SIGA_BINDING_ROLE_CREATION_STORE);
 
-        $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\Sesiones\SessionRevocationStore::class,
-            Sesiones\DatabaseSessionRevocationStore::class
-        );
+        $this->app->bind(...self::SIGA_BINDING_SESSION_REVOCATION_STORE);
 
-        $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\Sesiones\ActiveSessionReader::class,
-            Sesiones\DatabaseActiveSessionReader::class
-        );
+        $this->app->bind(...self::SIGA_BINDING_ACTIVE_SESSION_READER);
 
         $this->app->singleton(
             \App\Modules\Identidad\Application\PublicApi\AccountModelType::class,
@@ -97,10 +133,7 @@ final class AccesoServiceProvider extends ServiceProvider
             )
         );
 
-        $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\Usuarios\UserDirectoryQuery::class,
-            EloquentUserDirectoryQuery::class
-        );
+        $this->app->bind(...self::SIGA_BINDING_USER_DIRECTORY_QUERY);
 
         $this->app->bind(
             \App\Modules\AltaCuenta\Application\PublicApi\AccountCreationAuthorization::class,
@@ -127,10 +160,7 @@ final class AccesoServiceProvider extends ServiceProvider
             EloquentUserAccountQuery::class
         );
 
-        $this->app->bind(
-            TestUserReadinessQuery::class,
-            PostgresTestUserReadinessQuery::class
-        );
+        $this->app->bind(...self::SIGA_BINDING_TEST_USER_READINESS_QUERY);
     }
 
     public function boot(Gate $gate): void

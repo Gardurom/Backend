@@ -9,11 +9,13 @@ use Illuminate\Support\ServiceProvider;
 
 final class MateriasServiceProvider extends ServiceProvider
 {
+    private const SIGA_BINDING_MATERIAS_REPOSITORY = [
+        MateriasRepository::class,
+        Catalogo\PostgresMateriasRepository::class,
+    ];
+
     public function register(): void
     {
-        $this->app->bind(
-            MateriasRepository::class,
-            Catalogo\PostgresMateriasRepository::class
-        );
+        $this->app->bind(...self::SIGA_BINDING_MATERIAS_REPOSITORY);
     }
 }
