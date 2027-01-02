@@ -6,7 +6,7 @@ namespace App\Modules\Acceso\Infrastructure;
 
 use App\Models\Role;
 use App\Models\User;
-use App\Modules\Acceso\Application\Ports\BulkUserRoleStore;
+use App\Modules\Acceso\Application\Ports\Roles\BulkUserRoleStore;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 

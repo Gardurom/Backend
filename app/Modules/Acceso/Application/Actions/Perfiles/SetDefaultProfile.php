@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Acceso\Application\Actions\Perfiles;
 
-use App\Modules\Acceso\Application\Ports\UserProfileStore;
+use App\Modules\Acceso\Application\Ports\Perfiles\UserProfileStore;
 
 final class SetDefaultProfile
 {

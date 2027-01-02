@@ -6,7 +6,7 @@ namespace App\Modules\Acceso\Infrastructure;
 
 use App\Authorization\PermissionResolver;
 use App\Models\User;
-use App\Modules\Acceso\Application\Ports\MiddlewareAccessPolicy;
+use App\Modules\Acceso\Application\Ports\Politicas\MiddlewareAccessPolicy;
 use Illuminate\Database\QueryException;
 
 final class DatabaseMiddlewareAccessPolicy implements MiddlewareAccessPolicy

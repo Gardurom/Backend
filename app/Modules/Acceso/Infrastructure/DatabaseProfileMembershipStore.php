@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Acceso\Infrastructure;
 
 use App\Models\User;
-use App\Modules\Acceso\Application\Ports\ProfileMembershipStore;
+use App\Modules\Acceso\Application\Ports\Perfiles\ProfileMembershipStore;
 use Illuminate\Support\Facades\DB;
 
 final class DatabaseProfileMembershipStore implements ProfileMembershipStore

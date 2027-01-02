@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Acceso\Application\Actions\Roles;
 
-use App\Modules\Acceso\Application\Ports\UserRoleRemovalStore;
+use App\Modules\Acceso\Application\Ports\Roles\UserRoleRemovalStore;
 
 final class RemoveRole
 {

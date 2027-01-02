@@ -278,7 +278,7 @@ Route::post('/usuarios/{user}/deshabilitar', [\App\Modules\Acceso\Presentation\U
 // Nunca habilita usuarios ni concede roles.
 Route::post(
     '/usuarios/{user}/credencial-inicial',
-    [\App\Http\Controllers\Api\InitialCadetCredentialController::class, 'issue']
+    [\App\Modules\Academico\Presentation\CredencialesIniciales\InitialCadetCredentialController::class, 'issue']
 )->whereNumber('user')->middleware([
     'auth:sanctum',
     'siga.session.absolute',

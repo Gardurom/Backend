@@ -6,7 +6,7 @@ namespace App\Modules\Acceso\Infrastructure\Roles;
 
 use App\Models\Role;
 use App\Models\User;
-use App\Modules\Acceso\Application\Ports\UserRoleReader;
+use App\Modules\Acceso\Application\Ports\Roles\UserRoleReader;
 use Illuminate\Support\Facades\DB;
 
 final class EloquentUserRoleReader implements UserRoleReader

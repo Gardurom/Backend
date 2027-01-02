@@ -6,7 +6,7 @@ namespace App\Modules\Acceso\Infrastructure;
 
 use App\Authorization\PermissionResolver;
 use App\Models\User;
-use App\Modules\Acceso\Application\Ports\UserAccessStore;
+use App\Modules\Acceso\Application\Ports\Usuarios\UserAccessStore;
 use App\Modules\Identidad\Application\PublicApi\AccessEligibilityContract;
 use App\Modules\Identidad\Application\PublicApi\AccessSubject;
 use Illuminate\Database\QueryException;

@@ -6,7 +6,7 @@ namespace App\Modules\Acceso\Infrastructure;
 
 use App\Actions\User\CatalogoUsuariosPrueba;
 use App\Modules\Acceso\Application\Data\TestUserReadiness;
-use App\Modules\Acceso\Application\Ports\TestUserReadinessQuery;
+use App\Modules\Acceso\Application\Ports\Usuarios\TestUserReadinessQuery;
 use Illuminate\Support\Facades\DB;
 use UnexpectedValueException;
 

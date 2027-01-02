@@ -3,7 +3,7 @@
 namespace App\Modules\Acceso\Presentation\Middleware;
 
 use App\Modules\Identidad\Application\PublicApi\AccessEligibilityContract;
-use App\Modules\Acceso\Application\Ports\MiddlewareAccessPolicy;
+use App\Modules\Acceso\Application\Ports\Politicas\MiddlewareAccessPolicy;
 use App\Modules\Identidad\Application\PublicApi\AccessSubject;
 use Closure;
 use Illuminate\Http\Request;

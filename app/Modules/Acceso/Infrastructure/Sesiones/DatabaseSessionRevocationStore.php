@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Acceso\Infrastructure\Sesiones;
 
-use App\Modules\Acceso\Application\Ports\SessionRevocationStore;
+use App\Modules\Acceso\Application\Ports\Sesiones\SessionRevocationStore;
 use Illuminate\Support\Facades\DB;
 
 final class DatabaseSessionRevocationStore implements SessionRevocationStore

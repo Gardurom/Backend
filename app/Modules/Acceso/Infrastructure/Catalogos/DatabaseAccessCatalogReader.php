@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Acceso\Infrastructure\Catalogos;
 
 use App\Models\User;
-use App\Modules\Acceso\Application\Ports\AccessCatalogReader;
+use App\Modules\Acceso\Application\Ports\Catalogos\AccessCatalogReader;
 use Illuminate\Support\Facades\DB;
 
 final class DatabaseAccessCatalogReader implements AccessCatalogReader

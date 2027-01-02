@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Acceso\Application\Actions\Permisos;
 
-use App\Modules\Acceso\Application\Ports\RolePermissionStore;
+use App\Modules\Acceso\Application\Ports\Permisos\RolePermissionStore;
 
 final class ChangeRolePermissionEffectsBatch
 {

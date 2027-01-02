@@ -2,7 +2,7 @@
 
 namespace App\Modules\Acceso\Application\Actions\Sesiones;
 
-use App\Modules\Acceso\Application\Ports\ActiveSessionReader;
+use App\Modules\Acceso\Application\Ports\Sesiones\ActiveSessionReader;
 
 class ListUserSessions
 {

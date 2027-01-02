@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Acceso\Infrastructure;
 
 use App\Models\User;
-use App\Modules\Acceso\Application\Ports\UserDirectoryQuery;
+use App\Modules\Acceso\Application\Ports\Usuarios\UserDirectoryQuery;
 
 final class EloquentUserDirectoryQuery implements UserDirectoryQuery
 {

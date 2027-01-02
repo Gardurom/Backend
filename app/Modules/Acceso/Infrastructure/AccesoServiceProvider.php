@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Acceso\Infrastructure;
 
 use App\Models\User;
-use App\Modules\Acceso\Application\Ports\TestUserReadinessQuery;
+use App\Modules\Acceso\Application\Ports\Usuarios\TestUserReadinessQuery;
 use App\Modules\Acceso\Application\PublicApi\IdentityContract;
 use App\Modules\Acceso\Application\PublicApi\AuthenticationContract;
 use App\Modules\Acceso\Application\PublicApi\UserQueryContract;
@@ -26,67 +26,67 @@ final class AccesoServiceProvider extends ServiceProvider
         );
 
         $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\MiddlewareAccessPolicy::class,
+            \App\Modules\Acceso\Application\Ports\Politicas\MiddlewareAccessPolicy::class,
             \App\Modules\Acceso\Infrastructure\DatabaseMiddlewareAccessPolicy::class
         );
 
         $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\UserAccessStore::class,
+            \App\Modules\Acceso\Application\Ports\Usuarios\UserAccessStore::class,
             \App\Modules\Acceso\Infrastructure\DatabaseUserAccessStore::class
         );
 
         $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\ProfileMembershipStore::class,
+            \App\Modules\Acceso\Application\Ports\Perfiles\ProfileMembershipStore::class,
             DatabaseProfileMembershipStore::class
         );
 
         $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\UserProfileStore::class,
+            \App\Modules\Acceso\Application\Ports\Perfiles\UserProfileStore::class,
             Perfiles\DatabaseUserProfileStore::class
         );
 
         $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\UserRoleAssignmentStore::class,
+            \App\Modules\Acceso\Application\Ports\Roles\UserRoleAssignmentStore::class,
             DatabaseUserRoleAssignmentStore::class
         );
 
         $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\UserRoleRemovalStore::class,
+            \App\Modules\Acceso\Application\Ports\Roles\UserRoleRemovalStore::class,
             DatabaseUserRoleRemovalStore::class
         );
 
         $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\BulkUserRoleStore::class,
+            \App\Modules\Acceso\Application\Ports\Roles\BulkUserRoleStore::class,
             DatabaseBulkUserRoleStore::class
         );
 
         $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\UserRoleReader::class,
+            \App\Modules\Acceso\Application\Ports\Roles\UserRoleReader::class,
             Roles\EloquentUserRoleReader::class
         );
 
         $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\RolePermissionStore::class,
+            \App\Modules\Acceso\Application\Ports\Permisos\RolePermissionStore::class,
             Permisos\DatabaseRolePermissionStore::class
         );
 
         $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\AccessCatalogReader::class,
+            \App\Modules\Acceso\Application\Ports\Catalogos\AccessCatalogReader::class,
             Catalogos\DatabaseAccessCatalogReader::class
         );
 
         $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\RoleCreationStore::class,
+            \App\Modules\Acceso\Application\Ports\Roles\RoleCreationStore::class,
             Roles\DatabaseRoleCreationStore::class
         );
 
         $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\SessionRevocationStore::class,
+            \App\Modules\Acceso\Application\Ports\Sesiones\SessionRevocationStore::class,
             Sesiones\DatabaseSessionRevocationStore::class
         );
 
         $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\ActiveSessionReader::class,
+            \App\Modules\Acceso\Application\Ports\Sesiones\ActiveSessionReader::class,
             Sesiones\DatabaseActiveSessionReader::class
         );
 
@@ -98,7 +98,7 @@ final class AccesoServiceProvider extends ServiceProvider
         );
 
         $this->app->bind(
-            \App\Modules\Acceso\Application\Ports\UserDirectoryQuery::class,
+            \App\Modules\Acceso\Application\Ports\Usuarios\UserDirectoryQuery::class,
             EloquentUserDirectoryQuery::class
         );
 

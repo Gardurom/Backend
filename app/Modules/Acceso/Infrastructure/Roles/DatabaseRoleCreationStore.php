@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Acceso\Infrastructure\Roles;
 
-use App\Modules\Acceso\Application\Ports\RoleCreationStore;
+use App\Modules\Acceso\Application\Ports\Roles\RoleCreationStore;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 

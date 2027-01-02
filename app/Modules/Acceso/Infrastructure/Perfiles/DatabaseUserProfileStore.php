@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Acceso\Infrastructure\Perfiles;
 
-use App\Modules\Acceso\Application\Ports\UserProfileStore;
+use App\Modules\Acceso\Application\Ports\Perfiles\UserProfileStore;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Acceso\Application\Ports;
+namespace App\Modules\Acceso\Application\Ports\Roles;
 
-interface UserRoleAssignmentStore
+interface UserRoleRemovalStore
 {
-    public function assign(
+    public function remove(
         int $userId,
         int $roleId,
         ?int $actorId = null

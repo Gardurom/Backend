@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Acceso\Presentation\Console;
 
-use App\Modules\Acceso\Application\Ports\TestUserReadinessQuery;
+use App\Modules\Acceso\Application\Ports\Usuarios\TestUserReadinessQuery;
 use Illuminate\Console\Command;
 use Throwable;
 use UnexpectedValueException;

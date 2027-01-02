@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Acceso\Application\Actions\Catalogos;
 
-use App\Modules\Acceso\Application\Ports\AccessCatalogReader;
+use App\Modules\Acceso\Application\Ports\Catalogos\AccessCatalogReader;
 
 final class ListRolePermissions
 {

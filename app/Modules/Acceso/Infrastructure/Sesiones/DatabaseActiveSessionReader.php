@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Acceso\Infrastructure\Sesiones;
 
-use App\Modules\Acceso\Application\Ports\ActiveSessionReader;
+use App\Modules\Acceso\Application\Ports\Sesiones\ActiveSessionReader;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 

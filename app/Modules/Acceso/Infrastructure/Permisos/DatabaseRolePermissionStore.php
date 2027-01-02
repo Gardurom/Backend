@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Acceso\Infrastructure\Permisos;
 
-use App\Modules\Acceso\Application\Ports\RolePermissionStore;
+use App\Modules\Acceso\Application\Ports\Permisos\RolePermissionStore;
 use App\Modules\Acceso\Application\RolePermissionResponseException;
 use Illuminate\Support\Facades\DB;
 

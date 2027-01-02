@@ -2,7 +2,7 @@
 
 namespace App\Modules\Acceso\Infrastructure;
 
-use App\Modules\Acceso\Application\Ports\UserRoleAssignmentStore;
+use App\Modules\Acceso\Application\Ports\Roles\UserRoleAssignmentStore;
 
 use App\Models\Role;
 use App\Models\User;

@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AcademicRegistryController;
-use App\Http\Controllers\Api\AcademicIncorporationPrecheckController;
+use App\Modules\Academico\Presentation\Incorporacion\AcademicIncorporationPrecheckController;
 use App\Http\Controllers\Api\AcademicRosterValidationController;
 use App\Modules\Academico\Presentation\Organizacion\AcademicOrganizationController;
 use App\Modules\Academico\Presentation\Organizacion\AcademicOrganizationRegistrationController;

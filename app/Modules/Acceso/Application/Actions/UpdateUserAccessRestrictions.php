@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Acceso\Application\Actions;
 
-use App\Modules\Acceso\Application\Ports\UserAccessStore;
+use App\Modules\Acceso\Application\Ports\Usuarios\UserAccessStore;
 
 final class UpdateUserAccessRestrictions
 {

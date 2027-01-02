@@ -2,7 +2,7 @@
 
 namespace App\Modules\Acceso\Infrastructure;
 
-use App\Modules\Acceso\Application\Ports\UserRoleRemovalStore;
+use App\Modules\Acceso\Application\Ports\Roles\UserRoleRemovalStore;
 
 use App\Models\Role;
 use App\Models\User;

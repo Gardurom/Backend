@@ -2,7 +2,7 @@
 
 namespace App\Modules\Acceso\Presentation\Middleware;
 
-use App\Modules\Acceso\Application\Ports\MiddlewareAccessPolicy;
+use App\Modules\Acceso\Application\Ports\Politicas\MiddlewareAccessPolicy;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;

@@ -46,6 +46,10 @@ if (!class_exists('App\Http\Controllers\Api\UserController', false)) {
     class_alias(\App\Modules\Acceso\Presentation\Usuarios\UserController::class, 'App\Http\Controllers\Api\UserController');
 }
 
+if (!interface_exists('App\Modules\Acceso\Application\Ports\MiddlewareAccessPolicy', false)) {
+    class_alias(\App\Modules\Acceso\Application\Ports\Politicas\MiddlewareAccessPolicy::class, 'App\Modules\Acceso\Application\Ports\MiddlewareAccessPolicy');
+}
+
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',

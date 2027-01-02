@@ -4,7 +4,7 @@ namespace App\Modules\Acceso\Presentation\Usuarios;
 
 use App\Modules\AltaCuenta\Application\PublicApi\AvailableAccountPersons;
 use App\Actions\User\CreateUser;
-use App\Modules\Acceso\Application\Ports\UserDirectoryQuery;
+use App\Modules\Acceso\Application\Ports\Usuarios\UserDirectoryQuery;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;

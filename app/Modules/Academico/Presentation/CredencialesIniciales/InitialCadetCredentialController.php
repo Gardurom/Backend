@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers\Api;
+namespace App\Modules\Academico\Presentation\CredencialesIniciales;
 
 use App\Actions\User\IssueInitialCadetPassword;
 use Illuminate\Http\JsonResponse;
