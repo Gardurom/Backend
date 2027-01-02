@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Actions\Importing\Personas;
+namespace App\Modules\Importacion\Infrastructure\Personas;
 
-use App\Actions\Importing\TransitionImportBatch;
-use App\Actions\Persona\RegisterPerson;
-use App\Importing\ImportBatchStatus;
-use App\Importing\ImportRowStatus;
-use App\Importing\InvalidImportBatchProcessing;
-use App\Models\ImportBatch;
-use App\Models\ImportRow;
+use App\Modules\Importacion\Application\PublicApi\ImportedPersonWriter;
+use App\Modules\Importacion\Domain\ImportBatchStatus;
+use App\Modules\Importacion\Domain\ImportRowStatus;
+use App\Modules\Importacion\Domain\InvalidImportBatchProcessing;
+use App\Modules\Importacion\Infrastructure\ImportBatch;
+use App\Modules\Importacion\Infrastructure\ImportRow;
+use App\Modules\Importacion\Infrastructure\TransitionImportBatch;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 
@@ -26,7 +26,7 @@ final class ProcessPersonImportBatchChunk
     ];
 
     public function __construct(
-        private readonly RegisterPerson $registerPerson,
+        private readonly ImportedPersonWriter $registerPerson,
         private readonly TransitionImportBatch $transitionBatch
     ) {}
 
@@ -153,21 +153,15 @@ final class ProcessPersonImportBatchChunk
                         $row->normalized_data
                         ?? [];
 
-                    $person =
-                        $this->registerPerson
-                            ->execute(
-                                $userId,
-                                $normalizedData,
-                                'MASIVO'
-                            );
+                    $personResult = $this->registerPerson->register(
+                        $userId,
+                        $normalizedData
+                    );
 
                     $row->status =
                         ImportRowStatus::PROCESSED;
 
-                    $row->result_data = [
-                        'id_persona' => (string) $person->getKey(),
-                        'num_expediente' => $person->num_expediente,
-                    ];
+                    $row->result_data = $personResult;
 
                     $row->save();
 

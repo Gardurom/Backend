@@ -1,19 +1,19 @@
 <?php
 
-namespace App\Actions\Importing\Personas;
+namespace App\Modules\Importacion\Infrastructure\Personas;
 
-use App\Actions\Importing\TransitionImportBatch;
-use App\Importing\ImportBatchStatus;
-use App\Importing\InvalidImportBatchConfirmation;
-use App\Jobs\Importing\Personas\ProcessPersonImportBatchJob;
-use App\Models\ImportBatch;
+use App\Modules\Importacion\Application\PublicApi\PersonImportQueue;
+use App\Modules\Importacion\Domain\ImportBatchStatus;
+use App\Modules\Importacion\Domain\InvalidImportBatchConfirmation;
+use App\Modules\Importacion\Infrastructure\ImportBatch;
+use App\Modules\Importacion\Infrastructure\TransitionImportBatch;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Queue;
 
 final class ConfirmPersonImportBatch
 {
     public function __construct(
-        private readonly TransitionImportBatch $transitionBatch
+        private readonly TransitionImportBatch $transitionBatch,
+        private readonly PersonImportQueue $queue
     ) {}
 
     public function execute(
@@ -55,13 +55,7 @@ final class ConfirmPersonImportBatch
                             ImportBatchStatus::QUEUED
                         );
 
-                Queue::connection(
-                    'database'
-                )->push(
-                    new ProcessPersonImportBatchJob(
-                        $batchId
-                    )
-                );
+                $this->queue->enqueue($batchId);
 
                 return $queued->refresh();
             }

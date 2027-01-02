@@ -213,3 +213,18 @@ if (!class_exists(\App\Actions\Importing\Personas\ValidatePersonImportBatch::cla
         \App\Actions\Importing\Personas\ValidatePersonImportBatch::class
     );
 }
+
+
+if (!class_exists(\App\Actions\Importing\Personas\ConfirmPersonImportBatch::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Infrastructure\Personas\ConfirmPersonImportBatch::class,
+        \App\Actions\Importing\Personas\ConfirmPersonImportBatch::class
+    );
+}
+
+if (!class_exists(\App\Actions\Importing\Personas\ProcessPersonImportBatchChunk::class, false)) {
+    class_alias(
+        \App\Modules\Importacion\Infrastructure\Personas\ProcessPersonImportBatchChunk::class,
+        \App\Actions\Importing\Personas\ProcessPersonImportBatchChunk::class
+    );
+}

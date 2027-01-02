@@ -12328,6 +12328,102 @@
                 }
             }
         },
+        "App\\Modules\\Importacion\\Infrastructure\\Personas\\ConfirmPersonImportBatch": {
+            "file": "Modules/Importacion/Infrastructure/Personas/ConfirmPersonImportBatch.php",
+            "kind": "class",
+            "abstract": false,
+            "final": true,
+            "parent": null,
+            "interfaces": [],
+            "methods": {
+                "__construct": {
+                    "parameters": [
+                        {
+                            "name": "transitionBatch",
+                            "type": "App\\Modules\\Importacion\\Infrastructure\\TransitionImportBatch",
+                            "optional": false,
+                            "nullable": false,
+                            "reference": false,
+                            "variadic": false
+                        },
+                        {
+                            "name": "queue",
+                            "type": "App\\Modules\\Importacion\\Application\\PublicApi\\PersonImportQueue",
+                            "optional": false,
+                            "nullable": false,
+                            "reference": false,
+                            "variadic": false
+                        }
+                    ],
+                    "return": "",
+                    "static": false,
+                    "reference": false
+                },
+                "execute": {
+                    "parameters": [
+                        {
+                            "name": "batchId",
+                            "type": "int",
+                            "optional": false,
+                            "nullable": false,
+                            "reference": false,
+                            "variadic": false
+                        }
+                    ],
+                    "return": "App\\Modules\\Importacion\\Infrastructure\\ImportBatch",
+                    "static": false,
+                    "reference": false
+                }
+            }
+        },
+        "App\\Modules\\Importacion\\Infrastructure\\Personas\\ProcessPersonImportBatchChunk": {
+            "file": "Modules/Importacion/Infrastructure/Personas/ProcessPersonImportBatchChunk.php",
+            "kind": "class",
+            "abstract": false,
+            "final": true,
+            "parent": null,
+            "interfaces": [],
+            "methods": {
+                "__construct": {
+                    "parameters": [
+                        {
+                            "name": "registerPerson",
+                            "type": "App\\Modules\\Importacion\\Application\\PublicApi\\ImportedPersonWriter",
+                            "optional": false,
+                            "nullable": false,
+                            "reference": false,
+                            "variadic": false
+                        },
+                        {
+                            "name": "transitionBatch",
+                            "type": "App\\Modules\\Importacion\\Infrastructure\\TransitionImportBatch",
+                            "optional": false,
+                            "nullable": false,
+                            "reference": false,
+                            "variadic": false
+                        }
+                    ],
+                    "return": "",
+                    "static": false,
+                    "reference": false
+                },
+                "execute": {
+                    "parameters": [
+                        {
+                            "name": "batchId",
+                            "type": "int",
+                            "optional": false,
+                            "nullable": false,
+                            "reference": false,
+                            "variadic": false
+                        }
+                    ],
+                    "return": "App\\Modules\\Importacion\\Infrastructure\\ImportBatch",
+                    "static": false,
+                    "reference": false
+                }
+            }
+        },
         "App\\Modules\\Importacion\\Infrastructure\\StageImportRows": {
             "file": "Modules/Importacion/Infrastructure/StageImportRows.php",
             "kind": "class",
@@ -13056,6 +13152,33 @@
                 }
             }
         },
+        "App\\Modules\\Personas\\Infrastructure\\DatabasePersonImportQueue": {
+            "file": "Modules/Personas/Infrastructure/DatabasePersonImportQueue.php",
+            "kind": "class",
+            "abstract": false,
+            "final": true,
+            "parent": null,
+            "interfaces": [
+                "App\\Modules\\Importacion\\Application\\PublicApi\\PersonImportQueue"
+            ],
+            "methods": {
+                "enqueue": {
+                    "parameters": [
+                        {
+                            "name": "batchId",
+                            "type": "int",
+                            "optional": false,
+                            "nullable": false,
+                            "reference": false,
+                            "variadic": false
+                        }
+                    ],
+                    "return": "void",
+                    "static": false,
+                    "reference": false
+                }
+            }
+        },
         "App\\Modules\\Personas\\Infrastructure\\EloquentAccountCreationPersonReader": {
             "file": "Modules/Personas/Infrastructure/EloquentAccountCreationPersonReader.php",
             "kind": "class",
@@ -13255,6 +13378,56 @@
                         {
                             "name": "idPersona",
                             "type": "string",
+                            "optional": false,
+                            "nullable": false,
+                            "reference": false,
+                            "variadic": false
+                        }
+                    ],
+                    "return": "array",
+                    "static": false,
+                    "reference": false
+                }
+            }
+        },
+        "App\\Modules\\Personas\\Infrastructure\\ImportedPersonRegistration": {
+            "file": "Modules/Personas/Infrastructure/ImportedPersonRegistration.php",
+            "kind": "class",
+            "abstract": false,
+            "final": true,
+            "parent": null,
+            "interfaces": [
+                "App\\Modules\\Importacion\\Application\\PublicApi\\ImportedPersonWriter"
+            ],
+            "methods": {
+                "__construct": {
+                    "parameters": [
+                        {
+                            "name": "registration",
+                            "type": "App\\Modules\\Personas\\Application\\PublicApi\\PersonRegistration",
+                            "optional": false,
+                            "nullable": false,
+                            "reference": false,
+                            "variadic": false
+                        }
+                    ],
+                    "return": "",
+                    "static": false,
+                    "reference": false
+                },
+                "register": {
+                    "parameters": [
+                        {
+                            "name": "userId",
+                            "type": "int",
+                            "optional": false,
+                            "nullable": false,
+                            "reference": false,
+                            "variadic": false
+                        },
+                        {
+                            "name": "attributes",
+                            "type": "array",
                             "optional": false,
                             "nullable": false,
                             "reference": false,
@@ -19298,6 +19471,10 @@
         "App\\Modules\\Importacion\\Infrastructure\\PersonImportRowValidationPipeline::__construct($referenceResolver)": "App\\Modules\\Importacion\\Application\\Actions\\PersonImportReferenceResolver",
         "App\\Modules\\Importacion\\Infrastructure\\PersonImportRowValidationPipeline::__construct($rowValidator)": "App\\Modules\\Importacion\\Infrastructure\\PersonImportRowValidator",
         "App\\Modules\\Importacion\\Infrastructure\\PersonImportRowValidator::__construct($template)": "App\\Modules\\Importacion\\Domain\\Personas\\PersonImportTemplateV2",
+        "App\\Modules\\Importacion\\Infrastructure\\Personas\\ConfirmPersonImportBatch::__construct($queue)": "App\\Modules\\Importacion\\Application\\PublicApi\\PersonImportQueue",
+        "App\\Modules\\Importacion\\Infrastructure\\Personas\\ConfirmPersonImportBatch::__construct($transitionBatch)": "App\\Modules\\Importacion\\Infrastructure\\TransitionImportBatch",
+        "App\\Modules\\Importacion\\Infrastructure\\Personas\\ProcessPersonImportBatchChunk::__construct($registerPerson)": "App\\Modules\\Importacion\\Application\\PublicApi\\ImportedPersonWriter",
+        "App\\Modules\\Importacion\\Infrastructure\\Personas\\ProcessPersonImportBatchChunk::__construct($transitionBatch)": "App\\Modules\\Importacion\\Infrastructure\\TransitionImportBatch",
         "App\\Modules\\Importacion\\Infrastructure\\TransitionImportBatch::execute($target)": "App\\Modules\\Importacion\\Domain\\ImportBatchStatus",
         "App\\Modules\\Importacion\\Infrastructure\\ValidatePersonImportBatch::__construct($pipeline)": "App\\Modules\\Importacion\\Infrastructure\\PersonImportRowValidationPipeline",
         "App\\Modules\\Importacion\\Infrastructure\\ValidatePersonImportBatch::__construct($template)": "App\\Modules\\Importacion\\Domain\\Personas\\PersonImportTemplateV2",
@@ -19313,6 +19490,7 @@
         "App\\Modules\\Materias\\Presentation\\Catalogo\\MateriasController::updateCode($action)": "App\\Modules\\Materias\\Application\\Actions\\Catalogo\\CorregirCodigoMateria",
         "App\\Modules\\Personas\\Application\\Actions\\ListPersons::__construct($reader)": "App\\Modules\\Personas\\Application\\Ports\\PersonDirectoryReader",
         "App\\Modules\\Personas\\Infrastructure\\EloquentAccountCreationPersonReader::__construct($authorization)": "App\\Modules\\AltaCuenta\\Application\\PublicApi\\AccountCreationAuthorization",
+        "App\\Modules\\Personas\\Infrastructure\\ImportedPersonRegistration::__construct($registration)": "App\\Modules\\Personas\\Application\\PublicApi\\PersonRegistration",
         "App\\Modules\\Personas\\Presentation\\PersonController::index($listPersons)": "App\\Modules\\Personas\\Application\\Actions\\ListPersons"
     }
 }
